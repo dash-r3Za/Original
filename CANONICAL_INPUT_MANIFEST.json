@@ -1,0 +1,201 @@
+{
+  "schema_version": "canonical_input_manifest/v1",
+  "model_version": "FIS-54.0.0-BUILD-20261002-RC8",
+  "weight_regime_hash": "0c5532a6adc53f6da0deb8e8e0611fe3",
+  "generated_at_utc": "2026-10-31T13:23:21+00:00",
+  "source": "app16_a02_rebaseline (2026-10-31, scope=B)",
+  "rebaseline_from": {
+    "archived_path": "_archive/CANONICAL_INPUT_MANIFEST_2026-10-31.json",
+    "archived_sha256": "46300a00e7d1bf9a57ad77b82d64a6bb466b0858bc6b4312813d58535f03049a",
+    "original_generated_at": "2026-10-23T07:54:39.771099+00:00",
+    "original_source": "app1.py (Stage A' Frozen Snapshot)"
+  },
+  "data_inventory_summary": {
+    "bad_files": 0,
+    "ok_files": 36,
+    "total_files": 36,
+    "unique_symbols": 24
+  },
+  "file_inventory": {
+    "ANALYSIS_SUMMARY_CONTRACT.json": {
+      "sha256": "aa72cd0874ef5a9e59b42eabdd8de8c630b6212aa9ef4cc33abb9fae8cea6c95",
+      "size_bytes": 41316,
+      "mtime_ns": 1792849244000000000
+    },
+    "AUTHORITY_MATRIX.json": {
+      "sha256": "eec4a9b425b373b5ea35820d879bae8a277e12855f3b86de88e61200150a2ec2",
+      "size_bytes": 9413,
+      "mtime_ns": 1792742090000000000
+    },
+    "INDUSTRY_GLOBAL_PRIORS_V1.json": {
+      "sha256": "37201ab899ec06d1ad706039d54ccb538a607fea1ff1d6dd998eb0d8245cae16",
+      "size_bytes": 28613,
+      "mtime_ns": 1792787178000000000
+    },
+    "analysis_summary.py": {
+      "sha256": "fb2e0c9f2db5fc00a18bedb63a44592f19cba852f8578110427392121d892125",
+      "size_bytes": 97605,
+      "mtime_ns": 1793020136000000000
+    },
+    "history_store.py": {
+      "sha256": "2ad85812271e2f06da8590bf48448f293ae2cac17f293d735972a3dfbaa98f9f",
+      "size_bytes": 40748,
+      "mtime_ns": 1792995492000000000
+    },
+    "industry_profile.py": {
+      "sha256": "c8aa7cc67724bb45777b203979a3c1789f3de1cd72a9fcefc58eb49994f1f97a",
+      "size_bytes": 26145,
+      "mtime_ns": 1792878066000000000
+    },
+    "orchestrator.py": {
+      "sha256": "2e2fb6f558d7439ef7b372d0d2e6ab3844d81c40f00527b483e45e0f8df87b5c",
+      "size_bytes": 223420,
+      "mtime_ns": 1793362878929380588
+    },
+    "output_contract.py": {
+      "sha256": "35976115cddc3decc82bdc8d726abda74dd89219ec222e7762d9eb0fbebb8837",
+      "size_bytes": 13159,
+      "mtime_ns": 1793000288000000000
+    },
+    "pipeline.py": {
+      "sha256": "c8b0302ff7ddffa6dc51c5cf8050df0828a670894c35933cd5df9287fb040464",
+      "size_bytes": 212837,
+      "mtime_ns": 1793445239637383372
+    },
+    "score_engine.py": {
+      "sha256": "eaa04ab48b7a3b7bb0158b6c4211df1a3d7d2577674f54b00bea742a8da512fe",
+      "size_bytes": 46571,
+      "mtime_ns": 1792413350000000000
+    },
+    "system_manifest.json": {
+      "sha256": "c598686ef5dbd6ff8714963f76162cde97b1a689d88b36fce8d6ba8350d70c49",
+      "size_bytes": 5442,
+      "mtime_ns": 1793359510969375632
+    },
+    "data_sufficiency.py": {
+      "sha256": "10f778a3bcab0e44d27d511a3f3cf2499e2bc38da7bc8b89243912a055fbd0ad",
+      "size_bytes": 9659,
+      "mtime_ns": 1793449043393386154
+    },
+    "alomina_trend.json": {
+      "sha256": "a6a96dcb034b13d577872214039ab08a28fb2decef5a8faa557a4f0e6acfc4f7",
+      "size_bytes": 7422,
+      "mtime_ns": 1791577236665000000
+    },
+    "ardine_trend.json": {
+      "sha256": "068c31fd9bee95fa48ef5e72a8e569aaac453e15edf090d3340e3e03bc876a0f",
+      "size_bytes": 6041,
+      "mtime_ns": 1792826783817000000
+    },
+    "behpak_trend.json": {
+      "sha256": "1f0ce6bf71c045faeb9686f4b8cd90efdaaeb739c0bce05c9523c319c7652e14",
+      "size_bytes": 7567,
+      "mtime_ns": 1792313587889000000
+    },
+    "bemoto_trend.json": {
+      "sha256": "99e5ca75b0e820651f17c172d3edd68b6f25dddd43a670d88825eb47d9d9efa2",
+      "size_bytes": 7371,
+      "mtime_ns": 1792821631101000000
+    },
+    "besoigh_trend.json": {
+      "sha256": "d5f03bf53205a60f34ea9392f4eee115a50643d9940700d274d282d0b105847c",
+      "size_bytes": 7567,
+      "mtime_ns": 1792777628957000000
+    },
+    "chodan_trend.json": {
+      "sha256": "cdfb089d6f33131fc6ab569160dc20e3caa1e454246da55b8e22dca5589038c1",
+      "size_bytes": 7519,
+      "mtime_ns": 1792313786641000000
+    },
+    "dasove_trend.json": {
+      "sha256": "1b45d5b60e1e85036153e81e0e05193a467a2d2f0d6fc9979d9edc03a8cf6eea",
+      "size_bytes": 7548,
+      "mtime_ns": 1792537431093000000
+    },
+    "derahavar_trend.json": {
+      "sha256": "020b49c742e5064e1f9c908ae7323f584e1af155d1a5f4addfb4147e8fe60d28",
+      "size_bytes": 7429,
+      "mtime_ns": 1791563540013000000
+    },
+    "faira_trend.json": {
+      "sha256": "b1ccc8070348f2fed4c3e7cf23d4325f83e39e00d1828056686e097da077d84d",
+      "size_bytes": 7380,
+      "mtime_ns": 1791577434853000000
+    },
+    "fama_trend.json": {
+      "sha256": "97f073831b778e0a4ba2e6c37f98617e03834da1599692179917a3b5c36f5288",
+      "size_bytes": 7300,
+      "mtime_ns": 1792313819285000000
+    },
+    "famali_trend.json": {
+      "sha256": "dd4686fd3775cd31e350acfae96f2e244e1a7537783cec00fa0e9cd1a2cfd778",
+      "size_bytes": 7351,
+      "mtime_ns": 1792313717373000000
+    },
+    "shifte_trend.json": {
+      "sha256": "e7373b9b5ec13d6828b009ebb6222925e1c594dd6981c36f8e778ae10ee488e0",
+      "size_bytes": 4642,
+      "mtime_ns": 1792999403849000000
+    },
+    "telise_trend.json": {
+      "sha256": "05b5baab2b2b8d7f00c8f23e2596176c20b37cfe2aa00a0fb08b43553529bc60",
+      "size_bytes": 9276,
+      "mtime_ns": 1792999591205000000
+    },
+    "zebina_trend.json": {
+      "sha256": "7fddddb7f675092f635e88bc1460d73f22b5ae6d8577bf56ed0cbf1a4b051a35",
+      "size_bytes": 9097,
+      "mtime_ns": 1792999855413000000
+    },
+    "zedasht_trend.json": {
+      "sha256": "cc7562fcb6dea92a4065dc1e36d1bebf8764c71132350360ed67b23ceb243434",
+      "size_bytes": 9300,
+      "mtime_ns": 1793079017845000000
+    },
+    "zefoka_trend.json": {
+      "sha256": "15fd93971cda81082f53e3a37e158846af2aaae16497af43b757fcc142173700",
+      "size_bytes": 7557,
+      "mtime_ns": 1793079447109000000
+    },
+    "zegiam_trend.json": {
+      "sha256": "e0bd8263061f64cc2e4742be99dedb7fd879c0896c43c3bab5b69e5a5da96cef",
+      "size_bytes": 9273,
+      "mtime_ns": 1793079871189000000
+    },
+    "zegoldasht_trend.json": {
+      "sha256": "9932b1f1656801cddaa3f55e5f82b7bdd4c0270f241cd57cd940d1338bd5b766",
+      "size_bytes": 9303,
+      "mtime_ns": 1793080176501000000
+    },
+    "zekesht_trend.json": {
+      "sha256": "523e815462f85c744ea155e8dab811daf6248f9f1996ec4006cf281dfb307f6a",
+      "size_bytes": 9259,
+      "mtime_ns": 1793080514921000000
+    },
+    "zemagsa_trend.json": {
+      "sha256": "b3a54df090c1b5bcc21fb87bda6cd1bd89c2ebf39a2f087ed016e95d9cdbdbaa",
+      "size_bytes": 9317,
+      "mtime_ns": 1793080671049000000
+    },
+    "zemelard_trend.json": {
+      "sha256": "65e84a292779299157aa903f09a953edb9493fe0972473d3a15887d3fafddc34",
+      "size_bytes": 9297,
+      "mtime_ns": 1793080904981000000
+    },
+    "zesharif_trend.json": {
+      "sha256": "3ca9c3ad09a3b12d3af877bb1b049f2dcab13000f852e03c95c6024c98f9a7a7",
+      "size_bytes": 7391,
+      "mtime_ns": 1791584339405000000
+    },
+    "zeshegza_trend.json": {
+      "sha256": "470cf1e5ca0c35a4da6fb218fd6fd64eb0f295212abbfd53ac4b56cbe7bb247e",
+      "size_bytes": 9227,
+      "mtime_ns": 1792999048541000000
+    },
+    "zorat_trend.json": {
+      "sha256": "938f32bbca7903c299f692e525570df9f5c2932a2003a4d2794f9c782ecca6ea",
+      "size_bytes": 4648,
+      "mtime_ns": 1792998906261000000
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "FIS_EFFECT_RUNTIME_RECONCILIATION/v1",
+  "authority": "SHADOW_READ_ONLY",
+  "cases": [
+    {
+      "economic_factor_id": "dividend_sustainability",
+      "owner": "RiskEngine",
+      "runtime_path": "RiskEngine.compute_absolute_risk -> risk_components.dividend -> factor exposure -> risk aggregation",
+      "source_fields": [
+        "dps",
+        "eps"
+      ],
+      "dedup_group": "dividend_sustainability",
+      "candidate_ledger_effect_ids": [
+        "EFF_RISK_DPS_EPS_HIGH",
+        "EFF_RISK_DPS_EPS_CRITICAL"
+      ],
+      "explicit_effect_id_runtime_call_found": false,
+      "out_A_runtime_observations": [
+        {
+          "symbol": "seshomal",
+          "dps_eps_ratio": 1.85641627543036,
+          "component_score": 100.0,
+          "effective_modifier": 0.1,
+          "final_effect": 10.0,
+          "risk_level": "critical"
+        }
+      ],
+      "status": "SCORE_PATH_ACTIVE_BUT_LEDGER_EFFECT_ID_NOT_EXPLICITLY_EMITTED",
+      "required_fix": "Emit a factor/effect trace that matches the actual continuous DPS/EPS risk formula and actual applied modifier; do not force the fixed ledger magnitudes 8/15 onto a different runtime calculation."
+    },
+    {
+      "economic_factor_id": "payout_ratio_risk",
+      "owner": "RiskEngine",
+      "runtime_path": "threshold values loaded in RiskEngine.__init__ but not used in risk score calculation",
+      "source_fields": [
+        "payout_ratio"
+      ],
+      "candidate_ledger_effect_ids": [
+        "EFF_RISK_PAYOUT_HIGH",
+        "EFF_RISK_PAYOUT_CRITICAL"
+      ],
+      "explicit_effect_id_runtime_call_found": false,
+      "status": "DECLARED_AND_LOADED_BUT_NOT_CONSUMED_IN_RISK_SCORE",
+      "required_fix": "Decide whether payout ratio is a distinct risk input or only a quality signal; if scored, use one canonical threshold policy and deduplicate against DPS/EPS and payout_quality."
+    },
+    {
+      "economic_factor_id": "payout_recommendation_constraint",
+      "owner": "RecommendationEngine",
+      "runtime_path": "smart rule dividend_exceeds_earnings -> max_stars cap",
+      "source_fields": [
+        "payout_ratio"
+      ],
+      "candidate_ledger_effect_ids": [
+        "EFF_SMART_RULE_PAYOUT_CRITICAL"
+      ],
+      "explicit_effect_id_runtime_call_found": true,
+      "status": "RUNTIME_CONSTRAINT_OBSERVED",
+      "out_A_runtime_observations": [
+        {
+          "symbol": "seshomal",
+          "detail": "تقسیم سود (186٪) بیش از سود خالص دوره است",
+          "source": "RecommendationEngine"
+        },
+        {
+          "symbol": "seshomal",
+          "detail": "cap=3 (before=5)",
+          "source": "RecommendationEngine.smart_rule_trace"
+        },
+        {
+          "symbol": "shekarbon",
+          "detail": "تقسیم سود (106٪) بیش از سود خالص دوره است",
+          "source": "RecommendationEngine"
+        },
+        {
+          "symbol": "shekarbon",
+          "detail": "cap=3 (before=5)",
+          "source": "RecommendationEngine.smart_rule_trace"
+        }
+      ]
+    },
+    {
+      "economic_factor_id": "dividend_quality_derived_metric",
+      "owner": "MetricsCalculator",
+      "runtime_path": "payout_quality computed from payout_ratio, cashflow, ROE and debt",
+      "source_fields": [
+        "payout_ratio",
+        "operating_cash_to_revenue",
+        "roe",
+        "debt_to_asset"
+      ],
+      "explicit_score_consumer_found": false,
+      "status": "COMPUTED_NOT_DIRECTLY_CONSUMED_BY_SCORE"
+    }
+  ],
+  "note": "A runtime factor exposure can be score-bearing even when its candidate Effect ID is not explicitly emitted. This is a causal audit gap, not proof that the risk factor is inactive."
+}

@@ -1,0 +1,295 @@
+{
+  "schema_version": "authority/v1",
+  "matrix_version": "v1.2.0",
+  "generated_at": "2026-10-06",
+  "invariant": "EVERY_DOMAIN_HAS_EXACTLY_ONE_CANONICAL_SOURCE",
+  "domains": {
+    "SCORING": {
+      "canonical_source": "score_engine.py",
+      "secondary_sources": [
+        "score_selection_engine.py",
+        "score_attribution.py"
+      ],
+      "contract": "OUTPUT",
+      "scope": "raw_value_to_score_conversion"
+    },
+    "DECISION": {
+      "canonical_source": "decision_engine.py",
+      "secondary_sources": [
+        "decision_contract.py",
+        "decision_features.py",
+        "decision_attribution.py"
+      ],
+      "contract": "DECISION",
+      "scope": "state_machine_and_grade_projection"
+    },
+    "THRESHOLD": {
+      "canonical_source": "threshold_registry.py",
+      "secondary_sources": [
+        "threshold_manager.py",
+        "threshold_contract.py"
+      ],
+      "contract": "THRESHOLD",
+      "scope": "canonical_threshold_declarations"
+    },
+    "EFFECT": {
+      "canonical_source": "effect_ledger.py",
+      "secondary_sources": [
+        "factor_registry.py"
+      ],
+      "contract": "FACTOR",
+      "scope": "effect_declaration_and_runtime_recording"
+    },
+    "OUTPUT": {
+      "canonical_source": "output_contract.py",
+      "secondary_sources": [
+        "gui_helpers.py"
+      ],
+      "contract": "OUTPUT",
+      "scope": "mode_a_and_mode_plus_required_keys"
+    },
+    "VALIDATION": {
+      "canonical_source": "internal_validator.py",
+      "secondary_sources": [
+        "data_validator.py",
+        "narrative_consistency.py"
+      ],
+      "contract": "OUTPUT",
+      "scope": "post_pipeline_integrity_checks"
+    },
+    "PIPELINE": {
+      "canonical_source": "pipeline.py",
+      "secondary_sources": [],
+      "contract": null,
+      "scope": "canonical_effect_chain_execution"
+    },
+    "ORCHESTRATION": {
+      "canonical_source": "orchestrator.py",
+      "secondary_sources": [],
+      "contract": "OUTPUT",
+      "scope": "result_to_dict_projection_and_invariants"
+    },
+    "ANALYZERS": {
+      "canonical_source": "analyzers.py",
+      "secondary_sources": [
+        "growth_quality_engine.py",
+        "real_growth_engine.py"
+      ],
+      "contract": "OUTPUT",
+      "scope": "module_score_production"
+    },
+    "ANALYSIS_SUMMARY": {
+      "canonical_source": "analysis_summary.py",
+      "secondary_sources": [
+        "score_attribution.py",
+        "decision_attribution.py"
+      ],
+      "contract": "ANALYSIS_SUMMARY",
+      "scope": "double_click_analysis_projection"
+    },
+    "RISK": {
+      "canonical_source": "engines_part2.py",
+      "secondary_sources": [
+        "bubble_risk_engine.py",
+        "pre_priced_growth_engine.py"
+      ],
+      "contract": "OUTPUT",
+      "scope": "fundamental_risk_scoring"
+    },
+    "CONFIDENCE": {
+      "canonical_source": "confidence_manager.py",
+      "secondary_sources": [],
+      "contract": "OUTPUT",
+      "scope": "data_trust_conviction_gate"
+    },
+    "NARRATIVE": {
+      "canonical_source": "narrative_engine.py",
+      "secondary_sources": [
+        "narrative_consistency.py"
+      ],
+      "contract": null,
+      "scope": "explanation_generation"
+    },
+    "DEDUP": {
+      "canonical_source": "deduplication_engine.py",
+      "secondary_sources": [],
+      "contract": "FACTOR",
+      "scope": "double_counting_prevention"
+    },
+    "DERIVED": {
+      "canonical_source": "derived_metrics.py",
+      "secondary_sources": [],
+      "contract": null,
+      "scope": "composite_metric_derivation"
+    },
+    "GROWTH_QUALITY": {
+      "canonical_source": "growth_quality_engine.py",
+      "secondary_sources": [
+        "real_growth_engine.py"
+      ],
+      "contract": null,
+      "scope": "growth_quality_assessment"
+    },
+    "FACTOR": {
+      "canonical_source": "contracts.py",
+      "secondary_sources": [
+        "factor_registry.py"
+      ],
+      "contract": "FACTOR",
+      "scope": "factor_event_schema"
+    },
+    "FALLBACK": {
+      "canonical_source": "fallback_contract.py",
+      "secondary_sources": [],
+      "contract": "FALLBACK",
+      "scope": "fallback_registration_and_audit"
+    },
+    "DATA": {
+      "canonical_source": "data_validator.py",
+      "secondary_sources": [
+        "core_base.py"
+      ],
+      "contract": "DATA_SUFFICIENCY",
+      "scope": "field_level_validation_and_normalization"
+    },
+    "RUNTIME_EVIDENCE": {
+      "canonical_source": "runtime_evidence_collector.py",
+      "secondary_sources": [],
+      "contract": "PROOF_CHAIN",
+      "scope": "runtime_observation_recording"
+    },
+    "STATE": {
+      "canonical_source": "system_state.py",
+      "secondary_sources": [],
+      "contract": "STATE",
+      "scope": "central_state_semantics"
+    },
+    "DATA_SUFFICIENCY": {
+      "canonical_source": "data_sufficiency.py",
+      "secondary_sources": [],
+      "contract": "DATA_SUFFICIENCY",
+      "scope": "input_adequacy_gate"
+    },
+    "PROOF_CHAIN": {
+      "canonical_source": "proof_chain.py",
+      "secondary_sources": [],
+      "contract": "PROOF_CHAIN",
+      "scope": "artifact_integrity_chain"
+    },
+    "COMPARABILITY": {
+      "canonical_source": "comparison_session.py",
+      "secondary_sources": [],
+      "contract": null,
+      "scope": "cross_symbol_comparability_gate",
+      "_note": "P2-02: comparison_integrity.py removed 2026-10-04"
+    },
+    "ECONOMIC_REGIME": {
+      "canonical_source": "economic_regime_engine.py",
+      "secondary_sources": [],
+      "contract": null,
+      "scope": "regime_classification_and_weight_profile"
+    },
+    "INDUSTRY": {
+      "canonical_source": "industry_profile.py",
+      "secondary_sources": [],
+      "contract": null,
+      "scope": "industry_profile_and_weight_resolution"
+    },
+    "TREND": {
+      "canonical_source": "trend_engine.py",
+      "secondary_sources": [
+        "relative_trend_engine.py"
+      ],
+      "contract": null,
+      "scope": "absolute_and_relative_trend"
+    },
+    "HISTORY": {
+      "canonical_source": "history_store.py",
+      "secondary_sources": [],
+      "contract": null,
+      "scope": "snapshot_persistence"
+    },
+    "SELECTION": {
+      "canonical_source": "score_selection_engine.py",
+      "secondary_sources": [],
+      "contract": null,
+      "scope": "portfolio_level_selection_score"
+    },
+    "ATTRIBUTION": {
+      "canonical_source": "score_attribution.py",
+      "secondary_sources": [
+        "decision_attribution.py"
+      ],
+      "contract": null,
+      "scope": "score_movement_decomposition"
+    }
+  },
+  "contract_status_registry": {
+    "DECISION_STARS_AUTHORITY": {
+      "status": "ACTIVE",
+      "blocks_decision": false,
+      "certainty_level": "PROVEN",
+      "economic_impact": "high",
+      "decided_at": "2026-10-09",
+      "issue_id": "ISSUE-01",
+      "reference": "DECISION_SEMANTICS.md PART F.1",
+      "note": "final_stars = min(base_stars, policy_cap); action_eligibility is a separate boolean; safety_veto is not a numeric cap"
+    },
+    "DATA_RISK_CHANNELS": {
+      "status": "ACTIVE",
+      "blocks_decision": false,
+      "certainty_level": "PROVEN",
+      "economic_impact": "high",
+      "decided_at": "2026-10-09",
+      "issue_id": "ISSUE-02",
+      "reference": "DECISION_SEMANTICS.md PART F.2",
+      "note": "Two independent channels: (A) GATE — data_risk_gate_policy; (B) DECISION-RISK — decision_risk_data_weight"
+    }
+  },
+  "authority_levels": {
+    "CANONICAL": 1,
+    "SECONDARY": 2,
+    "INFORMATIONAL": 3
+  },
+  "rules": [
+    "Every domain MUST have exactly one canonical_source.",
+    "Secondary sources MUST NOT override canonical decisions.",
+    "If two sources disagree, canonical_source wins.",
+    "Authority Matrix MUST NOT contain decision logic."
+  ],
+  "rollback_policy": {
+    "description": "Standard rollback options. Applies to industry_weight and/or extended_window activation.",
+    "options": [
+      {
+        "option": "BASELINE",
+        "description": "Return to W_0 (industry_profile.py defaults for all industries).",
+        "when": "Evidence of fundamental defect in industry weights; not just rank change."
+      },
+      {
+        "option": "LAST_APPROVED",
+        "description": "Return to the most recent APPROVED weight_regime_hash; keep full history.",
+        "when": "Newly activated regime is rejected after live monitoring. DEFAULT."
+      },
+      {
+        "option": "LAMBDA_ZERO",
+        "description": "Set lambda_s = 0 for all industries; industry weights collapse to W_0. History untouched.",
+        "when": "Shrinkage was applied but evidence is insufficient; preserves infrastructure for later reuse."
+      }
+    ],
+    "default": "LAST_APPROVED",
+    "authority_required": true,
+    "rollback_does_not_delete_history": true,
+    "record_in": "FIS_INVESTIGATION_LOG.md"
+  },
+  "activation_policy": {
+    "description": "Two activation decisions are independent. Neither blocks the other.",
+    "industry_weight_activation_independent_of_extended_window": true,
+    "extended_window_activation_independent_of_industry_weight": true,
+    "reason": "Rollback of one project must not require rollback of the other.",
+    "cohort_activation": {
+      "note": "Industrial weights may be activated one cohort at a time.",
+      "cohort_selection": "Start with top-3 industries by SHADOW_VALIDATED confidence.",
+      "approved_cohorts_recorded_in": "system_manifest.json > weight_regime_schema"
+    }
+  }
+}

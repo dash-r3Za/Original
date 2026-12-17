@@ -1,0 +1,894 @@
+{
+  "contract_id": "BUSINESS_TREND_SCORING",
+  "version": "v0.2.4-B2.14-UNIT-NORMALIZED-RECENT-JUMP-DIAGNOSTIC",
+  "status": "DRAFT_AWAITING_OWNER_APPROVAL",
+  "created_at": "2026-11-04",
+  "supersedes": "v0.2.2c-DRAFT (2026-11-05, via app13_prep.py)",
+  "v0_2_0_status": "NOT_SIGNED_NOT_APPROVED",
+  "v0_2_1_reviewer_verdict": {
+    "architecture_approved": true,
+    "execution_NOT_approved_yet": true,
+    "reason": "Reviewer approved the architecture (adjusted_final_score path) but rejected unconditional patch execution. 5 specific issues must be resolved before any code patch: (1) 17 symbols NOT operational validation, (2) coverage 0.85 unjustified, (3) trend_adjustment formula undefined, (4) double-counting risk with final_score, (5) adding fields to AnalysisResult not zero-risk."
+  },
+  "signature_scope": {
+    "note": "Signing v0.2.2 authorizes Phase 0 (this contract) and Phase 1 (metric audit 1a+1b+1c, read-only) ONLY. Phases 2-8 require separate owner approval.",
+    "phases_authorized_by_this_signature": [
+      "phase_0",
+      "phase_1"
+    ],
+    "phases_requiring_separate_approval": [
+      "phase_2",
+      "phase_3",
+      "phase_4",
+      "phase_5",
+      "phase_6",
+      "phase_7",
+      "phase_8"
+    ]
+  },
+  "mandatory_requirement": {
+    "title": "اندازه‌گیری عملکرد ماهانه و اثر آن بر امتیاز",
+    "statement": "هدف اصلی موتور Business Trend Scoring، صرفاً نمایش روند یا تولید شاخص تشخیصی نیست؛ بلکه اندازه‌گیری بهبود یا تضعیف واقعی عملکرد بنیادی شرکت در طول دوره‌های متوالی گزارشگری و فراهم‌کردن مبنای معتبر برای افزایش یا کاهش امتیاز تحلیلی آن است.",
+    "requirements": [
+      "تمام انتقال‌های معتبر و متوالی M به M باید محاسبه شوند: M1→M2، M2→M3، M3→M4، M4→M5 و ادامه اگر دوره بیشتر بود.",
+      "حذف یا نادیده‌گرفتن دوره‌های میانی صرفاً برای ساده‌سازی محاسبه مجاز نیست.",
+      "شدت تغییر، تداوم، پایداری و برگشت روند باید جداگانه ارزیابی شوند.",
+      "تغییرات باید با واحد، جهت مطلوب و اهمیت اقتصادی هر متریک سنجیده شوند.",
+      "رشد اسمی، رشد واقعی و رشد فیزیکی باید از یکدیگر تفکیک شوند.",
+      "متریک‌های همبسته نباید یک اثر اقتصادی واحد را چند بار به امتیاز منتقل کنند.",
+      "داده مفقود، داده نامعتبر و تغییر فاقد اهمیت اقتصادی نباید به‌عنوان عملکرد خنثی یا مثبت تلقی شوند.",
+      "آزمون اصلی باید اثبات کند دو شرکت با وضعیت فعلی یکسان، در صورت تفاوت معنادار در مسیر عملکرد ماهانه، امتیاز روند متفاوت و متناسب دریافت می‌کنند.",
+      "هیچ TrendAdjustment تا زمان اعتبارسنجی مستقل، نباید وارد final_score رسمی شود."
+    ],
+    "success_criterion": "بهبود واقعی، معنادار و پایدار عملکرد شرکت باید به مزیت امتیازی قابل‌اندازه‌گیری منجر شود؛ درحالی‌که رشد مقطعی، تورمی، ناشی از داده نامعتبر یا دوباره‌شماری شاخص‌ها نباید مزیت کاذب ایجاد کند."
+  },
+  "governing_constraints": {
+    "honest_freeze_active": true,
+    "honest_freeze_exit_source": "PROJECT_PATCH_PROTOCOL_v3.6.md §17 (Condition 1: new data) + FIS_MEMORY.md PART 2.1 (O-12)",
+    "honest_freeze_exit_requirements": [
+      "Owner explicit approval (separate, not this contract)",
+      "30+ symbols (FIS_MEMORY O-12; currently 17)",
+      "12+ months distinct data_date (currently 5-6)",
+      "Split-adjusted prices (currently partial)",
+      "Kodak corporate-action data (currently missing)"
+    ],
+    "honest_freeze_exit_NOT_granted": true,
+    "final_score_changes_forbidden_in_phases_0_to_5": true,
+    "final_score_changes_phase_6_plus": "requires_owner_approval",
+    "permanent_constraints": {
+      "fh_weight": "+0.20 (FROZEN_DECIDED_BY_OWNER)",
+      "trading_validated": false,
+      "lambda_shrinkage": 0.25,
+      "config_version": 54,
+      "no_pipeline_change": true,
+      "no_history_store_change": true,
+      "no_core_base_change": true,
+      "no_orchestrator_change": true
+    }
+  },
+  "three_independent_fields": {
+    "fields": {
+      "final_score": {
+        "description": "existing bt_09 pipeline output",
+        "changed_by_this_contract": false,
+        "always_visible": true
+      },
+      "trend_adjustment": {
+        "description": "isolated trend effect; null when invalid",
+        "type": "float or None",
+        "null_when": [
+          "insufficient_history (< 3 periods)",
+          "temporal_invalid",
+          "insufficient_metric_coverage",
+          "invalid_input (NaN, missing critical metrics)"
+        ]
+      },
+      "adjusted_final_score": {
+        "formula": "final_score + trend_adjustment",
+        "type": "float [0,100] or None",
+        "null_rule": "null if and only if trend_adjustment is null. NOT substituted by final_score. NOT set to 0. This field is the honest state of 'trend effect unknown'.",
+        "clarity_note": "In v0.2.0, the sentence 'both null' was ambiguous. It means trend_adjustment AND adjusted_final_score are null. final_score remains visible. This is now explicit."
+      }
+    },
+    "comparison_rule": "Comparison of adjusted_final_score is only valid among symbols with non-null trend_adjustment. Comparing null against numeric is forbidden in ranking or aggregation."
+  },
+  "owner_decisions": {
+    "Q1_where_to_apply": {
+      "decision": "C_two_phase",
+      "phase_1": "adjusted_final_score as separate field, no final_score change",
+      "phase_2": "after validation, final_score = adjusted_final_score (separate approval)",
+      "status": "APPROVED"
+    },
+    "Q2_adjustment_cap": {
+      "decision": "NO_FIXED_CAP_YET",
+      "candidates_to_test": [
+        3,
+        5,
+        8,
+        10
+      ],
+      "requires": "Phase 4 sensitivity analysis",
+      "status": "DEFERRED_TO_PHASE_4"
+    },
+    "Q3_temporal_invalid_symbols": {
+      "decision": "null_both_adjustment_fields",
+      "final_score": "visible, unchanged",
+      "trend_adjustment": null,
+      "adjusted_final_score": null,
+      "trend_status": "unavailable_temporal_invalid",
+      "status": "APPROVED"
+    },
+    "Q4_honest_freeze": {
+      "decision": "DO_NOT_EXIT_UNTIL_PHASE_6",
+      "signing_v0_2_1_authorizes": [
+        0,
+        1
+      ],
+      "phases_2_to_5_require_separate_approval": true,
+      "phase_6_requires_separate_approval": true,
+      "status": "APPROVED"
+    },
+    "Q5_symbols": {
+      "decision": "two_tier",
+      "tier_1_dev": "17 local symbols (Phases 2-5)",
+      "tier_2_operational": "106 symbols (Phase 6)",
+      "tier_1_NOT_operational_acceptance": true,
+      "status": "APPROVED"
+    }
+  },
+  "trend_score_requirements": {
+    "must_differ_from_bt_09": true,
+    "four_dimensions": {
+      "direction": "positive / negative / no_meaningful_change (per metric)",
+      "intensity": "magnitude relative to materiality (per metric)",
+      "persistence": "count of valid consecutive transitions in same direction",
+      "stability": "is the improvement real or a single-period jump?"
+    },
+    "must_not": [
+      "use endpoint-only (M1 vs M5) comparison",
+      "use Theil-Sen slope alone without intensity/persistence/stability",
+      "reward nominal-only growth as real improvement",
+      "count correlated metrics multiple times",
+      "apply to temporal_invalid symbols",
+      "claim calibration without evidence",
+      "reward 'level' instead of 'change' (DOUBLE_COUNTING_RISK)"
+    ],
+    "double_counting_warning": "Critical: final_score already rewards high-level metrics (ROE, margins, growth). If TrendScore also rewards high levels, we double-count. TrendScore MUST measure CHANGE, not LEVEL. Example: ROE=0.25 constant for 5 months -> TrendScore=50 (neutral), even though ROE level is high. ROE=0.10 -> 0.25 gradual -> TrendScore=75.",
+    "formula_status": "TO_BE_DESIGNED_IN_PHASE_2",
+    "formula_implementation_status": "PHASE_3_AFTER_FORMULA_APPROVED",
+    "calibration_status": "NOT_CALIBRATED",
+    "numeric_examples_required_before_code": true
+  },
+  "formula_design_phase_is_mandatory": {
+    "rule": "Phase 2 (formula design, DOCUMENT ONLY) must complete before Phase 3 (code). Writing code before formula is finalized repeats the bt_05..bt_10 cycle: multiple algorithm revisions without knowing what we measure.",
+    "phase_2_deliverables": [
+      "Exact mathematical formula for per-metric signal",
+      "Exact aggregation rule per group (family-aware)",
+      "Exact aggregation rule across groups (no silent redistribution)",
+      "Exact missing-data handling",
+      "Exact correlation deduplication rule",
+      "Exact trend_adjustment transformation (Level -> Adjustment mapping)",
+      "3 worked numeric examples (improving, flat, declining)",
+      "One mixed example (revenue up, margins down)",
+      "Sensitivity analysis plan for cap value",
+      "Coverage definition (which coverage: count, weight, group, or essential?)"
+    ],
+    "phase_2_acceptance": "owner approves formula doc before any code",
+    "phase_3_forbidden_until_phase_2_approved": true
+  },
+  "reviewer_issues_to_resolve": [
+    {
+      "id": "R-01",
+      "issue": "17 symbols NOT operational validation",
+      "decision": "two_tier_status",
+      "tier_EXPERIMENTAL": "17 symbols, dev only",
+      "tier_OPERATIONAL_VALIDATED": "after 106 symbols + P-14 full",
+      "must_be_explicit_in_output": true,
+      "status": "ACKNOWLEDGED"
+    },
+    {
+      "id": "R-02",
+      "issue": "coverage 0.85 unjustified",
+      "decision": "NO_FIXED_THRESHOLD_YET",
+      "candidates": [
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9
+      ],
+      "definition_options": [
+        "coverage_by_count: metrics_present / metrics_expected",
+        "coverage_by_weight: sum(importance_present) / sum(importance_expected)",
+        "coverage_by_group: groups_fully_present / groups_expected",
+        "coverage_by_essential: essential_metrics_present / essential_metrics_expected"
+      ],
+      "requires": "Phase 1 empirical measurement + Phase 4 sensitivity",
+      "status": "DEFERRED_TO_PHASE_1"
+    },
+    {
+      "id": "R-03",
+      "issue": "trend_adjustment formula undefined",
+      "decision": "MUST_BE_DEFINED_IN_PHASE_2",
+      "examples_to_specify": [
+        "TrendScore=70 -> adjustment = ?",
+        "TrendScore=90 -> adjustment = ?",
+        "TrendScore=30 -> adjustment = ?",
+        "Is adjustment symmetric (positive and negative)?",
+        "Is adjustment industry-dependent?",
+        "Can high-trend + low-level company outrank high-level + flat company?"
+      ],
+      "must_be_tested_with_synthetic_data": true,
+      "status": "DEFERRED_TO_PHASE_2"
+    },
+    {
+      "id": "R-04",
+      "issue": "double-counting risk with final_score",
+      "decision": "TRENDSCORE_MUST_MEASURE_CHANGE_NOT_LEVEL",
+      "test_required": "T-04_new",
+      "test_case": "Company with ROE=0.25 flat for 5 months (high level, flat trend) must have TrendScore near 50, NOT near 90. Company with ROE=0.10->0.25 gradual (medium level, improving trend) must have TrendScore > 60.",
+      "if_fail": "STOP and redesign - engine rewards level, not change",
+      "status": "ACKNOWLEDGED",
+      "critical": true
+    },
+    {
+      "id": "R-05",
+      "issue": "adding fields to AnalysisResult not zero-risk",
+      "decision": "MULTI_FILE_CASCADE_ACKNOWLEDGED",
+      "files_affected": [
+        "core_base.py (AnalysisResult dataclass)",
+        "pipeline.py (populate field)",
+        "orchestrator.py (_result_to_dict)",
+        "gui_display.py (read field)"
+      ],
+      "constraint_contradiction": "v0.2.1 permanent_constraints says no_core_base_change=True and no_orchestrator_change=True. But adding AnalysisResult field requires both. This contradiction MUST be resolved.",
+      "resolution_options": [
+        "A: Relax constraint for Phase 5+ only (new contract v0.3.0)",
+        "B: Keep fields in standalone module only (no AnalysisResult)",
+        "C: Use existing trend_state dict (already exists)"
+      ],
+      "recommended": "C: use existing trend_state dict",
+      "status": "OPEN_FOR_PHASE_5"
+    }
+  ],
+  "three_critical_tests_revised": {
+    "T-01_better_should_score_higher": {
+      "setup": "two virtual companies, identical current state",
+      "company_A": "sustained improvement M1->M5",
+      "company_B": "flat M1->M5",
+      "assertion_phase_3": "trend_score_A > trend_score_B AND (trend_score_A - trend_score_B) >= provisional_min_delta",
+      "uses_which_field": "trend_score (NOT adjusted_final_score)",
+      "provisional_min_delta": 5.0,
+      "final_min_delta_status": "PROVISIONAL_UNTIL_PHASE_4"
+    },
+    "T-02_no_false_reward": {
+      "setup": "nominal revenue up + real growth down + margins down + CFO down",
+      "assertion_phase_3": "trend_score in [40, 60] not > 60",
+      "status": "PROVISIONAL_UNTIL_PHASE_4"
+    },
+    "T-03_no_double_rewarding": {
+      "setup": "revenue_growth + sales_vol_growth + prod_growth all up together",
+      "assertion_phase_3": "sum of correlated contributions <= 1.5 × max single contribution",
+      "status": "PROVISIONAL_UNTIL_PHASE_4"
+    },
+    "T-04_change_not_level": {
+      "setup": "two companies",
+      "company_A": "ROE=0.25 flat for 5 months (high level, flat trend)",
+      "company_B": "ROE=0.10->0.25 gradual (medium level, improving)",
+      "assertion_phase_3": "trend_score_A in [40, 60] AND trend_score_B > 60",
+      "critical": true,
+      "status": "NEW_IN_v0_2_1",
+      "if_fail": "STOP - engine rewards level, not change"
+    }
+  },
+  "phase_roadmap": {
+    "phase_0": {
+      "title": "Contract v0.2.1",
+      "deliverable": "this file",
+      "code_changes": 0,
+      "signing_authorizes_next": 1
+    },
+    "phase_2": {
+      "title": "M-to-M Formula Design (DOCUMENT ONLY, NO CODE)",
+      "code_changes": 0,
+      "deliverables": [
+        "formula design doc with exact math",
+        "trend_adjustment transformation (Level -> Adjustment)",
+        "3 worked numeric examples (improving, flat, declining)",
+        "1 mixed example (revenue up, margins down)",
+        "correlation dedup rule",
+        "missing-data rule",
+        "coverage definition decision",
+        "sensitivity analysis plan for cap"
+      ],
+      "acceptance": "owner approves formula doc",
+      "phase_3_forbidden_until_phase_2_approved": true
+    },
+    "phase_4": {
+      "title": "17-Symbol Experimental Run + Sensitivity",
+      "code_changes": "test harness only",
+      "deliverables": [
+        "behavior matrix results",
+        "sensitivity analysis for cap"
+      ],
+      "acceptance": "8/8 behavior rows match on 10 valid symbols",
+      "status": "EXPERIMENTAL_NOT_OPERATIONAL",
+      "requires_separate_owner_approval": true
+    },
+    "phase_5": {
+      "title": "TrendAdjustment Design + Field Addition",
+      "code_changes": "1 new field in standalone; possibly trend_state dict",
+      "deliverables": [
+        "cap decision with sensitivity data",
+        "trend_adjustment prototype"
+      ],
+      "contradiction_to_resolve": "R-05 (AnalysisResult vs trend_state)",
+      "requires_separate_owner_approval": true
+    },
+    "phase_6": {
+      "title": "Wide Test 106 Symbols",
+      "code_changes": "test harness only",
+      "blocked_by": "phase_5 + 106 symbol data",
+      "current_status": "BLOCKED_DATA",
+      "requires_separate_owner_approval": true
+    },
+    "phase_7": {
+      "title": "Owner Decision — HONEST_FREEZE Exit + final_score Integration",
+      "code_changes": "depends on decision",
+      "requires_separate_owner_approval": true
+    },
+    "phase_8": {
+      "title": "GUI Display of adjusted_final_score (if approved)",
+      "code_changes": "gui_display.py (separate contract required)",
+      "requires_separate_owner_approval": true
+    },
+    "phase_1": {
+      "title": "Metric Audit + Existing Trend Audit (READ-ONLY)",
+      "code_changes": 0,
+      "sub_phases": {
+        "1a": {
+          "title": "Structural Metric Audit",
+          "deliverables": [
+            "metric_eligibility_matrix.json (45 metrics)",
+            "correlation_audit_structural.json (registry + field_rules consistency)",
+            "coverage_definition_analysis.md (4 types)"
+          ],
+          "blocked_by": "phase_0",
+          "phase_1b_forbidden_until_complete": true
+        },
+        "1b": {
+          "title": "17-Symbol Data Audit",
+          "deliverables": [
+            "17 trend_ai files parsed (from trend2.zip)",
+            "M-to-M window overlap analysis",
+            "Growth field semantics (rev_growth vs revenue_growth)",
+            "Temporal validity re-check (2026-10-19 claim)",
+            "Correlation pairs (|r| >= 0.7) on real data",
+            "Metric coverage in real data"
+          ],
+          "blocked_by": "phase_1a",
+          "phase_1c_forbidden_until_complete": true
+        },
+        "1c": {
+          "title": "EXISTING_TREND_SCORE_IMPACT_AUDIT (MANDATORY)",
+          "deliverables": [
+            "trend_state flow trace (derived → pipeline → FactorRegistry)",
+            "Ablation test: disable trend signals, measure final_score",
+            "Existing trend effect magnitude (in points)",
+            "Overlap analysis with new TrendScore"
+          ],
+          "blocked_by": "phase_1b",
+          "phase_2_forbidden_until_complete": true,
+          "status": "NEW_IN_v0_2_2",
+          "rationale": "Prevent double-counting between existing trend_state and new TrendScore (F-04)."
+        }
+      },
+      "phase_2_forbidden_until_phase_1c_complete": true
+    },
+    "phase_3": {
+      "title": "Implementation (V2-04 fix + engine)",
+      "sub_phases": {
+        "3a": {
+          "title": "Limited V2-04 fix (period acceptance rules)",
+          "code_changes": "1 file; limited scope",
+          "deliverables": [
+            "V2-04 fix + isolated test"
+          ],
+          "acceptance": "L1/L2/L3 PASS; no other behavior change",
+          "requires_separate_owner_approval": true,
+          "status": "NEW_IN_v0_2_2",
+          "rationale": "Fixing legacy period-parsing bug independently avoids blocking Phase 3b.",
+          "blocked_by": "phase_2"
+        },
+        "3b": {
+          "title": "Standalone TrendScore Implementation",
+          "code_changes": "1 new file (business_trend_score.py); no GUI; no final_score",
+          "deliverables": [
+            "code + synthetic tests"
+          ],
+          "acceptance": "T-01, T-02, T-03, T-04 PASS on synthetic data",
+          "requires_separate_owner_approval": true,
+          "blocked_by": "phase_3a"
+        }
+      }
+    }
+  },
+  "what_this_contract_permits": [
+    "Phase 0: write v0.2.1 (this file)",
+    "Phase 1: read-only metric audit, D-6 resolution, correlation audit",
+    "R1: run business_trend_score_v3_2 as active diagnostic engine; no score authority or trend adjustment."
+  ],
+  "what_this_contract_forbids": [
+    "Any change to final_score (phases 0-5)",
+    "Any change to stars, recommendation, risk_level",
+    "Any change to pipeline.py, history_store.py, orchestrator.py",
+    "Writing business_trend_score.py before Phase 2 formula approval",
+    "Phase 4+ work before Phase 3 PASS",
+    "Exiting HONEST_FREEZE",
+    "Claiming calibration without 30x12 data",
+    "Applying score to temporal_invalid symbols as if neutral",
+    "GUI display of trend_adjustment before Phase 7 approval",
+    "ANY code patch before Phase 1 results reviewed"
+  ],
+  "code_patch_policy": {
+    "status": "SUPERSEDED_FOR_R1_DIAGNOSTIC_ACTIVATION_ONLY",
+    "rationale": "30 patches applied in D-fast. Only 1 (bt_03) truly fixed a bug. 19 were wasted (FAIL, buggy, superseded, rejected). Reviewer correctly identified this pattern. To break it, NO code patch until Phase 1 (read-only) and Phase 2 (formula doc) are both reviewed and approved. R1 owner request authorizes active diagnostic execution only. All restrictions on final_score, trend_adjustment, ranking, recommendation and production formulas remain in force.",
+    "allowed_actions_before_phase_2": [
+      "Run bt_14b (this file) to write the contract",
+      "Read-only data inspection",
+      "Write Phase 1 audit artifacts",
+      "Discuss design with owner"
+    ],
+    "forbidden_actions_before_phase_2": [
+      "Any .py file creation or modification",
+      "Any JSON regeneration of pipeline outputs",
+      "Any P-14 run (no patches to verify)"
+    ],
+    "appN_governance_scripts": {
+      "clause": "Permitted before Phase 2 with restrictions",
+      "text": "The prohibition applies to product/runtime Python files. Governance and verification scripts named appN.py are permitted before Phase 2 only when they: (1) Modify approved documentation or audit artifacts only. (2) Do not modify product/runtime Python files. (3) Do not execute or regenerate the FIS pipeline. (4) Include structural, semantic and regression checks. (5) Stay within the approved phase scope.",
+      "source": "Owner response 2026-11-05",
+      "addendum_version": "v0.2.2b"
+    },
+    "backup_policy_note": "Per PROJECT_PATCH_PROTOCOL_v3.6 §17, no .bak files are created. Only _appN_sha_before.json and _appN_sha_after.json are written (audit trail, non-revertable)."
+  },
+  "open_questions_for_phase_1": [
+    "Which of the 45 analytical metrics are truly independent? (correlation audit)",
+    "Per metric: is the field real, nominal, or physical? (D-6 resolution)",
+    "Per metric: what is the empirical M->M distribution in 17 symbols?",
+    "Per metric: what materiality value is defensible? (provisional only)",
+    "Which metric pairs are effectively redundant?",
+    "Why 7 symbols have temporal_invalid? (split? metadata?)",
+    "What is the minimum valid n_deltas for reliable intensity measurement?",
+    "Which groups have insufficient coverage? (not arbitrary 30/45)",
+    "Should valuation/momentum be excluded from TrendScore?",
+    "Is revenue_growth_1m usable given EXTREME dispersion in 7/17 symbols?",
+    "Why does revenue_growth_1m differ from rev_growth_5 by 127pp in kechad?",
+    "What is the right definition of coverage? (count/weight/group/essential)",
+    "Where should trend_adjustment live if AnalysisResult is frozen?"
+  ],
+  "success_criteria_for_full_project": {
+    "primary": "TrendScore distinguishes improving from flat from declining when final_score_base is identical (T-01 PASS)",
+    "secondary": [
+      "T-02 PASS: no reward for nominal-only growth",
+      "T-03 PASS: no double-reward for correlated metrics",
+      "T-04 PASS: engine rewards change, not level",
+      "behavior matrix 8/8 match",
+      "17-symbol smoke test PASS (Phase 4, EXPERIMENTAL only)",
+      "106-symbol acceptance PASS (Phase 6, OPERATIONAL)"
+    ],
+    "not_claimed": [
+      "predictive power",
+      "IC validation",
+      "trading validity",
+      "optimal weights",
+      "calibrated thresholds",
+      "operational validity from 17 symbols"
+    ]
+  },
+  "signature": {
+    "owner_approval_required": true,
+    "owner_signature": "OWNER_DELEGATED_SESSION_2026-11-05",
+    "signature_date": "2026-11-05",
+    "authorizes_phases": [
+      "phase_0",
+      "phase_1"
+    ],
+    "does_not_authorize": [
+      "phase_2",
+      "phase_3",
+      "phase_4",
+      "phase_5",
+      "phase_6",
+      "phase_7",
+      "phase_8"
+    ],
+    "notes": "Owner delegated execution authority in session 2026-11-05 (instruction: 'شروع کن به انجام اصلاحات' + 'تا انتهای مسیر تحلیل کن خودت و نتیجه رو انجام بده'). This delegation authorizes Phase 1a/1b/1c only (all read-only). Phase 2+ still requires explicit owner approval per signature_scope. v0.2.3 is a documentation amendment; it does not expand or narrow the v0.2.2c signature scope."
+  },
+  "created_at_v0_2_2": "2026-11-05",
+  "v0_2_2_amendment_note": "v0.2.2 adds 9 amendment sections + restructures phase_1 (1a/1b/1c) and phase_3 (3a/3b). Original v0.2.1 content preserved byte-for-byte except for new keys.",
+  "priority_note": {
+    "statement": "Business Trend Scoring is an independent R&D track, NOT a replacement for outstanding FIS technical debt.",
+    "context": "FIS_MEMORY §2.3 lists 5 open findings; §2.4 lists 6 blocked items. Business Trend does not supersede them.",
+    "rule": "Any P1 finding related to Trend input data (industry, temporal integrity, metric coverage) MUST be resolved before Phase 3b (engine implementation).",
+    "unrelated_p1_policy": "Unrelated P1 findings (e.g. F-149, F-150, Phase 3 skeleton) are tracked in parallel, not on the critical path.",
+    "owner_decision_required": true
+  },
+  "gui_display_policy": {
+    "until_phase_7": "adjusted_final_score MUST NOT be displayed in GUI. trend_state remains internal.",
+    "phase_7_experimental_display": {
+      "required": true,
+      "fields_to_show_separately": [
+        {
+          "field": "final_score",
+          "label": "امتیاز رسمی FIS"
+        },
+        {
+          "field": "trend_score",
+          "label": "امتیاز روند بنیادی"
+        },
+        {
+          "field": "trend_adjustment",
+          "label": "تعدیل آزمایشی روند"
+        },
+        {
+          "field": "adjusted_final_score",
+          "label": "امتیاز ترکیبی آزمایشی"
+        }
+      ],
+      "required_warning_label": "غیررسمی ـ آزمایشی",
+      "default_sort_field": "final_score",
+      "adjusted_sort_allowed": false,
+      "recommendation_source": "final_score only (adjusted never drives recommendation)"
+    },
+    "post_operational_acceptance": {
+      "requires": "explicit owner approval + 106-symbol validation",
+      "adjusted_can_replace_final": "requires SEPARATE owner decision (phase 8)",
+      "note": "Even at ARCHIVED_EXPERIMENTAL, adjusted_final_score must not be used for ranking or recommendation."
+    }
+  },
+  "metric_path_decision": {
+    "paths_under_evaluation": [
+      {
+        "path_id": "path_1_window_rates",
+        "data_fields": [
+          "revenue_growth_1m",
+          "revenue_growth_3m",
+          "revenue_growth_5m",
+          "revenue_growth_9m"
+        ],
+        "nature": "Window-overlapping rate trend",
+        "concern": "Overlapping windows → 5 observations are NOT statistically independent.",
+        "usable_if": "Phase 1b demonstrates independent economic information per window"
+      },
+      {
+        "path_id": "path_2_monthly_series",
+        "data_fields": [
+          "rev_growth_1",
+          "rev_growth_2",
+          "rev_growth_3",
+          "rev_growth_4",
+          "rev_growth_5"
+        ],
+        "nature": "Sequential monthly growth rates",
+        "concern": "Semantic meaning of rev_growth_N is not proven. Prior evidence (473/479 match to revenue_growth_1m) is suggestive but not conclusive.",
+        "usable_if": "Phase 1b demonstrates true monthly sequence + semantic verification"
+      }
+    ],
+    "decision_rule": "Phase 2 MUST select ONE primary path OR justify combining both after Phase 1b data audit. Silent dual-weighting is forbidden.",
+    "forbidden": "Both paths MUST NOT both receive full weight until overlap is proven below threshold (TBD in Phase 2)."
+  },
+  "existing_trend_audit_requirement": {
+    "phase": "1c",
+    "title": "EXISTING_TREND_SCORE_IMPACT_AUDIT",
+    "rationale": "pipeline.py registers trend_state into FactorRegistry. TrendScore without measuring existing trend effect risks double-counting.",
+    "questions_to_answer": [
+      "Which trend signals are produced in trend_state?",
+      "Which signals reach FactorRegistry?",
+      "Which signals actually flow into final_score?",
+      "What is the weight/magnitude of each?",
+      "Are trend signals recomputed in other modules?",
+      "Can the current trend effect on final_score be measured?",
+      "Does the new engine overlap with existing signals?"
+    ],
+    "method": {
+      "approach": "Ablation test, not code review alone",
+      "steps": [
+        "Run baseline with identical input data",
+        "Run with trend signals disabled/neutralized",
+        "Compare final_score",
+        "Measure effect at module and final level"
+      ],
+      "tolerance": "Measure in points (0-100 scale)"
+    },
+    "blocking_requirement": "Phase 2 formula design MUST NOT be approved until Phase 1c completes.",
+    "sensitivity_note": "If existing trend effect is >=10%, new TrendScore adding another 10% risks double-counting. If <=1%, no structural risk.",
+    "status": "MANDATORY"
+  },
+  "state_enums": {
+    "definitions": {
+      "PROTOTYPE_VALIDATED": "Engine passes synthetic tests; not tested on real data",
+      "EXPERIMENTAL_17": "Validated on 17-symbol test set only",
+      "OPERATIONAL_VALIDATED": "Validated on 106+ symbols with sufficient data",
+      "BLOCKED_DATA": "Cannot progress due to insufficient data",
+      "ARCHIVED_EXPERIMENTAL": "Project closed without operational acceptance"
+    },
+    "TRADING_VALIDATED_rules": {
+      "remains_false_even_at_OPERATIONAL_VALIDATED": true,
+      "reasoning": "Fundamental analysis quality and trading performance are independent domains."
+    },
+    "auto_archive_deadline": null,
+    "auto_archive_note": "No automatic deadline. Owner may set a target date but it does not auto-promote state.",
+    "reopening_from_ARCHIVED": "Requires explicit owner reopen + new evidence."
+  },
+  "adjustment_scenarios": {
+    "three_scenarios": [
+      {
+        "name": "conservative",
+        "cap_range": "±2",
+        "expected_rank_changes": "<5%",
+        "use_case": "Safe integration with minimal disruption"
+      },
+      {
+        "name": "balanced",
+        "cap_range": "±5",
+        "expected_rank_changes": "5-15%",
+        "use_case": "Noticeable but controlled"
+      },
+      {
+        "name": "aggressive",
+        "cap_range": "±10",
+        "expected_rank_changes": "15-30%",
+        "use_case": "High sensitivity"
+      }
+    ],
+    "selection_metrics": [
+      "Mean and std of adjustment",
+      "Max and min adjustment",
+      "Number of rank changes",
+      "Number of star-boundary crossings",
+      "Sensitivity to metric weight perturbation",
+      "Overlap with final_score"
+    ],
+    "acceptance_rule": "Cap value selected in Phase 5 after simulation; NOT fixed in Phase 2.",
+    "sensitivity_failure_mode": "If small weight change → large rank change, root cause may be TrendScore sensitivity, NOT adjustment magnitude."
+  },
+  "trend_adjustment_formula_spec": {
+    "function_signature": "trend_adjustment = f(trend_score, coverage, stability, confidence)",
+    "neutral_point": {
+      "trend_score": 50,
+      "trend_adjustment": 0
+    },
+    "caps_and_floors": {
+      "definition_phase": 2,
+      "selection_phase": 5,
+      "value": "DEFERRED",
+      "candidates": [
+        3,
+        5,
+        8,
+        10
+      ]
+    },
+    "required_properties": [
+      "MONOTONICITY: higher trend_score → higher adjustment (weakly), for coverage above threshold",
+      "SMALL_CHANGE_STABILITY: small trend_score change → small adjustment change",
+      "ZERO_AT_NEUTRAL: trend_score=50 → adjustment=0",
+      "NULL_PROPAGATION: trend_score=null → adjustment=null",
+      "LOW_COVERAGE_DAMPING: coverage below threshold → adjustment reduced or null",
+      "NO_DOUBLE_COUNTING: adjustment MUST NOT correlate with final_score baseline",
+      "ASYMMETRIC_RULES: positive vs negative adjustment may use different caps if data-justified"
+    ],
+    "forbidden": [
+      "Adding trend_adjustment directly to final_score without going through validation",
+      "Substituting 0 for null trend_adjustment",
+      "Adjustment larger than cap (cap must be enforced)"
+    ],
+    "null_conditions": [
+      "trend_score is null",
+      "coverage below minimum threshold (TBD Phase 2)",
+      "stability below minimum threshold (TBD Phase 2)",
+      "confidence below minimum threshold (TBD Phase 2)",
+      "temporal_invalid flag set"
+    ]
+  },
+  "coverage_definitions": {
+    "dimensions": {
+      "metric_coverage": {
+        "numerator": "sum(importance of metrics with valid data)",
+        "denominator": "sum(importance of all trend-eligible metrics)",
+        "note": "Does not count correlated metrics twice"
+      },
+      "group_coverage": {
+        "numerator": "count of fundamental groups with computed trend",
+        "denominator": "total fundamental groups expected",
+        "groups": [
+          "operational_growth",
+          "profitability",
+          "cashflow",
+          "financial_strength"
+        ]
+      },
+      "temporal_coverage": {
+        "numerator": "count of valid adjacent transitions",
+        "denominator": "period_count - 1 (if period_count >= 2)",
+        "note": "A transition is valid if both endpoints have valid metric data"
+      },
+      "evidence_coverage": {
+        "numerator": "count of evidence items supporting economic change",
+        "denominator": "count of evidence items required (defined in Phase 2)",
+        "note": "Captures QUALITY of change, not just data availability"
+      }
+    },
+    "selection_rule": "All 4 must be measured in Phase 1b; production use selects 1-2 as gate conditions.",
+    "required_thresholds": {
+      "phase": 2,
+      "value": "DEFERRED",
+      "candidates": [
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9
+      ]
+    }
+  },
+  "trend_state_schema_spec": {
+    "purpose": "Define contract for trend engine output stored in AnalysisResult.trend_state",
+    "schema_version": "business_trend/v1",
+    "namespace": "trend_state.business_trend",
+    "backwards_compatibility": "trend_state.existing_trend_signals field MUST remain unchanged",
+    "fields": {
+      "schema_version": "string (e.g., 'business_trend/v1')",
+      "status": "enum: computed | insufficient_history | temporal_invalid | insufficient_coverage | null",
+      "trend_score": "float 0-100 or null",
+      "trend_adjustment": "float or null",
+      "adjusted_final_score": "float 0-100 or null",
+      "coverage": {
+        "metric_coverage": "float 0-1",
+        "group_coverage": "float 0-1",
+        "temporal_coverage": "float 0-1",
+        "evidence_coverage": "float 0-1"
+      },
+      "stability": "float 0-1 or null",
+      "confidence": "float 0-1 or null",
+      "period_integrity": {
+        "n_periods": "int",
+        "period_keys": "list of M labels",
+        "valid_transitions": "int",
+        "gap_periods": "list of missing M labels"
+      },
+      "metric_contributions": "dict: metric_name → contribution (float)",
+      "warnings": "list of strings",
+      "provenance": {
+        "engine_version": "string",
+        "config_hash": "string",
+        "computed_at": "ISO timestamp"
+      }
+    },
+    "null_rules": [
+      "status != 'computed' → trend_score, trend_adjustment, adjusted_final_score MUST be null",
+      "trend_adjustment null → adjusted_final_score null",
+      "No zero-substitution allowed"
+    ],
+    "validation_phase": "Phase 7 (when added to AnalysisResult via trend_state)"
+  },
+  "created_at_v0_2_2b": "2026-11-05",
+  "created_at_v0_2_2c": "2026-11-05",
+  "created_at_v0_2_3": "2026-11-05",
+  "v0_2_3_amendment_note": "v0.2.3 adds 4 documentation sections (L4 concept, null-gate refinement, cap deferral, phase_3b explicit approval). The v0.2.2c signature scope is preserved; phase authorization unchanged.",
+  "l4_behavioral_validation": {
+    "rationale": "L1 (structural) / L2 (contract) / L3 (file SHA) do NOT prove economic/behavioral correctness. A TrendScore engine can pass all three and still reward a declining company. L4 is the independent behavioral layer.",
+    "definition": "L4 = behavioral/economic correctness of the engine output, verified against independent oracle values on synthetic inputs, NOT by re-using the engine's own functions.",
+    "required_levels": [
+      "L1",
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "l4_pass_requires": [
+      "All T-01..T-25 synthetic tests pass (see design doc)",
+      "Test oracle is independent (hand-computed or separate implementation)",
+      "Direction correctness: up-metric up-trend → positive signal; up-metric down-trend → negative signal",
+      "Direction correctness: down-metric up-trend (bad) → negative signal; down-metric down-trend (good) → positive signal",
+      "Flat series → TrendScore=50",
+      "Level-vs-trend: high-flat → TrendScore∈[40,60]; medium-improving → TrendScore>60; high-declining → TrendScore<40",
+      "Missing data → null, not zero",
+      "Correlated metrics → no double reward"
+    ],
+    "l4_failure_blocks": [
+      "Phase 4",
+      "Phase 5",
+      "Phase 6",
+      "Phase 7"
+    ]
+  },
+  "null_gate_refinement": {
+    "prior_v0_2_2c": "if derived._trend_state is non-empty → trend_adjustment = null. This was too crude.",
+    "v0_2_3_clarifications": [
+      {
+        "point": "trend_score is INDEPENDENT of null-gate",
+        "detail": "trend_score can be computed even when legacy trend_state is active. It is diagnostic output, does not alter final_score."
+      },
+      {
+        "point": "trend_adjustment is the ONLY blocked field",
+        "detail": "Only trend_adjustment=null when legacy trend is effective. trend_score, coverage, stability, provenance remain available."
+      },
+      {
+        "point": "legacy_trend_effective is required",
+        "detail": "Do NOT use bool(_trend_state). Must compute whether legacy trend actually contributes a non-null, non-'stable' signal that would double-count with new TrendScore. Definition deferred to Phase 4 per-key ablation."
+      },
+      {
+        "point": "safe default while definition pending",
+        "detail": "When legacy_trend_effective is UNDEFINED, treat as True (fail-closed: block adjustment). This preserves safety without blocking trend_score computation."
+      }
+    ]
+  },
+  "cap_deferral_policy": {
+    "phase_3b": "NO hardcoded default cap. compute_trend_adjustment() requires explicit cap input. If cap=None, returns adjustment=null.",
+    "rationale": "cap=5 in prior draft was arbitrary. cap affects rank changes, star-boundary crossings, and recommendation flips. Must be selected via sensitivity analysis.",
+    "phase_5_selection": {
+      "candidates": [
+        3,
+        5,
+        8,
+        10
+      ],
+      "acceptance_metrics": [
+        "mean |adjustment|",
+        "rank changes vs baseline",
+        "star-boundary crossings",
+        "recommendation flips",
+        "overlap with existing trend_state effect",
+        "sensitivity to metric weight perturbation"
+      ]
+    },
+    "phase_3b_contract": "compute_trend_adjustment(trend_score, coverage, stability, confidence, cap) — cap is REQUIRED keyword arg. Engine returns adjustment=null if cap is None. No silent default."
+  },
+  "phase_3b_explicit_approval_required": {
+    "status": "BLOCKED_OWNER_APPROVAL",
+    "contract_reference": "signature_scope.phases_requiring_separate_approval",
+    "reason": "Phase 3b creates the first new product .py file (business_trend_score.py). General delegation 'analyze and proceed' does NOT override the specific phase-level approval requirement in the contract.",
+    "required_owner_statement": "Explicit statement such as: 'I approve Phase 3b: create business_trend_score.py as a standalone module with no pipeline integration, no final_score change, reduced scope (~300 lines minimal core), all T-01..T-25 tests, safe rollback (temp-file + rename), and NO hardcoded cap.'",
+    "what_approval_does_NOT_grant": [
+      "pipeline.py / core_base.py / orchestrator.py / history_store.py modification",
+      "final_score / stars / recommendation / risk_level change",
+      "GUI integration (Phase 7)",
+      "Exit from HONEST_FREEZE",
+      "TRADING_VALIDATED change",
+      "cap value selection (Phase 5)"
+    ]
+  },
+  "diagnostic_engine_activation_R1": {
+    "effective_release": "FIS_FINAL_R1_ACTIVE_TREND_ATTRIBUTION",
+    "engine_file": "business_trend_score_v3_2.py",
+    "engine_version": "v3.2.4-active-m-ordinal",
+    "status": "ACTIVE_DIAGNOSTIC",
+    "scope": "calculate and expose fundamental trend_score, trend_signal, group coverage and provenance",
+    "score_authority": "DIAGNOSTIC_ONLY",
+    "trend_adjustment": null,
+    "final_score_influence": false,
+    "stars_recommendation_risk_ranking_influence": false,
+    "time_contract": "user-defined M labels are the time identity; no separate calendar date, time or fiscal-period-end is required",
+    "generic_M": "valid standalone non-ordinal identity; cannot mix with M1..M999",
+    "economic_validation": "NOT_VERIFIED; no claim of investment-performance validation",
+    "explicit_owner_request": "2026-12-07"
+  },
+  "period_semantics_revision": {
+    "authority": "MONTHLY_ORDINAL_PERIOD_CONTRACT.json v1.1.0",
+    "observed_sequence": "Available M reports are ordered by numeric M identity and treated as consecutive observations for the analysis axis.",
+    "unexpected_label_jump": "Do not synthesize missing rows or penalize a label jump; preserve labels for audit.",
+    "horizon_fields": "revenue_growth_1m/3m/5m/9m are independent overlapping horizon inputs and must not be treated as consecutive observations."
+  },
+  "updated_at": "2026-12-17T00:00:00+03:30",
+  "b214_changes": {
+    "unit_normalization": "Mode+ key_metrics percentage-point values are normalized to ratios only when unit_map/Field Rules declare percent; ratio fields remain unchanged.",
+    "operational_growth_members": [
+      "prod_growth_5",
+      "sales_vol_growth_5"
+    ],
+    "temporal_basis": "actual M ordinal spacing; gaps are preserved in x-values and per-M changes.",
+    "recent_change_diagnostics": "latest per-M change is shown separately from Theil-Sen multi-period slope; jump candidates require materiality and >=3x prior median absolute per-M change (or materiality when prior median is zero).",
+    "authority": "DIAGNOSTIC_ONLY; trend_adjustment remains null; no final score/risk/recommendation/rank mutation."
+  }
+}

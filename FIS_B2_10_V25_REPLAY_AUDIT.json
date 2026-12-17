@@ -1,0 +1,207 @@
+{
+  "schema_version": "FIS_B2_10_V25_REPLAY_AUDIT/v1",
+  "source_archive": "خروجیv25.zip",
+  "build_id": "FIS-54.0.0-BUILD-20261213-R1.4B2.10-SHADOW-CANDIDATE",
+  "n_symbols": 66,
+  "input_policy": {
+    "user_confirmed_all_input_data_accepted": true,
+    "gui_input_unit_contracts_reopened": false,
+    "ratio_number_percent_contracts_changed": false,
+    "no_input_unit_or_data_entry_validation_changes": true
+  },
+  "execution_lineage": {
+    "analysis_run_id_unique_count": 1,
+    "parent_analysis_run_id_unique_count": 1,
+    "universe_run_id_unique_count": 1,
+    "calculation_hash_count_64hex": 66,
+    "period_counts": {
+      "M7": 64,
+      "M6": 2
+    },
+    "snapshot_coverage": {
+      "M7": 64,
+      "M6": 0,
+      "note": "One M7 universe snapshot covers 64 stocks; two M6 stocks are not mixed into M7 ranking."
+    }
+  },
+  "growth_repair": {
+    "v25_growth_module_mean": 13.7955,
+    "b2_10_growth_module_mean": 39.0273,
+    "mean_score_delta": 25.2318,
+    "penalty_applied_count": 26,
+    "penalty_not_triggered_count": 40,
+    "mean_penalty_rate": 0.1336,
+    "severe_penalty_rate_ge_50pct_count": 10,
+    "penalty_reference": "Confirmed inflation-adjusted average-monthly real growth 3m/5m; 9m provisional horizon excluded from decision-grade penalty.",
+    "growth_quality_component_in_growth_score": false,
+    "nominal_growth_stability_alias_as_real_removed": true,
+    "real_growth_stability_source": "RealGrowthEngine; diagnostic-only, not a Growth module score component.",
+    "real_9m_assumption_status": "PROVISIONAL_REQUIRES_PRODUCER_CONFIRMATION"
+  },
+  "decision_and_score_changes": {
+    "v25_gate_counts": {
+      "NO_VERDICT": 9,
+      "WEAK": 33,
+      "CONDITIONAL": 23,
+      "FULL": 1
+    },
+    "b2_10_gate_counts": {
+      "full": 63,
+      "conditional": 3
+    },
+    "v25_decision_usable_count": 57,
+    "b2_10_decision_usable_count": 65,
+    "v25_final_score_mean": 49.3368,
+    "b2_10_final_score_mean": 55.8867,
+    "final_score_delta_mean": 6.5498,
+    "final_score_delta_median": 8.0,
+    "final_score_delta_min": -0.17,
+    "final_score_delta_max": 10.1,
+    "recommendation_counts_v25": {
+      "null": 9,
+      "hold": 55,
+      "buy": 1,
+      "sell": 1
+    },
+    "recommendation_counts_b2_10": {
+      "reduce": 1,
+      "hold": 58,
+      "buy": 3,
+      "sell": 3,
+      "null": 1
+    },
+    "recommendation_changes": [
+      {
+        "symbol": "behpak",
+        "v25": null,
+        "b2_10": "reduce"
+      },
+      {
+        "symbol": "shekam",
+        "v25": null,
+        "b2_10": "hold"
+      },
+      {
+        "symbol": "shefars",
+        "v25": null,
+        "b2_10": "sell"
+      },
+      {
+        "symbol": "faira",
+        "v25": "hold",
+        "b2_10": "buy"
+      },
+      {
+        "symbol": "kerazi",
+        "v25": null,
+        "b2_10": "hold"
+      },
+      {
+        "symbol": "gazvin",
+        "v25": null,
+        "b2_10": "hold"
+      },
+      {
+        "symbol": "kapshir",
+        "v25": null,
+        "b2_10": "hold"
+      },
+      {
+        "symbol": "beterans",
+        "v25": null,
+        "b2_10": "sell"
+      },
+      {
+        "symbol": "defra",
+        "v25": null,
+        "b2_10": "hold"
+      },
+      {
+        "symbol": "fama",
+        "v25": "hold",
+        "b2_10": "buy"
+      }
+    ],
+    "star_changes_count": 41,
+    "risk_level_changes_count": 0,
+    "effective_weight_vectors_unchanged_count": 66,
+    "decision_strength_blocked_case": "bepeivand: decision_usable=false -> decision_strength=no_verdict (fixed semantic inconsistency)."
+  },
+  "global_selection": {
+    "ranked_period": "M7",
+    "ranked_count": 64,
+    "M6_not_ranked_count": 2,
+    "selection_score_count": 64,
+    "selection_rank_count": 64,
+    "official_decision_eligible_count": 0,
+    "authority": "DIAGNOSTIC_ONLY; Comparison Gate remains RESTRICTED.",
+    "score_basis": "Common weights: profitability .22, growth .29, valuation .21, financial_health .20, momentum .08.",
+    "selection_score_weights": {
+      "score": 0.4,
+      "peer": 0.25,
+      "risk": 0.2,
+      "evidence_confidence": 0.15
+    },
+    "old_globalized_selection_score_vs_b2_10_rank_shift_ge_5": 49,
+    "old_globalized_selection_score_vs_b2_10_max_rank_shift": 36,
+    "old_globalized_selection_score_vs_b2_10_top10_overlap": 7,
+    "isolated_global_peer_percentile_only_rank_shift_ge_5": 25,
+    "note": "Full B2.10 rank changes include common-weight score basis and globally scoped peer percentiles; isolated percentile-only test is the closer analogue to the previous report."
+  },
+  "industry_weight_audit_file": "FIS_B2_10_WEIGHT_SENSITIVITY_AUDIT_V25.json",
+  "trend_diagnostics": {
+    "canonical_score_direction_counts": {
+      "down": 43,
+      "up": 17,
+      "flat": 6
+    },
+    "operating_trend_direction_counts": {
+      "flat": 42,
+      "down": 7,
+      "up": 17
+    },
+    "business_trend_v3_2_direction_counts": {
+      "up": 36,
+      "down": 21,
+      "flat": 9
+    },
+    "m3_sensitivity_counts": {
+      "DIRECTION_SENSITIVE_TO_M3": 26,
+      "DIRECTION_STABLE_TO_M3": 34,
+      "NOT_ASSESSABLE": 6
+    },
+    "m3_direction_sensitive_count": 26,
+    "policy": "Trend engines remain diagnostic-only; no direct final_score integration."
+  },
+  "still_open": {
+    "comparison_gate_axes_unknown": [
+      "weight_regime",
+      "industry_profile",
+      "value_integrity"
+    ],
+    "index_alpha_unverified_symbols": 66,
+    "gold_alpha_unverified_symbols": 66,
+    "gold_suspected_price_jump_count": 18,
+    "gold_split_evidence_unverified_count": 48,
+    "rank_trajectory_insufficient_history_count": 66,
+    "revenue_growth_9m_producer_formula": "OPEN_P0",
+    "out_of_sample_economic_validation": "OPEN_P0",
+    "M3_source_event_vs_input_error": "OPEN_P1",
+    "Kapshir_V25_outA_vs_trend_snapshot_delta": "OPEN_P1_UNTIL_B2_10_TREND_AI_REGENERATION",
+    "Android_Pydroid3_acceptance": "NOT_PERFORMED",
+    "recommendation_vs_DSM_13_case_reconciliation": "NOT_REVALIDATED_NO_DSM_SOURCE_IN_CURRENT_ARCHIVE",
+    "ICR_extreme_values": "EXISTING_RATIO_CONTRACT_RANGE_REMAINS_UNCHANGED; no unit contract change made."
+  },
+  "governance": {
+    "shadow_only": true,
+    "trading_validated": false,
+    "config_version": 54,
+    "fh_weight": 0.2,
+    "lambda": 0.25,
+    "production_module_weights_changed": false,
+    "thresholds_changed": false,
+    "trend_ai_connected_to_final_score": false,
+    "common_weight_score_effect": "comparison/selection diagnostic only",
+    "official_cross_symbol_ranking": "blocked until all comparison gate axes PASS"
+  }
+}

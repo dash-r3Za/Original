@@ -1,0 +1,31 @@
+{
+  "patch_id": "FIS-ANDROID-GUI-STABILITY-PATCH1",
+  "base_release": "FIS_FINAL_SHADOW_R1_2026-12-06",
+  "base_archive_sha256": "67713abdfd8d98c22b7e6a677ec70fb307ffa9e09769f5ba582c8977957c5cf3",
+  "changed_files": {
+    "gui_core.py": {
+      "before_sha256": "61fb3754f8f052d3035a0a92d21ba13018440ba02e829eb34e704e2213cc33d2",
+      "after_sha256": "1d2765b9d3d459aea8a4e56fee76ec8862fb1cab8d2a3b0cb4e6bc1788928483",
+      "reason": "Destroy detached notebook tab frames and release references; pass Tk parent to single-period file dialogs."
+    },
+    "gui_display.py": {
+      "before_sha256": "5430d855d2b1b4211f4cc058c66852c7a9d3161993fcb10155135d7524158e04",
+      "after_sha256": "55cc3d361b5921906cd4a7f1a96bf2c4605c2e841667433cb976c85a395a5def",
+      "reason": "Pass root as parent to Trend AI Save dialog."
+    }
+  },
+  "added_files": {
+    "tests/test_tab_manager_lifecycle.py": "7b094c179d42895f8f1767d766f8071d32f0d7f49f05e04680876d5c4f911506",
+    "FIS_ANDROID_GUI_STABILITY_PATCH1_REPORT_FA.md": "e1a071ab0f2b6702c4fe8c1e9f033d767ebb7109554d85f1a74c13b72c935701"
+  },
+  "validation": {
+    "focused_tests": "2 passed",
+    "full_pytest": "251 passed",
+    "compileall": "PASS",
+    "android_pydroid3": "NOT RUN"
+  },
+  "scope": "GUI lifecycle and file-dialog ownership only; no analysis/scoring/decision logic changes",
+  "release_authority": "SHADOW ONLY",
+  "trading_validated": false,
+  "manifest_self_hash": "omitted_by_design"
+}

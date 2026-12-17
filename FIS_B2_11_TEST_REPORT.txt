@@ -1,0 +1,23 @@
+FIS R1.4B2.11 FINAL SHADOW - TEST REPORT
+Date: 2026-12-15
+
+pytest: PASS
+Result: 360 passed
+
+compileall: PASS
+
+V27 cross-output Summary replay: PASS
+- 54/54 Trend AI files paired with 54/54 out_A files.
+- 54/54 Summary objects contain mode_a_evidence.available=true.
+- 54/54 why_decision status becomes CURRENT_DECISION_EXPLAINED after explicit Mode-A decision_attribution injection.
+- 54/54 rendered Summary texts contain the Mode-A evidence block.
+- 54/54 Mode-A projections expose all five module pillar scores where supplied.
+- trend_diagnostics.temporal_significance is included in Summary and text report.
+- Missing values are preserved as null/N/A; no Trend-to-Mode-A inference.
+
+Mode-A unit detail projection: PASS (unit_contract_details forwarded only when producer supplied it).
+
+verify_final_device.py: PASS; System Preflight and active B2.11 manifest integrity PASS. Android/Pydroid3 GUI not executed in this host environment.
+
+Trading validation: NOT PERFORMED. SHADOW_ONLY=true; TRADING_VALIDATED=false.
+Economic walk-forward / out-of-sample validation: OPEN.

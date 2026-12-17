@@ -1,0 +1,2802 @@
+{
+  "schema_version": "factor_master_registry/v1",
+  "generated_at": "2026-11-13T21:50:56.490791+00:00",
+  "generator": "app1.py v1.0.0",
+  "sources": {
+    "effect_ledger": {
+      "path": "./effect_ledger.py",
+      "simple_effects": 92,
+      "loop_expanded_effects": 12,
+      "total": 104
+    },
+    "metric_registry": {
+      "path": "./metric_registry.py",
+      "total": 45
+    },
+    "deduplication_engine": {
+      "path": "./deduplication_engine.py",
+      "enum_members": 22,
+      "values": [
+        "capital_structure_debt",
+        "capital_structure_service",
+        "cashflow_trend",
+        "data_anomaly",
+        "data_consistency",
+        "debt_trend",
+        "dividend_sustainability",
+        "dividend_trend",
+        "earnings_quality",
+        "growth_quality",
+        "growth_quality_volume",
+        "inventory_health",
+        "inventory_trend",
+        "margin_stability",
+        "momentum_persistence",
+        "momentum_trend",
+        "operating_cashflow",
+        "price_divergence",
+        "revenue_trend",
+        "roe_trend",
+        "valuation_risk",
+        "valuation_trend"
+      ]
+    },
+    "pipeline": {
+      "path": "./pipeline.py",
+      "total": 12
+    },
+    "analyzers": {
+      "path": "./analyzers.py",
+      "classes": [
+        "ValuationAnalyzer",
+        "ProfitabilityAnalyzer",
+        "GrowthAnalyzer",
+        "FinancialHealthAnalyzer"
+      ],
+      "total_fields": 19
+    }
+  },
+  "factors": {
+    "EFF_FLAG_DEBT_HIGH": {
+      "factor_id": "EFF_FLAG_DEBT_HIGH",
+      "owner": "FlagEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "capital_structure_debt",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_DEBT_ASSET_FLAG_HIGH"
+      ],
+      "target_layer": "flags",
+      "target_field": "active_flags",
+      "notes": "Debt/Asset > 55% diagnostic flag (no numeric penalty)"
+    },
+    "EFF_RISK_DEBT_HIGH_DIAGNOSTIC": {
+      "factor_id": "EFF_RISK_DEBT_HIGH_DIAGNOSTIC",
+      "owner": "RiskEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "capital_structure_debt",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_DEBT_ASSET_RISK_HIGH"
+      ],
+      "target_layer": "risk",
+      "target_field": "risk_components.leverage",
+      "notes": "As of R12.4, debt_high floor has no numeric effect."
+    },
+    "EFF_FH_DEBT_HIGH_CAP": {
+      "factor_id": "EFF_FH_DEBT_HIGH_CAP",
+      "owner": "FinancialHealthAnalyzer",
+      "direction": "constraint",
+      "effect_type": "score_cap",
+      "diagnostic_only": false,
+      "double_count_group": "capital_structure_debt",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_DEBT_ASSET_FH_HIGH"
+      ],
+      "target_layer": "module_score",
+      "target_field": "financial_health.raw_score",
+      "notes": null
+    },
+    "EFF_POLICY_DEBT_HIGH": {
+      "factor_id": "EFF_POLICY_DEBT_HIGH",
+      "owner": "PolicyEngine",
+      "direction": "constraint",
+      "effect_type": "policy_modifier",
+      "diagnostic_only": false,
+      "double_count_group": "capital_structure_debt",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_DEBT_ASSET_POLICY_HIGH"
+      ],
+      "target_layer": "module_score",
+      "target_field": "profitability.score, growth.score",
+      "notes": null
+    },
+    "EFF_CONSTRAINT_DEBT_CRITICAL": {
+      "factor_id": "EFF_CONSTRAINT_DEBT_CRITICAL",
+      "owner": "ConstraintEngine",
+      "direction": "constraint",
+      "effect_type": "star_cap",
+      "diagnostic_only": false,
+      "double_count_group": "capital_structure_debt",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_DEBT_ASSET_CONSTRAINT_CRITICAL"
+      ],
+      "target_layer": "final_decision",
+      "target_field": "max_stars",
+      "notes": "Constraint فقط ستاره را محدود می‌کند."
+    },
+    "EFF_RISK_DEBT_CRITICAL": {
+      "factor_id": "EFF_RISK_DEBT_CRITICAL",
+      "owner": "RiskEngine",
+      "direction": "diagnostic",
+      "effect_type": "risk_critical",
+      "diagnostic_only": true,
+      "double_count_group": "capital_structure_debt",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_DEBT_ASSET_RISK_CRITICAL"
+      ],
+      "target_layer": "risk",
+      "target_field": "risk_level",
+      "notes": "Currently in diagnostic path; risk floor no longer numeric."
+    },
+    "EFF_FLAG_DEBT_CRITICAL": {
+      "factor_id": "EFF_FLAG_DEBT_CRITICAL",
+      "owner": "FlagEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "capital_structure_debt",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_FLAG_DEBT_CRITICAL"
+      ],
+      "target_layer": "flags",
+      "target_field": "active_flags",
+      "notes": "Critical flag for debt >= 100% (diagnostic only)"
+    },
+    "EFF_FLAG_PE_HIGH": {
+      "factor_id": "EFF_FLAG_PE_HIGH",
+      "owner": "FlagEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "valuation_risk",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_PE_FLAG_HIGH_WARNING"
+      ],
+      "target_layer": "flags",
+      "target_field": "active_flags",
+      "notes": "Diagnostic flag for high PE."
+    },
+    "EFF_RISK_PE_HIGH": {
+      "factor_id": "EFF_RISK_PE_HIGH",
+      "owner": "RiskEngine",
+      "direction": "negative_for_score",
+      "effect_type": "risk",
+      "diagnostic_only": false,
+      "double_count_group": "valuation_risk",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_PE_RISK_HIGH"
+      ],
+      "target_layer": "risk",
+      "target_field": "valuation_risk",
+      "notes": null
+    },
+    "EFF_RISK_PE_VERY_HIGH": {
+      "factor_id": "EFF_RISK_PE_VERY_HIGH",
+      "owner": "RiskEngine",
+      "direction": "negative_for_score",
+      "effect_type": "risk",
+      "diagnostic_only": false,
+      "double_count_group": "valuation_risk",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_PE_RISK_VERY_HIGH"
+      ],
+      "target_layer": "risk",
+      "target_field": "valuation_risk",
+      "notes": null
+    },
+    "EFF_OPPORTUNITY_PE_MAX": {
+      "factor_id": "EFF_OPPORTUNITY_PE_MAX",
+      "owner": "OpportunityBooster",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "valuation_risk",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_PE_OPPORTUNITY_MAX"
+      ],
+      "target_layer": "opportunity",
+      "target_field": "opportunity_state",
+      "notes": null
+    },
+    "EFF_VAL_PE_NEGATIVE": {
+      "factor_id": "EFF_VAL_PE_NEGATIVE",
+      "owner": "ValuationAnalyzer",
+      "direction": "modifier",
+      "effect_type": "score_set",
+      "diagnostic_only": false,
+      "double_count_group": "valuation_risk",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_VAL_PE_NEGATIVE"
+      ],
+      "target_layer": "module_score",
+      "target_field": "valuation.pe_score",
+      "notes": "Sets PE score to 10 when PE <= 0"
+    },
+    "EFF_VAL_PE_LOW_TRAP": {
+      "factor_id": "EFF_VAL_PE_LOW_TRAP",
+      "owner": "ValuationAnalyzer",
+      "direction": "diagnostic",
+      "effect_type": "flag",
+      "diagnostic_only": true,
+      "double_count_group": "valuation_risk",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_VAL_PE_LOW_TRAP"
+      ],
+      "target_layer": "flags",
+      "target_field": "active_flags",
+      "notes": "Diagnostic flag for possible value trap"
+    },
+    "EFF_VAL_PE_HIGH_WARNING": {
+      "factor_id": "EFF_VAL_PE_HIGH_WARNING",
+      "owner": "ValuationAnalyzer",
+      "direction": "diagnostic",
+      "effect_type": "flag",
+      "diagnostic_only": true,
+      "double_count_group": "valuation_risk",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_VAL_PE_HIGH_WARNING"
+      ],
+      "target_layer": "flags",
+      "target_field": "active_flags",
+      "notes": "Diagnostic flag for high PE"
+    },
+    "EFF_VAL_PE_EXTREME": {
+      "factor_id": "EFF_VAL_PE_EXTREME",
+      "owner": "ValuationAnalyzer",
+      "direction": "diagnostic",
+      "effect_type": "flag",
+      "diagnostic_only": true,
+      "double_count_group": "valuation_risk",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_VAL_PE_EXTREME"
+      ],
+      "target_layer": "flags",
+      "target_field": "active_flags",
+      "notes": "Diagnostic flag for extreme PE"
+    },
+    "EFF_VAL_ROE_NEGATIVE": {
+      "factor_id": "EFF_VAL_ROE_NEGATIVE",
+      "owner": "ValuationAnalyzer",
+      "direction": "diagnostic",
+      "effect_type": "branch_selection",
+      "diagnostic_only": true,
+      "double_count_group": "earnings_quality",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_VAL_ROE_NEGATIVE"
+      ],
+      "target_layer": "module_score",
+      "target_field": "valuation.pb_score",
+      "notes": "Selects negative ROE PB scoring branch"
+    },
+    "EFF_VAL_ROE_LOW": {
+      "factor_id": "EFF_VAL_ROE_LOW",
+      "owner": "ValuationAnalyzer",
+      "direction": "diagnostic",
+      "effect_type": "branch_selection",
+      "diagnostic_only": true,
+      "double_count_group": "earnings_quality",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_VAL_ROE_LOW"
+      ],
+      "target_layer": "module_score",
+      "target_field": "valuation.pb_score",
+      "notes": "Selects low ROE PB scoring branch"
+    },
+    "EFF_VAL_PB_ROE_HIGH": {
+      "factor_id": "EFF_VAL_PB_ROE_HIGH",
+      "owner": "ValuationAnalyzer",
+      "direction": "constraint",
+      "effect_type": "score_cap",
+      "diagnostic_only": false,
+      "double_count_group": "earnings_quality",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_VAL_PB_ROE_HIGH"
+      ],
+      "target_layer": "module_score",
+      "target_field": "valuation.pb_score",
+      "notes": "Caps PB score to 40 when ROE > 150%"
+    },
+    "EFF_PROF_ROE_MIN_VALID": {
+      "factor_id": "EFF_PROF_ROE_MIN_VALID",
+      "owner": "ProfitabilityAnalyzer",
+      "direction": "diagnostic",
+      "effect_type": "branch_selection",
+      "diagnostic_only": true,
+      "double_count_group": "earnings_quality",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_PROF_ROE_MIN_VALID"
+      ],
+      "target_layer": "module_score",
+      "target_field": "profitability.roe_score",
+      "notes": "Selects normal scoring vs default score branch"
+    },
+    "EFF_PROF_ROE_RISK_WEAK": {
+      "factor_id": "EFF_PROF_ROE_RISK_WEAK",
+      "owner": "ProfitabilityAnalyzer",
+      "direction": "negative_for_score",
+      "effect_type": "risk_modifier",
+      "diagnostic_only": false,
+      "double_count_group": "earnings_quality",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_PROF_ROE_RISK_WEAK"
+      ],
+      "target_layer": "module_score",
+      "target_field": "profitability.raw_score",
+      "notes": "Applies weak ROE penalty (base 0.25 + severity)"
+    },
+    "EFF_PROF_ROE_RISK_MODERATE": {
+      "factor_id": "EFF_PROF_ROE_RISK_MODERATE",
+      "owner": "ProfitabilityAnalyzer",
+      "direction": "negative_for_score",
+      "effect_type": "risk_modifier",
+      "diagnostic_only": false,
+      "double_count_group": "earnings_quality",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_PROF_ROE_RISK_MODERATE"
+      ],
+      "target_layer": "module_score",
+      "target_field": "profitability.raw_score",
+      "notes": "Applies moderate ROE penalty (base 0.10 + severity)"
+    },
+    "EFF_GROWTH_NEGATIVE_PENALTY": {
+      "factor_id": "EFF_GROWTH_NEGATIVE_PENALTY",
+      "owner": "GrowthAnalyzer",
+      "direction": "negative_for_score",
+      "effect_type": "risk_modifier",
+      "diagnostic_only": false,
+      "double_count_group": "growth_quality",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_GROWTH_NEGATIVE_PENALTY"
+      ],
+      "target_layer": "module_score",
+      "target_field": "growth.raw_score",
+      "notes": "Applies negative growth penalty"
+    },
+    "EFF_GROWTH_CONSISTENCY_LOW": {
+      "factor_id": "EFF_GROWTH_CONSISTENCY_LOW",
+      "owner": "GrowthAnalyzer",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "growth_quality",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_GROWTH_CONSISTENCY_LOW"
+      ],
+      "target_layer": "diagnostic",
+      "target_field": "growth.extra_notes",
+      "notes": "Diagnostic warning for low growth consistency"
+    },
+    "EFF_GROWTH_STABILITY_HIGH_RISK": {
+      "factor_id": "EFF_GROWTH_STABILITY_HIGH_RISK",
+      "owner": "RiskEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "growth_quality",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_GROWTH_STABILITY_HIGH"
+      ],
+      "target_layer": "diagnostic",
+      "target_field": "growth_stability_high_risk",
+      "notes": "Diagnostic flag for critically low growth stability"
+    },
+    "EFF_GROWTH_STABILITY_MODERATE_RISK": {
+      "factor_id": "EFF_GROWTH_STABILITY_MODERATE_RISK",
+      "owner": "RiskEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "growth_quality",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_GROWTH_STABILITY_MODERATE"
+      ],
+      "target_layer": "diagnostic",
+      "target_field": "growth_stability_moderate_risk",
+      "notes": "Diagnostic flag for moderately low growth stability"
+    },
+    "EFF_GROWTH_STABILITY_LOW_RISK": {
+      "factor_id": "EFF_GROWTH_STABILITY_LOW_RISK",
+      "owner": "RiskEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "growth_quality",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_GROWTH_STABILITY_LOW"
+      ],
+      "target_layer": "diagnostic",
+      "target_field": "growth_stability_low_risk",
+      "notes": "Diagnostic flag for low growth stability (aligned with HIGH/MODERATE pattern)"
+    },
+    "EFF_STRUCTURAL_GATE_LEVERAGE": {
+      "factor_id": "EFF_STRUCTURAL_GATE_LEVERAGE",
+      "owner": "RiskEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "capital_structure_debt",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_STRUCTURAL_GATE_LEVERAGE"
+      ],
+      "target_layer": "risk",
+      "target_field": "risk_level",
+      "notes": "F‑44 Structural Gate — leverage/ICR: leverage>=0.65 & icr<8 → high; leverage>=0.60 & icr<10 → medium; leverage>=0.55 → medium."
+    },
+    "EFF_STRUCTURAL_GATE_ROE": {
+      "factor_id": "EFF_STRUCTURAL_GATE_ROE",
+      "owner": "RiskEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "earnings_quality",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_STRUCTURAL_GATE_ROE"
+      ],
+      "target_layer": "risk",
+      "target_field": "risk_level",
+      "notes": "F‑44 Structural Gate — weak ROE: ROE (real or nominal) < 0.05 → raise risk level to at least medium."
+    },
+    "EFF_STRUCTURAL_GATE_CASH_QUALITY": {
+      "factor_id": "EFF_STRUCTURAL_GATE_CASH_QUALITY",
+      "owner": "RiskEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "operating_cashflow",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_STRUCTURAL_GATE_CASH"
+      ],
+      "target_layer": "risk",
+      "target_field": "risk_level",
+      "notes": "F‑44 Structural Gate — weak cash quality: canonical_cash_quality < 0.40 → raise risk level to at least medium."
+    },
+    "EFF_GROWTH_RECOVERY": {
+      "factor_id": "EFF_GROWTH_RECOVERY",
+      "owner": "Pipeline",
+      "direction": "categorical",
+      "effect_type": "pipeline_adjustment",
+      "diagnostic_only": false,
+      "double_count_group": "growth_recovery",
+      "source": "effect_ledger",
+      "source_thresholds": [],
+      "target_layer": "score",
+      "target_field": "final_score",
+      "notes": "Adds recovery amount to final_score; separate from growth_quality to avoid double counting."
+    },
+    "EFF_MOMENTUM_REAL_NEGATIVE": {
+      "factor_id": "EFF_MOMENTUM_REAL_NEGATIVE",
+      "owner": "MomentumAnalyzer",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "price_divergence",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_MOMENTUM_REAL_NEGATIVE"
+      ],
+      "target_layer": "diagnostic",
+      "target_field": "momentum.extra_notes",
+      "notes": "Diagnostic warning for negative real momentum"
+    },
+    "EFF_RISK_ROE_NOMINAL_CRITICAL": {
+      "factor_id": "EFF_RISK_ROE_NOMINAL_CRITICAL",
+      "owner": "RiskEngine",
+      "direction": "negative_for_score",
+      "effect_type": "risk",
+      "diagnostic_only": false,
+      "double_count_group": "earnings_quality",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_RISK_ROE_NOMINAL_CRITICAL",
+        "THR_RISK_ROE_REAL_BAD"
+      ],
+      "target_layer": "risk",
+      "target_field": "risk_components.profitability_nominal",
+      "notes": "Critical ROE risk adds 30 points"
+    },
+    "EFF_RISK_ROE_NOMINAL_HIGH": {
+      "factor_id": "EFF_RISK_ROE_NOMINAL_HIGH",
+      "owner": "RiskEngine",
+      "direction": "negative_for_score",
+      "effect_type": "risk",
+      "diagnostic_only": false,
+      "double_count_group": "earnings_quality",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_RISK_ROE_NOMINAL_HIGH"
+      ],
+      "target_layer": "risk",
+      "target_field": "risk_components.profitability_nominal",
+      "notes": "High ROE risk adds 20 points"
+    },
+    "EFF_RISK_ROE_NOMINAL_MODERATE": {
+      "factor_id": "EFF_RISK_ROE_NOMINAL_MODERATE",
+      "owner": "RiskEngine",
+      "direction": "negative_for_score",
+      "effect_type": "risk",
+      "diagnostic_only": false,
+      "double_count_group": "earnings_quality",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_RISK_ROE_NOMINAL_MODERATE",
+        "THR_RISK_ROE_REAL_GOOD"
+      ],
+      "target_layer": "risk",
+      "target_field": "risk_components.profitability_nominal",
+      "notes": "Moderate ROE risk adds 10 points"
+    },
+    "EFF_RISK_CFO_SEVERE_NEG": {
+      "factor_id": "EFF_RISK_CFO_SEVERE_NEG",
+      "owner": "RiskEngine",
+      "direction": "negative_for_score",
+      "effect_type": "risk",
+      "diagnostic_only": false,
+      "double_count_group": "operating_cashflow",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_RISK_CFO_SEVERE_NEG",
+        "THR_CASH_QUALITY_CRITICAL"
+      ],
+      "target_layer": "risk",
+      "target_field": "risk_components.cashflow",
+      "notes": "Severe negative CFO risk adds 20 points"
+    },
+    "EFF_RISK_CFO_NEG": {
+      "factor_id": "EFF_RISK_CFO_NEG",
+      "owner": "RiskEngine",
+      "direction": "negative_for_score",
+      "effect_type": "risk",
+      "diagnostic_only": false,
+      "double_count_group": "operating_cashflow",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_RISK_CFO_NEG",
+        "THR_CASH_QUALITY_HIGH_RISK"
+      ],
+      "target_layer": "risk",
+      "target_field": "risk_components.cashflow",
+      "notes": "Negative CFO risk adds 12 points"
+    },
+    "EFF_RISK_CFO_WEAK": {
+      "factor_id": "EFF_RISK_CFO_WEAK",
+      "owner": "RiskEngine",
+      "direction": "negative_for_score",
+      "effect_type": "risk",
+      "diagnostic_only": false,
+      "double_count_group": "operating_cashflow",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_RISK_CFO_WEAK",
+        "THR_CASH_QUALITY_WEAK"
+      ],
+      "target_layer": "risk",
+      "target_field": "risk_components.cashflow",
+      "notes": "Weak CFO risk adds 6 points"
+    },
+    "EFF_RISK_DPS_EPS_HIGH": {
+      "factor_id": "EFF_RISK_DPS_EPS_HIGH",
+      "owner": "RiskEngine",
+      "direction": "negative_for_score",
+      "effect_type": "risk",
+      "diagnostic_only": false,
+      "double_count_group": "dividend_sustainability",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_RISK_DPS_EPS_HIGH"
+      ],
+      "target_layer": "risk",
+      "target_field": "risk_components.dividend",
+      "notes": "High DPS/EPS risk adds 8 points"
+    },
+    "EFF_RISK_DPS_EPS_CRITICAL": {
+      "factor_id": "EFF_RISK_DPS_EPS_CRITICAL",
+      "owner": "RiskEngine",
+      "direction": "negative_for_score",
+      "effect_type": "risk",
+      "diagnostic_only": false,
+      "double_count_group": "dividend_sustainability",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_RISK_DPS_EPS_CRITICAL"
+      ],
+      "target_layer": "risk",
+      "target_field": "risk_components.dividend",
+      "notes": "Critical DPS/EPS risk adds 15 points"
+    },
+    "EFF_CONSTRAINT_PROFITABILITY_CRITICAL_ROE": {
+      "factor_id": "EFF_CONSTRAINT_PROFITABILITY_CRITICAL_ROE",
+      "owner": "ConstraintEngine",
+      "direction": "constraint",
+      "effect_type": "star_cap",
+      "diagnostic_only": false,
+      "double_count_group": "earnings_quality",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_CONSTRAINT_PROFITABILITY_CRITICAL_ROE"
+      ],
+      "target_layer": "final_decision",
+      "target_field": "max_stars",
+      "notes": "Constraint فقط ستاره را محدود می‌کند."
+    },
+    "EFF_CONSTRAINT_CASHFLOW_CRITICAL": {
+      "factor_id": "EFF_CONSTRAINT_CASHFLOW_CRITICAL",
+      "owner": "ConstraintEngine",
+      "direction": "constraint",
+      "effect_type": "star_cap",
+      "diagnostic_only": false,
+      "double_count_group": "operating_cashflow",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_CONSTRAINT_CASHFLOW_CRITICAL"
+      ],
+      "target_layer": "final_decision",
+      "target_field": "max_stars",
+      "notes": "Constraint فقط ستاره را محدود می‌کند."
+    },
+    "EFF_BUBBLE_RISK_HIGH": {
+      "factor_id": "EFF_BUBBLE_RISK_HIGH",
+      "owner": "BubbleRiskEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "valuation_risk",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_BUBBLE_RISK_HIGH"
+      ],
+      "target_layer": "risk",
+      "target_field": "bubble_risk",
+      "notes": "Diagnostic alert for high bubble risk"
+    },
+    "EFF_PRE_PRICED_GROWTH_HIGH": {
+      "factor_id": "EFF_PRE_PRICED_GROWTH_HIGH",
+      "owner": "PrePricedGrowthEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "valuation_risk",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_PRE_PRICED_GROWTH_HIGH"
+      ],
+      "target_layer": "risk",
+      "target_field": "pre_priced_growth",
+      "notes": "Diagnostic alert for high pre-priced growth"
+    },
+    "EFF_REAL_GROWTH_DISPERSION_LOW": {
+      "factor_id": "EFF_REAL_GROWTH_DISPERSION_LOW",
+      "owner": "RealGrowthEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "growth_quality",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_REAL_GROWTH_DISPERSION_LOW"
+      ],
+      "target_layer": "diagnostic",
+      "target_field": "real_growth_dispersion",
+      "notes": "Diagnostic flag for low real growth consistency"
+    },
+    "EFF_CAUSAL_DIVIDEND_WITHOUT_CASH": {
+      "factor_id": "EFF_CAUSAL_DIVIDEND_WITHOUT_CASH",
+      "owner": "CausalAnalyzer",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "dividend_sustainability",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_PAYOUT_CAUSAL_DIVIDEND_WITHOUT_CASH"
+      ],
+      "target_layer": "causal_audit",
+      "target_field": "causal_chains",
+      "notes": null
+    },
+    "EFF_RISK_PAYOUT_HIGH": {
+      "factor_id": "EFF_RISK_PAYOUT_HIGH",
+      "owner": "RiskEngine",
+      "direction": "negative_for_score",
+      "effect_type": "risk",
+      "diagnostic_only": false,
+      "double_count_group": "dividend_sustainability",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_PAYOUT_RISK_HIGH"
+      ],
+      "target_layer": "risk",
+      "target_field": "risk_components.dividend",
+      "notes": null
+    },
+    "EFF_RISK_PAYOUT_CRITICAL": {
+      "factor_id": "EFF_RISK_PAYOUT_CRITICAL",
+      "owner": "RiskEngine",
+      "direction": "negative_for_score",
+      "effect_type": "risk",
+      "diagnostic_only": false,
+      "double_count_group": "dividend_sustainability",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_PAYOUT_RISK_CRITICAL"
+      ],
+      "target_layer": "risk",
+      "target_field": "risk_components.dividend",
+      "notes": null
+    },
+    "EFF_SMART_RULE_PAYOUT_CRITICAL": {
+      "factor_id": "EFF_SMART_RULE_PAYOUT_CRITICAL",
+      "owner": "RecommendationEngine",
+      "direction": "constraint",
+      "effect_type": "star_cap",
+      "diagnostic_only": false,
+      "double_count_group": "dividend_sustainability",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_PAYOUT_SMART_RULE_CRITICAL"
+      ],
+      "target_layer": "recommendation",
+      "target_field": "max_stars",
+      "notes": null
+    },
+    "EFF_FLAG_ROE_REAL_SEVERE": {
+      "factor_id": "EFF_FLAG_ROE_REAL_SEVERE",
+      "owner": "FlagEngine",
+      "direction": "diagnostic",
+      "effect_type": "flag",
+      "diagnostic_only": true,
+      "double_count_group": "earnings_quality",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_FLAG_ROE_REAL_SEVERE"
+      ],
+      "target_layer": "flags",
+      "target_field": "active_flags",
+      "notes": "Diagnostic flag for real ROE severe negative"
+    },
+    "EFF_FLAG_ROE_REAL_MODERATE": {
+      "factor_id": "EFF_FLAG_ROE_REAL_MODERATE",
+      "owner": "FlagEngine",
+      "direction": "diagnostic",
+      "effect_type": "flag",
+      "diagnostic_only": true,
+      "double_count_group": "earnings_quality",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_FLAG_ROE_REAL_MODERATE"
+      ],
+      "target_layer": "flags",
+      "target_field": "active_flags",
+      "notes": "Diagnostic flag for real ROE moderate negative"
+    },
+    "EFF_FLAG_PFCF_CRITICAL": {
+      "factor_id": "EFF_FLAG_PFCF_CRITICAL",
+      "owner": "FlagEngine",
+      "direction": "diagnostic",
+      "effect_type": "flag",
+      "diagnostic_only": true,
+      "double_count_group": "valuation_risk",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_FLAG_PFCF_CRITICAL"
+      ],
+      "target_layer": "flags",
+      "target_field": "active_flags",
+      "notes": "Diagnostic flag for P/FCF critical"
+    },
+    "EFF_FLAG_EV_EBIT_CRITICAL": {
+      "factor_id": "EFF_FLAG_EV_EBIT_CRITICAL",
+      "owner": "FlagEngine",
+      "direction": "diagnostic",
+      "effect_type": "flag",
+      "diagnostic_only": true,
+      "double_count_group": "valuation_risk",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_FLAG_EV_EBIT_CRITICAL"
+      ],
+      "target_layer": "flags",
+      "target_field": "active_flags",
+      "notes": "Diagnostic flag for EV/EBIT critical (fixed to align with threshold)"
+    },
+    "EFF_RISK_EV_EBIT_HIGH": {
+      "factor_id": "EFF_RISK_EV_EBIT_HIGH",
+      "owner": "RiskEngine",
+      "direction": "negative_for_score",
+      "effect_type": "risk",
+      "diagnostic_only": false,
+      "double_count_group": "valuation_risk",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_RISK_EV_EBIT_HIGH"
+      ],
+      "target_layer": "risk",
+      "target_field": "risk_components.valuation",
+      "notes": "High EV/EBIT adds valuation risk points"
+    },
+    "EFF_POLICY_GROWTH_QUALITY_LOW": {
+      "factor_id": "EFF_POLICY_GROWTH_QUALITY_LOW",
+      "owner": "PolicyEngine",
+      "direction": "constraint",
+      "effect_type": "policy_modifier",
+      "diagnostic_only": false,
+      "double_count_group": "growth_quality",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_POLICY_GROWTH_QUALITY_LOW"
+      ],
+      "target_layer": "module_score",
+      "target_field": "growth.score",
+      "notes": "Low growth quality reduces growth score by 10%"
+    },
+    "EFF_POLICY_MOMENTUM_VALUATION_CONFLICT": {
+      "factor_id": "EFF_POLICY_MOMENTUM_VALUATION_CONFLICT",
+      "owner": "PolicyEngine",
+      "direction": "constraint",
+      "effect_type": "policy_modifier",
+      "diagnostic_only": false,
+      "double_count_group": "price_divergence",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_POLICY_MOMENTUM_VALUATION_CONFLICT"
+      ],
+      "target_layer": "module_score",
+      "target_field": "momentum.score",
+      "notes": "Momentum-valuation conflict reduces momentum score by 15%"
+    },
+    "EFF_GATE_FULL": {
+      "factor_id": "EFF_GATE_FULL",
+      "owner": "Pipeline",
+      "direction": "categorical",
+      "effect_type": "gate",
+      "diagnostic_only": false,
+      "double_count_group": "gate",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_GATE_FULL"
+      ],
+      "target_layer": "decision",
+      "target_field": "decision_confidence.gate",
+      "notes": null
+    },
+    "EFF_GATE_CONDITIONAL": {
+      "factor_id": "EFF_GATE_CONDITIONAL",
+      "owner": "Pipeline",
+      "direction": "categorical",
+      "effect_type": "gate",
+      "diagnostic_only": false,
+      "double_count_group": "gate",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_GATE_CONDITIONAL"
+      ],
+      "target_layer": "decision",
+      "target_field": "decision_confidence.gate",
+      "notes": "Conditional gate: 0.50 <= conviction < 0.65"
+    },
+    "EFF_GATE_WEAK_BOUNDARY": {
+      "factor_id": "EFF_GATE_WEAK_BOUNDARY",
+      "owner": "Pipeline",
+      "direction": "categorical",
+      "effect_type": "gate_boundary",
+      "diagnostic_only": false,
+      "double_count_group": "gate",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_GATE_WEAK_BOUNDARY"
+      ],
+      "target_layer": "decision",
+      "target_field": "decision_confidence.gate",
+      "notes": null
+    },
+    "EFF_STABILITY_FACTOR_MIN": {
+      "factor_id": "EFF_STABILITY_FACTOR_MIN",
+      "owner": "ConfidenceManager",
+      "direction": "modifier",
+      "effect_type": "confidence_modifier",
+      "diagnostic_only": false,
+      "double_count_group": "stability_factor",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_STABILITY_FACTOR_MIN"
+      ],
+      "target_layer": "confidence",
+      "target_field": "conviction",
+      "notes": null
+    },
+    "EFF_DATA_TRUST_GATE": {
+      "factor_id": "EFF_DATA_TRUST_GATE",
+      "owner": "Pipeline",
+      "direction": "categorical",
+      "effect_type": "gate",
+      "diagnostic_only": false,
+      "double_count_group": "data_trust",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_DATA_TRUST_GATE_THRESHOLD"
+      ],
+      "target_layer": "decision",
+      "target_field": "decision_gate_trace",
+      "notes": null
+    },
+    "EFF_RISK_DATA_FLOOR_DIAGNOSTIC": {
+      "factor_id": "EFF_RISK_DATA_FLOOR_DIAGNOSTIC",
+      "owner": "RiskEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "data_risk",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_RISK_DATA_FLOOR"
+      ],
+      "target_layer": "risk",
+      "target_field": "data_risk_floor",
+      "notes": "Diagnostic alert for data risk floor trigger"
+    },
+    "EFF_CASH_CONVERSION_STRONG": {
+      "factor_id": "EFF_CASH_CONVERSION_STRONG",
+      "owner": "DerivedMetrics",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "cash_conversion",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_CASH_CONVERSION_STRONG"
+      ],
+      "target_layer": "derived_metrics",
+      "target_field": "cash_conversion_band",
+      "notes": "Strong cash conversion band (>= 0.70) - informational"
+    },
+    "EFF_CASH_CONVERSION_HEALTHY": {
+      "factor_id": "EFF_CASH_CONVERSION_HEALTHY",
+      "owner": "DerivedMetrics",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "cash_conversion",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_CASH_CONVERSION_HEALTHY"
+      ],
+      "target_layer": "derived_metrics",
+      "target_field": "cash_conversion_band",
+      "notes": "Healthy cash conversion band (0.50-0.70) - informational"
+    },
+    "EFF_CASH_CONVERSION_WEAK": {
+      "factor_id": "EFF_CASH_CONVERSION_WEAK",
+      "owner": "DerivedMetrics",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "cash_conversion",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_CASH_CONVERSION_WEAK"
+      ],
+      "target_layer": "derived_metrics",
+      "target_field": "cash_conversion_band",
+      "notes": "Weak cash conversion band (< 0.35) - diagnostic"
+    },
+    "EFF_CASH_CONVERSION_CRITICAL": {
+      "factor_id": "EFF_CASH_CONVERSION_CRITICAL",
+      "owner": "DerivedMetrics",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "cash_conversion",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_CASH_CONVERSION_CRITICAL"
+      ],
+      "target_layer": "derived_metrics",
+      "target_field": "cash_conversion_band",
+      "notes": "Critical cash conversion band (< 0.25) - diagnostic"
+    },
+    "EFF_HIGH_ROE_HIGH_DEBT": {
+      "factor_id": "EFF_HIGH_ROE_HIGH_DEBT",
+      "owner": "RecommendationEngine",
+      "direction": "constraint",
+      "effect_type": "star_cap",
+      "diagnostic_only": true,
+      "double_count_group": "capital_structure_debt",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_HIGH_ROE_HIGH_DEBT"
+      ],
+      "target_layer": "recommendation",
+      "target_field": "max_stars",
+      "notes": "ALIGNED (DBT-005, app15 resolution): runtime behavior per Decision-2=B (PATCH-17) is diagnostic flag + star cap 3 via CAP_APPLIES_TO_DIAGNOSTIC_FLAGS whitelist. NO score effect. NO FactorEvent. Prior ledger entry (risk_modifier on module_score) was stale."
+    },
+    "EFF_FLAG_EPS_POSITIVE_CFO_WEAK": {
+      "factor_id": "EFF_FLAG_EPS_POSITIVE_CFO_WEAK",
+      "owner": "FlagEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "operating_cashflow",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_EPS_POSITIVE_CFO_WEAK"
+      ],
+      "target_layer": "flags",
+      "target_field": "active_flags",
+      "notes": "EPS positive but CFO weak indicates poor earnings quality (diagnostic only)"
+    },
+    "EFF_FLAG_HIGH_MARGIN_LOW_CASH": {
+      "factor_id": "EFF_FLAG_HIGH_MARGIN_LOW_CASH",
+      "owner": "FlagEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "operating_cashflow",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_HIGH_MARGIN_LOW_CASH"
+      ],
+      "target_layer": "flags",
+      "target_field": "active_flags",
+      "notes": "High accounting margin but low cash conversion indicates quality issue (diagnostic only)"
+    },
+    "EFF_GROWTH_QUALITY_CRITICAL": {
+      "factor_id": "EFF_GROWTH_QUALITY_CRITICAL",
+      "owner": "GrowthQualityEngine",
+      "direction": "constraint",
+      "effect_type": "star_cap",
+      "diagnostic_only": false,
+      "double_count_group": "growth_quality",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_GROWTH_QUALITY_CRITICAL"
+      ],
+      "target_layer": "recommendation",
+      "target_field": "max_stars",
+      "notes": "Growth quality critical caps stars to 3"
+    },
+    "EFF_MISSING_DATA_PENALTY": {
+      "factor_id": "EFF_MISSING_DATA_PENALTY",
+      "owner": "Pipeline",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "missing_data",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_MISSING_DATA_PENALTY"
+      ],
+      "target_layer": "score",
+      "target_field": "final_score",
+      "notes": "Holder for missing data penalty parameters; actual penalty applied in pipeline."
+    },
+    "EFF_TREND_MOMENTUM_WEAK_PERSISTENT_2M_DIAG": {
+      "factor_id": "EFF_TREND_MOMENTUM_WEAK_PERSISTENT_2M_DIAG",
+      "owner": "TrendStateEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "momentum_persistence",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_MOMENTUM_WEAK_PERSISTENT_2M"
+      ],
+      "target_layer": "trend_state",
+      "target_field": "momentum_persistence_2m_weak",
+      "notes": "Momentum weak for 2 consecutive months (diagnostic)"
+    },
+    "EFF_TREND_MOMENTUM_STRONG_PERSISTENT_2M_DIAG": {
+      "factor_id": "EFF_TREND_MOMENTUM_STRONG_PERSISTENT_2M_DIAG",
+      "owner": "TrendStateEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "momentum_persistence",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_MOMENTUM_STRONG_PERSISTENT_2M"
+      ],
+      "target_layer": "trend_state",
+      "target_field": "momentum_persistence_2m_strong",
+      "notes": "Momentum strong for 2 consecutive months (diagnostic)"
+    },
+    "EFF_TREND_MOMENTUM_REGIME_BREAK_DIAG": {
+      "factor_id": "EFF_TREND_MOMENTUM_REGIME_BREAK_DIAG",
+      "owner": "TrendStateEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "momentum_trend",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_MOMENTUM_REGIME_BREAK"
+      ],
+      "target_layer": "trend_state",
+      "target_field": "momentum_regime_break",
+      "notes": "Momentum regime break (diagnostic)"
+    },
+    "EFF_TREND_MOMENTUM_IMPROVING_DIAG": {
+      "factor_id": "EFF_TREND_MOMENTUM_IMPROVING_DIAG",
+      "owner": "TrendStateEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "momentum_trend",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_MOMENTUM_TREND_IMPROVING"
+      ],
+      "target_layer": "trend_state",
+      "target_field": "momentum_trend",
+      "notes": "Momentum trend improving (diagnostic)"
+    },
+    "EFF_TREND_MOMENTUM_DETERIORATING_DIAG": {
+      "factor_id": "EFF_TREND_MOMENTUM_DETERIORATING_DIAG",
+      "owner": "TrendStateEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "momentum_trend",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_MOMENTUM_TREND_DETERIORATING"
+      ],
+      "target_layer": "trend_state",
+      "target_field": "momentum_trend",
+      "notes": "Momentum trend deteriorating (diagnostic)"
+    },
+    "EFF_TREND_REVENUE_VOLUME_CONFIRMED_DIAG": {
+      "factor_id": "EFF_TREND_REVENUE_VOLUME_CONFIRMED_DIAG",
+      "owner": "TrendStateEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "revenue_trend",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_REVENUE_VOLUME_CONFIRMED"
+      ],
+      "target_layer": "trend_state",
+      "target_field": "revenue_volume_confirmed",
+      "notes": "Revenue growth confirmed by volume growth (diagnostic)"
+    },
+    "EFF_TREND_REVENUE_MARGIN_DIVERGENCE_DIAG": {
+      "factor_id": "EFF_TREND_REVENUE_MARGIN_DIVERGENCE_DIAG",
+      "owner": "TrendStateEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "revenue_trend",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_REVENUE_MARGIN_DIVERGENCE"
+      ],
+      "target_layer": "trend_state",
+      "target_field": "revenue_margin_divergence",
+      "notes": "Revenue growth with declining margin (diagnostic)"
+    },
+    "EFF_TREND_REAL_REVENUE_GROWTH_POSITIVE_DIAG": {
+      "factor_id": "EFF_TREND_REAL_REVENUE_GROWTH_POSITIVE_DIAG",
+      "owner": "TrendStateEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "revenue_trend",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_REAL_REVENUE_GROWTH_POSITIVE"
+      ],
+      "target_layer": "trend_state",
+      "target_field": "real_revenue_growth_positive",
+      "notes": "Real revenue growth positive (diagnostic)"
+    },
+    "EFF_TREND_NOMINAL_GROWTH_REAL_DECLINE_DIAG": {
+      "factor_id": "EFF_TREND_NOMINAL_GROWTH_REAL_DECLINE_DIAG",
+      "owner": "TrendStateEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "revenue_trend",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_NOMINAL_GROWTH_REAL_DECLINE"
+      ],
+      "target_layer": "trend_state",
+      "target_field": "nominal_growth_real_decline",
+      "notes": "Nominal growth positive but real growth negative (diagnostic)"
+    },
+    "EFF_TREND_CASHFLOW_IMPROVING_DIAG": {
+      "factor_id": "EFF_TREND_CASHFLOW_IMPROVING_DIAG",
+      "owner": "TrendStateEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "cashflow_trend",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_CASHFLOW_TREND_IMPROVING"
+      ],
+      "target_layer": "trend_state",
+      "target_field": "cashflow_trend",
+      "notes": "Cashflow trend improving (diagnostic)"
+    },
+    "EFF_TREND_CASHFLOW_DETERIORATING_DIAG": {
+      "factor_id": "EFF_TREND_CASHFLOW_DETERIORATING_DIAG",
+      "owner": "TrendStateEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "cashflow_trend",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_CASHFLOW_TREND_DETERIORATING"
+      ],
+      "target_layer": "trend_state",
+      "target_field": "cashflow_trend",
+      "notes": "Cashflow trend deteriorating (diagnostic)"
+    },
+    "EFF_TREND_DEBT_IMPROVING_DIAG": {
+      "factor_id": "EFF_TREND_DEBT_IMPROVING_DIAG",
+      "owner": "TrendStateEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "debt_trend",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_DEBT_TREND_IMPROVING"
+      ],
+      "target_layer": "trend_state",
+      "target_field": "debt_trend",
+      "notes": "Debt trend improving (diagnostic)"
+    },
+    "EFF_TREND_DEBT_DETERIORATING_DIAG": {
+      "factor_id": "EFF_TREND_DEBT_DETERIORATING_DIAG",
+      "owner": "TrendStateEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "debt_trend",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_DEBT_TREND_DETERIORATING"
+      ],
+      "target_layer": "trend_state",
+      "target_field": "debt_trend",
+      "notes": "Debt trend deteriorating (diagnostic)"
+    },
+    "EFF_TREND_MARGIN_STABILITY_LOW_DIAG": {
+      "factor_id": "EFF_TREND_MARGIN_STABILITY_LOW_DIAG",
+      "owner": "TrendStateEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "margin_stability",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_MARGIN_STABILITY_LOW"
+      ],
+      "target_layer": "trend_state",
+      "target_field": "margin_stability_low",
+      "notes": "Margin stability low (diagnostic)"
+    },
+    "EFF_TREND_VALUATION_COMPRESSION_DIAG": {
+      "factor_id": "EFF_TREND_VALUATION_COMPRESSION_DIAG",
+      "owner": "TrendStateEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "valuation_trend",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_VALUATION_COMPRESSION"
+      ],
+      "target_layer": "trend_state",
+      "target_field": "valuation_compression",
+      "notes": "Valuation compression (diagnostic)"
+    },
+    "EFF_TREND_VALUATION_EXPANSION_DIAG": {
+      "factor_id": "EFF_TREND_VALUATION_EXPANSION_DIAG",
+      "owner": "TrendStateEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "valuation_trend",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_VALUATION_EXPANSION"
+      ],
+      "target_layer": "trend_state",
+      "target_field": "valuation_expansion",
+      "notes": "Valuation expansion (diagnostic)"
+    },
+    "EFF_TREND_ROE_IMPROVING_DIAG": {
+      "factor_id": "EFF_TREND_ROE_IMPROVING_DIAG",
+      "owner": "TrendStateEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "roe_trend",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_ROE_IMPROVING"
+      ],
+      "target_layer": "trend_state",
+      "target_field": "roe_trend",
+      "notes": "ROE trend improving (diagnostic)"
+    },
+    "EFF_TREND_ROE_DETERIORATING_DIAG": {
+      "factor_id": "EFF_TREND_ROE_DETERIORATING_DIAG",
+      "owner": "TrendStateEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "roe_trend",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_ROE_DETERIORATING"
+      ],
+      "target_layer": "trend_state",
+      "target_field": "roe_trend",
+      "notes": "ROE trend deteriorating (diagnostic)"
+    },
+    "EFF_TREND_DIVIDEND_GROWTH_STABILITY_DIAG": {
+      "factor_id": "EFF_TREND_DIVIDEND_GROWTH_STABILITY_DIAG",
+      "owner": "TrendStateEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "dividend_trend",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_DIVIDEND_GROWTH_STABILITY"
+      ],
+      "target_layer": "trend_state",
+      "target_field": "dividend_growth_stability",
+      "notes": "Dividend growth stability (diagnostic)"
+    },
+    "EFF_TREND_DIVIDEND_DECLINE_DIAG": {
+      "factor_id": "EFF_TREND_DIVIDEND_DECLINE_DIAG",
+      "owner": "TrendStateEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "dividend_trend",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_DIVIDEND_DECLINE"
+      ],
+      "target_layer": "trend_state",
+      "target_field": "dividend_decline_trend",
+      "notes": "Dividend decline trend (diagnostic)"
+    },
+    "EFF_FLAG_PAYOUT_UNREALISTIC": {
+      "factor_id": "EFF_FLAG_PAYOUT_UNREALISTIC",
+      "owner": "FlagEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "dividend_sustainability",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_PAYOUT_UNREALISTIC"
+      ],
+      "target_layer": "flags",
+      "target_field": "active_flags",
+      "notes": "Diagnostic flag for unrealistic payout ratio (>200%)"
+    },
+    "EFF_FLAG_PAYOUT_UNREALISTIC_CRITICAL": {
+      "factor_id": "EFF_FLAG_PAYOUT_UNREALISTIC_CRITICAL",
+      "owner": "FlagEngine",
+      "direction": "diagnostic",
+      "effect_type": "diagnostic",
+      "diagnostic_only": true,
+      "double_count_group": "dividend_sustainability",
+      "source": "effect_ledger",
+      "source_thresholds": [
+        "THR_PAYOUT_UNREALISTIC_CRITICAL"
+      ],
+      "target_layer": "flags",
+      "target_field": "active_flags",
+      "notes": "Diagnostic flag for critically unrealistic payout ratio (>500%)"
+    },
+    "EFF_CLASSIFICATION_NEAR_BUY": {
+      "factor_id": "EFF_CLASSIFICATION_NEAR_BUY",
+      "owner": "ClassificationEngine",
+      "direction": "categorical",
+      "effect_type": "classification",
+      "diagnostic_only": false,
+      "double_count_group": "classification",
+      "source": "effect_ledger_loop",
+      "source_thresholds": [],
+      "target_layer": "classification",
+      "target_field": "best_label",
+      "notes": null
+    },
+    "EFF_CLASSIFICATION_WATCHLIST": {
+      "factor_id": "EFF_CLASSIFICATION_WATCHLIST",
+      "owner": "ClassificationEngine",
+      "direction": "categorical",
+      "effect_type": "classification",
+      "diagnostic_only": false,
+      "double_count_group": "classification",
+      "source": "effect_ledger_loop",
+      "source_thresholds": [],
+      "target_layer": "classification",
+      "target_field": "best_label",
+      "notes": null
+    },
+    "EFF_CLASSIFICATION_HOLD": {
+      "factor_id": "EFF_CLASSIFICATION_HOLD",
+      "owner": "ClassificationEngine",
+      "direction": "categorical",
+      "effect_type": "classification",
+      "diagnostic_only": false,
+      "double_count_group": "classification",
+      "source": "effect_ledger_loop",
+      "source_thresholds": [],
+      "target_layer": "classification",
+      "target_field": "best_label",
+      "notes": null
+    },
+    "EFF_CLASSIFICATION_NEUTRAL": {
+      "factor_id": "EFF_CLASSIFICATION_NEUTRAL",
+      "owner": "ClassificationEngine",
+      "direction": "categorical",
+      "effect_type": "classification",
+      "diagnostic_only": false,
+      "double_count_group": "classification",
+      "source": "effect_ledger_loop",
+      "source_thresholds": [],
+      "target_layer": "classification",
+      "target_field": "best_label",
+      "notes": null
+    },
+    "EFF_STARS_5": {
+      "factor_id": "EFF_STARS_5",
+      "owner": "RecommendationEngine",
+      "direction": "constraint",
+      "effect_type": "star_rating",
+      "diagnostic_only": false,
+      "double_count_group": "stars",
+      "source": "effect_ledger_loop",
+      "source_thresholds": [],
+      "target_layer": "final_decision",
+      "target_field": "stars_count",
+      "notes": null
+    },
+    "EFF_STARS_4": {
+      "factor_id": "EFF_STARS_4",
+      "owner": "RecommendationEngine",
+      "direction": "constraint",
+      "effect_type": "star_rating",
+      "diagnostic_only": false,
+      "double_count_group": "stars",
+      "source": "effect_ledger_loop",
+      "source_thresholds": [],
+      "target_layer": "final_decision",
+      "target_field": "stars_count",
+      "notes": null
+    },
+    "EFF_STARS_3": {
+      "factor_id": "EFF_STARS_3",
+      "owner": "RecommendationEngine",
+      "direction": "constraint",
+      "effect_type": "star_rating",
+      "diagnostic_only": false,
+      "double_count_group": "stars",
+      "source": "effect_ledger_loop",
+      "source_thresholds": [],
+      "target_layer": "final_decision",
+      "target_field": "stars_count",
+      "notes": null
+    },
+    "EFF_STARS_2": {
+      "factor_id": "EFF_STARS_2",
+      "owner": "RecommendationEngine",
+      "direction": "constraint",
+      "effect_type": "star_rating",
+      "diagnostic_only": false,
+      "double_count_group": "stars",
+      "source": "effect_ledger_loop",
+      "source_thresholds": [],
+      "target_layer": "final_decision",
+      "target_field": "stars_count",
+      "notes": null
+    },
+    "EFF_STARS_1": {
+      "factor_id": "EFF_STARS_1",
+      "owner": "RecommendationEngine",
+      "direction": "constraint",
+      "effect_type": "star_rating",
+      "diagnostic_only": false,
+      "double_count_group": "stars",
+      "source": "effect_ledger_loop",
+      "source_thresholds": [],
+      "target_layer": "final_decision",
+      "target_field": "stars_count",
+      "notes": null
+    },
+    "EFF_RISK_LEVEL_MEDIUM": {
+      "factor_id": "EFF_RISK_LEVEL_MEDIUM",
+      "owner": "RiskEngine",
+      "direction": "categorical",
+      "effect_type": "risk_level",
+      "diagnostic_only": false,
+      "double_count_group": "risk_level",
+      "source": "effect_ledger_loop",
+      "source_thresholds": [],
+      "target_layer": "risk",
+      "target_field": "risk_level",
+      "notes": null
+    },
+    "EFF_RISK_LEVEL_HIGH": {
+      "factor_id": "EFF_RISK_LEVEL_HIGH",
+      "owner": "RiskEngine",
+      "direction": "categorical",
+      "effect_type": "risk_level",
+      "diagnostic_only": false,
+      "double_count_group": "risk_level",
+      "source": "effect_ledger_loop",
+      "source_thresholds": [],
+      "target_layer": "risk",
+      "target_field": "risk_level",
+      "notes": null
+    },
+    "EFF_RISK_LEVEL_CRITICAL": {
+      "factor_id": "EFF_RISK_LEVEL_CRITICAL",
+      "owner": "RiskEngine",
+      "direction": "categorical",
+      "effect_type": "risk_level",
+      "diagnostic_only": false,
+      "double_count_group": "risk_level",
+      "source": "effect_ledger_loop",
+      "source_thresholds": [],
+      "target_layer": "risk",
+      "target_field": "risk_level",
+      "notes": null
+    },
+    "pe": {
+      "factor_id": "pe",
+      "owner": "MetricRegistry",
+      "direction": "negative",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "valuation",
+      "unit": "ratio",
+      "notes": "input metric direction=lower_better"
+    },
+    "pe_industry": {
+      "factor_id": "pe_industry",
+      "owner": "MetricRegistry",
+      "direction": "neutral",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "valuation",
+      "unit": "ratio",
+      "notes": "input metric direction=neutral"
+    },
+    "pb": {
+      "factor_id": "pb",
+      "owner": "MetricRegistry",
+      "direction": "negative",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "valuation",
+      "unit": "ratio",
+      "notes": "input metric direction=lower_better"
+    },
+    "ps_ratio": {
+      "factor_id": "ps_ratio",
+      "owner": "MetricRegistry",
+      "direction": "negative",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "valuation",
+      "unit": "ratio",
+      "notes": "input metric direction=lower_better"
+    },
+    "ev_ebit": {
+      "factor_id": "ev_ebit",
+      "owner": "MetricRegistry",
+      "direction": "negative",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "valuation",
+      "unit": "ratio",
+      "notes": "input metric direction=lower_better"
+    },
+    "p_fcf_company": {
+      "factor_id": "p_fcf_company",
+      "owner": "MetricRegistry",
+      "direction": "negative",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "valuation",
+      "unit": "ratio",
+      "notes": "input metric direction=lower_better"
+    },
+    "roe": {
+      "factor_id": "roe",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "profitability",
+      "unit": "ratio",
+      "notes": "input metric direction=higher_better"
+    },
+    "roa": {
+      "factor_id": "roa",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "profitability",
+      "unit": "ratio",
+      "notes": "input metric direction=higher_better"
+    },
+    "gross_margin_ttm": {
+      "factor_id": "gross_margin_ttm",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "profitability",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "ttm_operating_margin": {
+      "factor_id": "ttm_operating_margin",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "profitability",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "net_margin_ttm": {
+      "factor_id": "net_margin_ttm",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "profitability",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "operating_margin_q": {
+      "factor_id": "operating_margin_q",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "profitability",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "net_margin_q": {
+      "factor_id": "net_margin_q",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "profitability",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "debt_to_asset": {
+      "factor_id": "debt_to_asset",
+      "owner": "MetricRegistry",
+      "direction": "negative",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "financial_health",
+      "unit": "percent",
+      "notes": "input metric direction=lower_better"
+    },
+    "interest_coverage_ratio": {
+      "factor_id": "interest_coverage_ratio",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "financial_health",
+      "unit": "ratio",
+      "notes": "input metric direction=higher_better"
+    },
+    "debt_to_equity": {
+      "factor_id": "debt_to_equity",
+      "owner": "MetricRegistry",
+      "direction": "negative",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "financial_health",
+      "unit": "ratio",
+      "notes": "input metric direction=lower_better"
+    },
+    "operating_cash_to_revenue": {
+      "factor_id": "operating_cash_to_revenue",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "cashflow",
+      "unit": "ratio",
+      "notes": "input metric direction=higher_better"
+    },
+    "operating_cash_flow": {
+      "factor_id": "operating_cash_flow",
+      "owner": "MetricRegistry",
+      "direction": "categorical",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "cashflow",
+      "unit": "billion_toman",
+      "notes": "input metric direction=contextual"
+    },
+    "revenue_quarterly": {
+      "factor_id": "revenue_quarterly",
+      "owner": "MetricRegistry",
+      "direction": "categorical",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "cashflow",
+      "unit": "billion_toman",
+      "notes": "input metric direction=contextual"
+    },
+    "revenue_growth_1m": {
+      "factor_id": "revenue_growth_1m",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "growth",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "revenue_growth_3m": {
+      "factor_id": "revenue_growth_3m",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "growth",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "revenue_growth_5m": {
+      "factor_id": "revenue_growth_5m",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "growth",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "revenue_growth_9m": {
+      "factor_id": "revenue_growth_9m",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "growth",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "prod_growth_1": {
+      "factor_id": "prod_growth_1",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "growth_operational",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "prod_growth_2": {
+      "factor_id": "prod_growth_2",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "growth_operational",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "prod_growth_3": {
+      "factor_id": "prod_growth_3",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "growth_operational",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "prod_growth_4": {
+      "factor_id": "prod_growth_4",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "growth_operational",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "prod_growth_5": {
+      "factor_id": "prod_growth_5",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "growth_operational",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "sales_vol_growth_1": {
+      "factor_id": "sales_vol_growth_1",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "growth_operational",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "sales_vol_growth_2": {
+      "factor_id": "sales_vol_growth_2",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "growth_operational",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "sales_vol_growth_3": {
+      "factor_id": "sales_vol_growth_3",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "growth_operational",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "sales_vol_growth_4": {
+      "factor_id": "sales_vol_growth_4",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "growth_operational",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "sales_vol_growth_5": {
+      "factor_id": "sales_vol_growth_5",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "growth_operational",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "rev_growth_1": {
+      "factor_id": "rev_growth_1",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "growth_operational",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "rev_growth_2": {
+      "factor_id": "rev_growth_2",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "growth_operational",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "rev_growth_3": {
+      "factor_id": "rev_growth_3",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "growth_operational",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "rev_growth_4": {
+      "factor_id": "rev_growth_4",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "growth_operational",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "rev_growth_5": {
+      "factor_id": "rev_growth_5",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "growth_operational",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "momentum_1m": {
+      "factor_id": "momentum_1m",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "momentum",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "momentum_3m": {
+      "factor_id": "momentum_3m",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "momentum",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "momentum_6m": {
+      "factor_id": "momentum_6m",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "momentum",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "momentum_12m": {
+      "factor_id": "momentum_12m",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "momentum",
+      "unit": "percent",
+      "notes": "input metric direction=higher_better"
+    },
+    "price": {
+      "factor_id": "price",
+      "owner": "MetricRegistry",
+      "direction": "neutral",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "absolute",
+      "unit": "toman",
+      "notes": "input metric direction=neutral"
+    },
+    "eps": {
+      "factor_id": "eps",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "absolute",
+      "unit": "toman",
+      "notes": "input metric direction=higher_better"
+    },
+    "dps": {
+      "factor_id": "dps",
+      "owner": "MetricRegistry",
+      "direction": "positive",
+      "effect_type": "input_metric",
+      "diagnostic_only": true,
+      "double_count_group": "",
+      "source": "metric_registry",
+      "category": "absolute",
+      "unit": "toman",
+      "notes": "input metric direction=higher_better"
+    },
+    "DEDUP_GROUP_capital_structure_debt": {
+      "factor_id": "DEDUP_GROUP_capital_structure_debt",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "capital_structure_debt",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.CAPITAL_STRUCTURE_DEBT = capital_structure_debt"
+    },
+    "DEDUP_GROUP_capital_structure_service": {
+      "factor_id": "DEDUP_GROUP_capital_structure_service",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "capital_structure_service",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.CAPITAL_STRUCTURE_SERVICE = capital_structure_service"
+    },
+    "DEDUP_GROUP_earnings_quality": {
+      "factor_id": "DEDUP_GROUP_earnings_quality",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "earnings_quality",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.EARNINGS_QUALITY = earnings_quality"
+    },
+    "DEDUP_GROUP_valuation_risk": {
+      "factor_id": "DEDUP_GROUP_valuation_risk",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "valuation_risk",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.VALUATION_RISK = valuation_risk"
+    },
+    "DEDUP_GROUP_price_divergence": {
+      "factor_id": "DEDUP_GROUP_price_divergence",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "price_divergence",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.PRICE_DIVERGENCE = price_divergence"
+    },
+    "DEDUP_GROUP_dividend_sustainability": {
+      "factor_id": "DEDUP_GROUP_dividend_sustainability",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "dividend_sustainability",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.DIVIDEND_SUSTAINABILITY = dividend_sustainability"
+    },
+    "DEDUP_GROUP_growth_quality": {
+      "factor_id": "DEDUP_GROUP_growth_quality",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "growth_quality",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.GROWTH_QUALITY = growth_quality"
+    },
+    "DEDUP_GROUP_growth_quality_volume": {
+      "factor_id": "DEDUP_GROUP_growth_quality_volume",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "growth_quality_volume",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.GROWTH_QUALITY_VOLUME = growth_quality_volume"
+    },
+    "DEDUP_GROUP_data_consistency": {
+      "factor_id": "DEDUP_GROUP_data_consistency",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "data_consistency",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.DATA_CONSISTENCY = data_consistency"
+    },
+    "DEDUP_GROUP_operating_cashflow": {
+      "factor_id": "DEDUP_GROUP_operating_cashflow",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "operating_cashflow",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.OPERATING_CASHFLOW = operating_cashflow"
+    },
+    "DEDUP_GROUP_data_anomaly": {
+      "factor_id": "DEDUP_GROUP_data_anomaly",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "data_anomaly",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.DATA_ANOMALY = data_anomaly"
+    },
+    "DEDUP_GROUP_inventory_health": {
+      "factor_id": "DEDUP_GROUP_inventory_health",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "inventory_health",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.INVENTORY_HEALTH = inventory_health"
+    },
+    "DEDUP_GROUP_momentum_persistence": {
+      "factor_id": "DEDUP_GROUP_momentum_persistence",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "momentum_persistence",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.MOMENTUM_PERSISTENCE = momentum_persistence"
+    },
+    "DEDUP_GROUP_momentum_trend": {
+      "factor_id": "DEDUP_GROUP_momentum_trend",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "momentum_trend",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.MOMENTUM_TREND = momentum_trend"
+    },
+    "DEDUP_GROUP_revenue_trend": {
+      "factor_id": "DEDUP_GROUP_revenue_trend",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "revenue_trend",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.REVENUE_TREND = revenue_trend"
+    },
+    "DEDUP_GROUP_cashflow_trend": {
+      "factor_id": "DEDUP_GROUP_cashflow_trend",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "cashflow_trend",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.CASHFLOW_TREND = cashflow_trend"
+    },
+    "DEDUP_GROUP_debt_trend": {
+      "factor_id": "DEDUP_GROUP_debt_trend",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "debt_trend",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.DEBT_TREND = debt_trend"
+    },
+    "DEDUP_GROUP_margin_stability": {
+      "factor_id": "DEDUP_GROUP_margin_stability",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "margin_stability",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.MARGIN_STABILITY = margin_stability"
+    },
+    "DEDUP_GROUP_inventory_trend": {
+      "factor_id": "DEDUP_GROUP_inventory_trend",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "inventory_trend",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.INVENTORY_TREND = inventory_trend"
+    },
+    "DEDUP_GROUP_valuation_trend": {
+      "factor_id": "DEDUP_GROUP_valuation_trend",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "valuation_trend",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.VALUATION_TREND = valuation_trend"
+    },
+    "DEDUP_GROUP_roe_trend": {
+      "factor_id": "DEDUP_GROUP_roe_trend",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "roe_trend",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.ROE_TREND = roe_trend"
+    },
+    "DEDUP_GROUP_dividend_trend": {
+      "factor_id": "DEDUP_GROUP_dividend_trend",
+      "owner": "DeduplicationEngine",
+      "direction": "neutral",
+      "effect_type": "dedup_group",
+      "diagnostic_only": true,
+      "double_count_group": "dividend_trend",
+      "source": "deduplication_engine",
+      "notes": "DedupFactor.DIVIDEND_TREND = dividend_trend"
+    },
+    "STAGE_module_scores": {
+      "factor_id": "STAGE_module_scores",
+      "owner": "Pipeline",
+      "direction": "categorical",
+      "effect_type": "pipeline_stage",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "pipeline",
+      "notes": "stage in Pipeline.CANONICAL_EFFECT_CHAIN"
+    },
+    "STAGE_policy": {
+      "factor_id": "STAGE_policy",
+      "owner": "Pipeline",
+      "direction": "categorical",
+      "effect_type": "pipeline_stage",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "pipeline",
+      "notes": "stage in Pipeline.CANONICAL_EFFECT_CHAIN"
+    },
+    "STAGE_interaction": {
+      "factor_id": "STAGE_interaction",
+      "owner": "Pipeline",
+      "direction": "categorical",
+      "effect_type": "pipeline_stage",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "pipeline",
+      "notes": "stage in Pipeline.CANONICAL_EFFECT_CHAIN"
+    },
+    "STAGE_flags": {
+      "factor_id": "STAGE_flags",
+      "owner": "Pipeline",
+      "direction": "categorical",
+      "effect_type": "pipeline_stage",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "pipeline",
+      "notes": "stage in Pipeline.CANONICAL_EFFECT_CHAIN"
+    },
+    "STAGE_missing_data": {
+      "factor_id": "STAGE_missing_data",
+      "owner": "Pipeline",
+      "direction": "categorical",
+      "effect_type": "pipeline_stage",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "pipeline",
+      "notes": "stage in Pipeline.CANONICAL_EFFECT_CHAIN"
+    },
+    "STAGE_risk": {
+      "factor_id": "STAGE_risk",
+      "owner": "Pipeline",
+      "direction": "categorical",
+      "effect_type": "pipeline_stage",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "pipeline",
+      "notes": "stage in Pipeline.CANONICAL_EFFECT_CHAIN"
+    },
+    "STAGE_growth_recovery": {
+      "factor_id": "STAGE_growth_recovery",
+      "owner": "Pipeline",
+      "direction": "categorical",
+      "effect_type": "pipeline_stage",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "pipeline",
+      "notes": "stage in Pipeline.CANONICAL_EFFECT_CHAIN"
+    },
+    "STAGE_opportunity_booster": {
+      "factor_id": "STAGE_opportunity_booster",
+      "owner": "Pipeline",
+      "direction": "categorical",
+      "effect_type": "pipeline_stage",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "pipeline",
+      "notes": "stage in Pipeline.CANONICAL_EFFECT_CHAIN"
+    },
+    "STAGE_constraint": {
+      "factor_id": "STAGE_constraint",
+      "owner": "Pipeline",
+      "direction": "categorical",
+      "effect_type": "pipeline_stage",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "pipeline",
+      "notes": "stage in Pipeline.CANONICAL_EFFECT_CHAIN"
+    },
+    "STAGE_finalize": {
+      "factor_id": "STAGE_finalize",
+      "owner": "Pipeline",
+      "direction": "categorical",
+      "effect_type": "pipeline_stage",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "pipeline",
+      "notes": "stage in Pipeline.CANONICAL_EFFECT_CHAIN"
+    },
+    "STAGE_canonical_gate": {
+      "factor_id": "STAGE_canonical_gate",
+      "owner": "Pipeline",
+      "direction": "categorical",
+      "effect_type": "pipeline_stage",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "pipeline",
+      "notes": "stage in Pipeline.CANONICAL_EFFECT_CHAIN"
+    },
+    "STAGE_recommendation": {
+      "factor_id": "STAGE_recommendation",
+      "owner": "Pipeline",
+      "direction": "categorical",
+      "effect_type": "pipeline_stage",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "pipeline",
+      "notes": "stage in Pipeline.CANONICAL_EFFECT_CHAIN"
+    },
+    "ANALYZER_ValuationAnalyzer.ev_ebit": {
+      "factor_id": "ANALYZER_ValuationAnalyzer.ev_ebit",
+      "owner": "ValuationAnalyzer",
+      "direction": "neutral",
+      "effect_type": "analyzer_component",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "analyzers",
+      "notes": "contributed component in ValuationAnalyzer"
+    },
+    "ANALYZER_ValuationAnalyzer.p_fcf_company": {
+      "factor_id": "ANALYZER_ValuationAnalyzer.p_fcf_company",
+      "owner": "ValuationAnalyzer",
+      "direction": "neutral",
+      "effect_type": "analyzer_component",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "analyzers",
+      "notes": "contributed component in ValuationAnalyzer"
+    },
+    "ANALYZER_ValuationAnalyzer.pb": {
+      "factor_id": "ANALYZER_ValuationAnalyzer.pb",
+      "owner": "ValuationAnalyzer",
+      "direction": "neutral",
+      "effect_type": "analyzer_component",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "analyzers",
+      "notes": "contributed component in ValuationAnalyzer"
+    },
+    "ANALYZER_ValuationAnalyzer.pe": {
+      "factor_id": "ANALYZER_ValuationAnalyzer.pe",
+      "owner": "ValuationAnalyzer",
+      "direction": "neutral",
+      "effect_type": "analyzer_component",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "analyzers",
+      "notes": "contributed component in ValuationAnalyzer"
+    },
+    "ANALYZER_ValuationAnalyzer.ps_ratio": {
+      "factor_id": "ANALYZER_ValuationAnalyzer.ps_ratio",
+      "owner": "ValuationAnalyzer",
+      "direction": "neutral",
+      "effect_type": "analyzer_component",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "analyzers",
+      "notes": "contributed component in ValuationAnalyzer"
+    },
+    "ANALYZER_ValuationAnalyzer.valuation_gap": {
+      "factor_id": "ANALYZER_ValuationAnalyzer.valuation_gap",
+      "owner": "ValuationAnalyzer",
+      "direction": "neutral",
+      "effect_type": "analyzer_component",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "analyzers",
+      "notes": "contributed component in ValuationAnalyzer"
+    },
+    "ANALYZER_ProfitabilityAnalyzer.cash_quality": {
+      "factor_id": "ANALYZER_ProfitabilityAnalyzer.cash_quality",
+      "owner": "ProfitabilityAnalyzer",
+      "direction": "neutral",
+      "effect_type": "analyzer_component",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "analyzers",
+      "notes": "contributed component in ProfitabilityAnalyzer"
+    },
+    "ANALYZER_ProfitabilityAnalyzer.margin_composite": {
+      "factor_id": "ANALYZER_ProfitabilityAnalyzer.margin_composite",
+      "owner": "ProfitabilityAnalyzer",
+      "direction": "neutral",
+      "effect_type": "analyzer_component",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "analyzers",
+      "notes": "contributed component in ProfitabilityAnalyzer"
+    },
+    "ANALYZER_ProfitabilityAnalyzer.roa": {
+      "factor_id": "ANALYZER_ProfitabilityAnalyzer.roa",
+      "owner": "ProfitabilityAnalyzer",
+      "direction": "neutral",
+      "effect_type": "analyzer_component",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "analyzers",
+      "notes": "contributed component in ProfitabilityAnalyzer"
+    },
+    "ANALYZER_ProfitabilityAnalyzer.roe": {
+      "factor_id": "ANALYZER_ProfitabilityAnalyzer.roe",
+      "owner": "ProfitabilityAnalyzer",
+      "direction": "neutral",
+      "effect_type": "analyzer_component",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "analyzers",
+      "notes": "contributed component in ProfitabilityAnalyzer"
+    },
+    "ANALYZER_GrowthAnalyzer.prod": {
+      "factor_id": "ANALYZER_GrowthAnalyzer.prod",
+      "owner": "GrowthAnalyzer",
+      "direction": "neutral",
+      "effect_type": "analyzer_component",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "analyzers",
+      "notes": "contributed component in GrowthAnalyzer"
+    },
+    "ANALYZER_GrowthAnalyzer.quality": {
+      "factor_id": "ANALYZER_GrowthAnalyzer.quality",
+      "owner": "GrowthAnalyzer",
+      "direction": "neutral",
+      "effect_type": "analyzer_component",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "analyzers",
+      "notes": "contributed component in GrowthAnalyzer"
+    },
+    "ANALYZER_GrowthAnalyzer.rev1": {
+      "factor_id": "ANALYZER_GrowthAnalyzer.rev1",
+      "owner": "GrowthAnalyzer",
+      "direction": "neutral",
+      "effect_type": "analyzer_component",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "analyzers",
+      "notes": "contributed component in GrowthAnalyzer"
+    },
+    "ANALYZER_GrowthAnalyzer.rev3": {
+      "factor_id": "ANALYZER_GrowthAnalyzer.rev3",
+      "owner": "GrowthAnalyzer",
+      "direction": "neutral",
+      "effect_type": "analyzer_component",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "analyzers",
+      "notes": "contributed component in GrowthAnalyzer"
+    },
+    "ANALYZER_GrowthAnalyzer.rev9": {
+      "factor_id": "ANALYZER_GrowthAnalyzer.rev9",
+      "owner": "GrowthAnalyzer",
+      "direction": "neutral",
+      "effect_type": "analyzer_component",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "analyzers",
+      "notes": "contributed component in GrowthAnalyzer"
+    },
+    "ANALYZER_GrowthAnalyzer.vol": {
+      "factor_id": "ANALYZER_GrowthAnalyzer.vol",
+      "owner": "GrowthAnalyzer",
+      "direction": "neutral",
+      "effect_type": "analyzer_component",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "analyzers",
+      "notes": "contributed component in GrowthAnalyzer"
+    },
+    "ANALYZER_FinancialHealthAnalyzer.debt_asset": {
+      "factor_id": "ANALYZER_FinancialHealthAnalyzer.debt_asset",
+      "owner": "FinancialHealthAnalyzer",
+      "direction": "neutral",
+      "effect_type": "analyzer_component",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "analyzers",
+      "notes": "contributed component in FinancialHealthAnalyzer"
+    },
+    "ANALYZER_FinancialHealthAnalyzer.debt_equity": {
+      "factor_id": "ANALYZER_FinancialHealthAnalyzer.debt_equity",
+      "owner": "FinancialHealthAnalyzer",
+      "direction": "neutral",
+      "effect_type": "analyzer_component",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "analyzers",
+      "notes": "contributed component in FinancialHealthAnalyzer"
+    },
+    "ANALYZER_FinancialHealthAnalyzer.icr": {
+      "factor_id": "ANALYZER_FinancialHealthAnalyzer.icr",
+      "owner": "FinancialHealthAnalyzer",
+      "direction": "neutral",
+      "effect_type": "analyzer_component",
+      "diagnostic_only": false,
+      "double_count_group": "",
+      "source": "analyzers",
+      "notes": "contributed component in FinancialHealthAnalyzer"
+    }
+  },
+  "factor_count": 202,
+  "overlaps": {
+    "factor_id_reused": [],
+    "double_count_group_with_multiple_numeric": [
+      {
+        "type": "double_count_group_with_multiple_numeric",
+        "group": "capital_structure_debt",
+        "factors": [
+          "EFF_FH_DEBT_HIGH_CAP",
+          "EFF_POLICY_DEBT_HIGH",
+          "EFF_CONSTRAINT_DEBT_CRITICAL",
+          "EFF_HIGH_ROE_HIGH_DEBT"
+        ],
+        "count": 4,
+        "note": "Multiple decision-grade effects share the same dedup_group. In runtime, dedup_engine allows only the first per (scope, group). Remaining ones are rejected. This is expected by design; flagged for audit."
+      },
+      {
+        "type": "double_count_group_with_multiple_numeric",
+        "group": "valuation_risk",
+        "factors": [
+          "EFF_RISK_PE_HIGH",
+          "EFF_RISK_PE_VERY_HIGH",
+          "EFF_VAL_PE_NEGATIVE",
+          "EFF_RISK_EV_EBIT_HIGH"
+        ],
+        "count": 4,
+        "note": "Multiple decision-grade effects share the same dedup_group. In runtime, dedup_engine allows only the first per (scope, group). Remaining ones are rejected. This is expected by design; flagged for audit."
+      },
+      {
+        "type": "double_count_group_with_multiple_numeric",
+        "group": "earnings_quality",
+        "factors": [
+          "EFF_VAL_PB_ROE_HIGH",
+          "EFF_PROF_ROE_RISK_WEAK",
+          "EFF_PROF_ROE_RISK_MODERATE",
+          "EFF_RISK_ROE_NOMINAL_CRITICAL",
+          "EFF_RISK_ROE_NOMINAL_HIGH",
+          "EFF_RISK_ROE_NOMINAL_MODERATE",
+          "EFF_CONSTRAINT_PROFITABILITY_CRITICAL_ROE"
+        ],
+        "count": 7,
+        "note": "Multiple decision-grade effects share the same dedup_group. In runtime, dedup_engine allows only the first per (scope, group). Remaining ones are rejected. This is expected by design; flagged for audit."
+      },
+      {
+        "type": "double_count_group_with_multiple_numeric",
+        "group": "growth_quality",
+        "factors": [
+          "EFF_GROWTH_NEGATIVE_PENALTY",
+          "EFF_POLICY_GROWTH_QUALITY_LOW",
+          "EFF_GROWTH_QUALITY_CRITICAL"
+        ],
+        "count": 3,
+        "note": "Multiple decision-grade effects share the same dedup_group. In runtime, dedup_engine allows only the first per (scope, group). Remaining ones are rejected. This is expected by design; flagged for audit."
+      },
+      {
+        "type": "double_count_group_with_multiple_numeric",
+        "group": "operating_cashflow",
+        "factors": [
+          "EFF_RISK_CFO_SEVERE_NEG",
+          "EFF_RISK_CFO_NEG",
+          "EFF_RISK_CFO_WEAK",
+          "EFF_CONSTRAINT_CASHFLOW_CRITICAL"
+        ],
+        "count": 4,
+        "note": "Multiple decision-grade effects share the same dedup_group. In runtime, dedup_engine allows only the first per (scope, group). Remaining ones are rejected. This is expected by design; flagged for audit."
+      },
+      {
+        "type": "double_count_group_with_multiple_numeric",
+        "group": "dividend_sustainability",
+        "factors": [
+          "EFF_RISK_DPS_EPS_HIGH",
+          "EFF_RISK_DPS_EPS_CRITICAL",
+          "EFF_RISK_PAYOUT_HIGH",
+          "EFF_RISK_PAYOUT_CRITICAL",
+          "EFF_SMART_RULE_PAYOUT_CRITICAL"
+        ],
+        "count": 5,
+        "note": "Multiple decision-grade effects share the same dedup_group. In runtime, dedup_engine allows only the first per (scope, group). Remaining ones are rejected. This is expected by design; flagged for audit."
+      },
+      {
+        "type": "double_count_group_with_multiple_numeric",
+        "group": "gate",
+        "factors": [
+          "EFF_GATE_FULL",
+          "EFF_GATE_CONDITIONAL",
+          "EFF_GATE_WEAK_BOUNDARY"
+        ],
+        "count": 3,
+        "note": "Multiple decision-grade effects share the same dedup_group. In runtime, dedup_engine allows only the first per (scope, group). Remaining ones are rejected. This is expected by design; flagged for audit."
+      },
+      {
+        "type": "double_count_group_with_multiple_numeric",
+        "group": "classification",
+        "factors": [
+          "EFF_CLASSIFICATION_NEAR_BUY",
+          "EFF_CLASSIFICATION_WATCHLIST",
+          "EFF_CLASSIFICATION_HOLD",
+          "EFF_CLASSIFICATION_NEUTRAL"
+        ],
+        "count": 4,
+        "note": "Multiple decision-grade effects share the same dedup_group. In runtime, dedup_engine allows only the first per (scope, group). Remaining ones are rejected. This is expected by design; flagged for audit."
+      },
+      {
+        "type": "double_count_group_with_multiple_numeric",
+        "group": "stars",
+        "factors": [
+          "EFF_STARS_5",
+          "EFF_STARS_4",
+          "EFF_STARS_3",
+          "EFF_STARS_2",
+          "EFF_STARS_1"
+        ],
+        "count": 5,
+        "note": "Multiple decision-grade effects share the same dedup_group. In runtime, dedup_engine allows only the first per (scope, group). Remaining ones are rejected. This is expected by design; flagged for audit."
+      },
+      {
+        "type": "double_count_group_with_multiple_numeric",
+        "group": "risk_level",
+        "factors": [
+          "EFF_RISK_LEVEL_MEDIUM",
+          "EFF_RISK_LEVEL_HIGH",
+          "EFF_RISK_LEVEL_CRITICAL"
+        ],
+        "count": 3,
+        "note": "Multiple decision-grade effects share the same dedup_group. In runtime, dedup_engine allows only the first per (scope, group). Remaining ones are rejected. This is expected by design; flagged for audit."
+      }
+    ]
+  },
+  "overlap_count": 10,
+  "extraction_errors": [],
+  "direction_note": "direction field is INFERRED from effect_type + diagnostic_only + magnitude. EFFECT_LEDGER does not store direction explicitly. Values: positive / negative / neutral / diagnostic / categorical / constraint / negative_for_score / modifier / unknown. This is a categorical audit descriptor, NOT a score-sign claim.",
+  "note": "Phase 1 audit artifact. Contains all scoring factors extracted from 6 source files via AST (no import, no exec). One factor per unique factor_id. Any source file NOT modified. See overlaps.factor_id_reused for potential double-counting."
+}

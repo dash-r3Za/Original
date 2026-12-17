@@ -1,0 +1,51 @@
+FIS R1.4 B2.14 FINAL SHADOW — FINAL TEST REPORT
+Build: FIS-54.0.0-BUILD-20261217-R1.4B2.14-FINAL-SHADOW
+Date: 2026-12-17
+
+UNIT / INTEGRATION TESTS
+- pytest: 388 PASSED, 0 FAILED, 0 SKIPPED
+- compileall: PASS
+
+HOST-SIDE RELEASE VERIFICATION
+- verify_final_device.py: PASS
+- System Preflight: PASS
+- Runtime module versions: 56/56 match active B2.14 manifest
+- Immutable source files: 355/355 SHA-256 matches
+- Manifest completeness: PASS
+- Release ZIP integrity: PASS (356 entries; all 355 immutable source hashes verified)
+- V30 output ZIP integrity: PASS (430 entries)
+- Contract registry integrity: PASS
+- Industry profile sanity: 17/17 profiles valid
+- Frozen production weights / thresholds: unchanged
+
+V30 REPLAY
+- Raw Trend symbols: 104
+- Period analyses: 677
+- out_A: 104
+- trend_ai: 104
+- Summary JSON: 104
+- Summary text: 104
+- Generation errors: 0
+- Summary errors: 0
+- One shared Comparison Session
+- Final Score delta vs B2.13: 0 nonzero deltas across 104 symbols; max absolute delta 0.0
+
+AUDIT STATUS
+- Weight Regime: RESTRICTED
+- Industry Profile: RESTRICTED
+- Value Integrity: RESTRICTED (82 PASS / 20 REVIEW / 2 BLOCK)
+- PIT eligibility: false for all 104 symbols due missing point-in-time provenance
+- Trend Engine v3.3.0 and jump diagnostics: DIAGNOSTIC_ONLY
+- Flags: 279; all TRIGGERED / diagnostic_only / decision_effect NONE; active_flags=0
+
+DEVICE ACCEPTANCE
+- Android/Pydroid3 GUI, storage and export: NOT RUN
+- Host-side verification is not a substitute for target-device acceptance.
+
+AUTHORITY
+SHADOW_ONLY=true
+TRADING_VALIDATED=false
+config_version=54
+fh_weight baseline=0.20
+lambda=0.25
+No production score, weight or threshold mutation.

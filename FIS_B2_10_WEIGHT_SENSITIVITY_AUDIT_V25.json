@@ -1,0 +1,1810 @@
+{
+  "schema_version": "FIS_B2_10_WEIGHT_SENSITIVITY_AUDIT/v1",
+  "source_archive": "خروجیv25.zip",
+  "n_symbols_total": 66,
+  "ranked_symbols": 64,
+  "excluded_from_common_period_rank": [
+    {
+      "symbol": "ghamino",
+      "reason": "latest_period_M6_not_M7"
+    },
+    {
+      "symbol": "alomina",
+      "reason": "latest_period_M6_not_M7"
+    }
+  ],
+  "ranking_period_scope": "M7_ONLY",
+  "method": "Read-only sensitivity using B2.10 replay module scores. Canonical industry-adjusted final_score is not changed. Common/equal scores are diagnostic-only. Ranks are descending; ties break by symbol.",
+  "common_weights": {
+    "profitability": 0.22,
+    "growth": 0.29,
+    "valuation": 0.21,
+    "financial_health": 0.2,
+    "momentum": 0.08
+  },
+  "equal_weights": {
+    "profitability": 0.2,
+    "growth": 0.2,
+    "valuation": 0.2,
+    "financial_health": 0.2,
+    "momentum": 0.2
+  },
+  "industry_sample_counts": {
+    "FOOD": 11,
+    "METALS": 6,
+    "PHARMA": 18,
+    "CHEMICALS": 10,
+    "METAL_PRODUCTS": 2,
+    "POWER": 6,
+    "TILE": 4,
+    "SUGAR": 3,
+    "NONMETAL_PRODUCTS": 4
+  },
+  "current_effective_weight_vectors_by_industry": {
+    "FOOD": {
+      "profitability": 0.235,
+      "growth": 0.2625,
+      "valuation": 0.2125,
+      "financial_health": 0.2125,
+      "momentum": 0.0775
+    },
+    "METALS": {
+      "profitability": 0.21,
+      "growth": 0.255,
+      "valuation": 0.245,
+      "financial_health": 0.205,
+      "momentum": 0.085
+    },
+    "PHARMA": {
+      "profitability": 0.235,
+      "growth": 0.2875,
+      "valuation": 0.2025,
+      "financial_health": 0.2025,
+      "momentum": 0.0725
+    },
+    "CHEMICALS": {
+      "profitability": 0.22,
+      "growth": 0.2625,
+      "valuation": 0.2325,
+      "financial_health": 0.205,
+      "momentum": 0.08
+    },
+    "METAL_PRODUCTS": {
+      "profitability": 0.22,
+      "growth": 0.2725,
+      "valuation": 0.2125,
+      "financial_health": 0.215,
+      "momentum": 0.08
+    },
+    "POWER": {
+      "profitability": 0.215,
+      "growth": 0.2425,
+      "valuation": 0.2125,
+      "financial_health": 0.245,
+      "momentum": 0.085
+    },
+    "TILE": {
+      "profitability": 0.22,
+      "growth": 0.2725,
+      "valuation": 0.215,
+      "financial_health": 0.2125,
+      "momentum": 0.08
+    },
+    "SUGAR": {
+      "profitability": 0.2275,
+      "growth": 0.255,
+      "valuation": 0.22,
+      "financial_health": 0.22,
+      "momentum": 0.0775
+    },
+    "NONMETAL_PRODUCTS": {
+      "profitability": 0.22,
+      "growth": 0.2675,
+      "valuation": 0.215,
+      "financial_health": 0.2175,
+      "momentum": 0.08
+    }
+  },
+  "comparisons": {
+    "common_weights_vs_current_industry_final_score": {
+      "n": 64,
+      "rank_shift_ge_5": 11,
+      "max_abs_rank_shift": 11,
+      "median_abs_rank_shift": 2.0,
+      "top10_overlap": 8,
+      "spearman_rank_correlation": 0.982326,
+      "per_symbol_rank_shift": {
+        "Farzin": 2,
+        "ardine": 1,
+        "behpak": 0,
+        "bemoto": 1,
+        "bepeivand": 0,
+        "besoigh": -6,
+        "beterans": -11,
+        "chodan": 0,
+        "dalbar": 4,
+        "damavand": 5,
+        "daro": -3,
+        "dasove": 2,
+        "ddana": 3,
+        "defara": 1,
+        "defra": -4,
+        "deghazi": 5,
+        "dejaber": -4,
+        "dekapsol": 3,
+        "deler": 1,
+        "delogma": -2,
+        "derahavar": -1,
+        "derazak": 1,
+        "desina": 4,
+        "desobhan": 3,
+        "detemad": -1,
+        "dezagros": -6,
+        "faira": 1,
+        "fama": 0,
+        "famali": 0,
+        "fanavard": 4,
+        "fanoval": 1,
+        "fesabzevar": 3,
+        "gapino": -1,
+        "garn": 1,
+        "gazvin": 4,
+        "gesfaha": 0,
+        "ghasino": -1,
+        "ghedane": 5,
+        "ghegol": -7,
+        "ghekorosh": -1,
+        "gheshadab": -1,
+        "ghezar": 1,
+        "golrest": -7,
+        "kalvand": 2,
+        "kapshir": -5,
+        "kaspian": 2,
+        "kehafez": 3,
+        "kehameda": -3,
+        "kekhak": -8,
+        "kepars": -2,
+        "kerazi": 2,
+        "kesave": 0,
+        "kimiya": 2,
+        "kochin": 6,
+        "kolor": 1,
+        "nann": 3,
+        "saina": 3,
+        "shamla": 4,
+        "shams": 2,
+        "shefars": -3,
+        "shekam": -4,
+        "shekarbon": -1,
+        "shekolor": -3,
+        "shesina": -1
+      }
+    },
+    "equal_weights_vs_current_industry_final_score": {
+      "n": 64,
+      "rank_shift_ge_5": 24,
+      "max_abs_rank_shift": 16,
+      "median_abs_rank_shift": 3.0,
+      "top10_overlap": 8,
+      "spearman_rank_correlation": 0.961813,
+      "per_symbol_rank_shift": {
+        "Farzin": 0,
+        "ardine": 1,
+        "behpak": 0,
+        "bemoto": 9,
+        "bepeivand": 0,
+        "besoigh": 7,
+        "beterans": -8,
+        "chodan": 0,
+        "dalbar": -4,
+        "damavand": 6,
+        "daro": -6,
+        "dasove": -2,
+        "ddana": -1,
+        "defara": 1,
+        "defra": -4,
+        "deghazi": -5,
+        "dejaber": -8,
+        "dekapsol": 16,
+        "deler": -6,
+        "delogma": 4,
+        "derahavar": 11,
+        "derazak": -3,
+        "desina": 6,
+        "desobhan": -3,
+        "detemad": -2,
+        "dezagros": -10,
+        "faira": 1,
+        "fama": 0,
+        "famali": 4,
+        "fanavard": 2,
+        "fanoval": 3,
+        "fesabzevar": 0,
+        "gapino": -1,
+        "garn": 6,
+        "gazvin": 6,
+        "gesfaha": -1,
+        "ghasino": 0,
+        "ghedane": 7,
+        "ghegol": -6,
+        "ghekorosh": -1,
+        "gheshadab": -2,
+        "ghezar": -10,
+        "golrest": 6,
+        "kalvand": 0,
+        "kapshir": -2,
+        "kaspian": -4,
+        "kehafez": 5,
+        "kehameda": -6,
+        "kekhak": -9,
+        "kepars": -4,
+        "kerazi": 1,
+        "kesave": -2,
+        "kimiya": 1,
+        "kochin": 3,
+        "kolor": 3,
+        "nann": 3,
+        "saina": 5,
+        "shamla": -3,
+        "shams": 6,
+        "shefars": 3,
+        "shekam": -7,
+        "shekarbon": -1,
+        "shekolor": -4,
+        "shesina": -1
+      }
+    }
+  },
+  "per_symbol": [
+    {
+      "symbol": "behpak",
+      "industry": "FOOD",
+      "final_score_industry": 38.57,
+      "common_weight_score": 40.398,
+      "equal_weight_score": 44.94,
+      "module_scores": {
+        "profitability": 54.6,
+        "growth": 7.2,
+        "valuation": 70.2,
+        "financial_health": 34.5,
+        "momentum": 58.2
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2625,
+        "valuation": 0.2125,
+        "financial_health": 0.2125,
+        "momentum": 0.0775
+      },
+      "rank_industry_final_score": 64,
+      "rank_common_weights": 64,
+      "rank_equal_weights": 64
+    },
+    {
+      "symbol": "Farzin",
+      "industry": "METALS",
+      "final_score_industry": 60.12,
+      "common_weight_score": 59.67,
+      "equal_weight_score": 63.78,
+      "module_scores": {
+        "profitability": 72.4,
+        "growth": 43.0,
+        "valuation": 74.8,
+        "financial_health": 43.9,
+        "momentum": 84.8
+      },
+      "effective_weights": {
+        "profitability": 0.21,
+        "growth": 0.255,
+        "valuation": 0.245,
+        "financial_health": 0.205,
+        "momentum": 0.085
+      },
+      "rank_industry_final_score": 20,
+      "rank_common_weights": 22,
+      "rank_equal_weights": 20
+    },
+    {
+      "symbol": "fanavard",
+      "industry": "METALS",
+      "final_score_industry": 61.43,
+      "common_weight_score": 60.95,
+      "equal_weight_score": 64.9,
+      "module_scores": {
+        "profitability": 65.7,
+        "growth": 41.8,
+        "valuation": 71.8,
+        "financial_health": 64.0,
+        "momentum": 81.2
+      },
+      "effective_weights": {
+        "profitability": 0.21,
+        "growth": 0.255,
+        "valuation": 0.245,
+        "financial_health": 0.205,
+        "momentum": 0.085
+      },
+      "rank_industry_final_score": 12,
+      "rank_common_weights": 16,
+      "rank_equal_weights": 14
+    },
+    {
+      "symbol": "delogma",
+      "industry": "PHARMA",
+      "final_score_industry": 55.67,
+      "common_weight_score": 57.949,
+      "equal_weight_score": 60.04,
+      "module_scores": {
+        "profitability": 66.4,
+        "growth": 49.6,
+        "valuation": 58.9,
+        "financial_health": 54.7,
+        "momentum": 70.6
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2875,
+        "valuation": 0.2025,
+        "financial_health": 0.2025,
+        "momentum": 0.0725
+      },
+      "rank_industry_final_score": 33,
+      "rank_common_weights": 31,
+      "rank_equal_weights": 37
+    },
+    {
+      "symbol": "dezagros",
+      "industry": "PHARMA",
+      "final_score_industry": 58.08,
+      "common_weight_score": 60.536,
+      "equal_weight_score": 64.74,
+      "module_scores": {
+        "profitability": 71.2,
+        "growth": 43.4,
+        "valuation": 64.2,
+        "financial_health": 60.1,
+        "momentum": 84.8
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2875,
+        "valuation": 0.2025,
+        "financial_health": 0.2025,
+        "momentum": 0.0725
+      },
+      "rank_industry_final_score": 25,
+      "rank_common_weights": 19,
+      "rank_equal_weights": 15
+    },
+    {
+      "symbol": "kimiya",
+      "industry": "CHEMICALS",
+      "final_score_industry": 59.41,
+      "common_weight_score": 59.329,
+      "equal_weight_score": 63.26,
+      "module_scores": {
+        "profitability": 75.0,
+        "growth": 39.7,
+        "valuation": 66.8,
+        "financial_health": 54.2,
+        "momentum": 80.6
+      },
+      "effective_weights": {
+        "profitability": 0.22,
+        "growth": 0.2625,
+        "valuation": 0.2325,
+        "financial_health": 0.205,
+        "momentum": 0.08
+      },
+      "rank_industry_final_score": 22,
+      "rank_common_weights": 24,
+      "rank_equal_weights": 23
+    },
+    {
+      "symbol": "ddana",
+      "industry": "PHARMA",
+      "final_score_industry": 50.31,
+      "common_weight_score": 51.207,
+      "equal_weight_score": 57.16,
+      "module_scores": {
+        "profitability": 73.2,
+        "growth": 13.1,
+        "valuation": 68.0,
+        "financial_health": 54.2,
+        "momentum": 77.3
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2875,
+        "valuation": 0.2025,
+        "financial_health": 0.2025,
+        "momentum": 0.0725
+      },
+      "rank_industry_final_score": 51,
+      "rank_common_weights": 54,
+      "rank_equal_weights": 50
+    },
+    {
+      "symbol": "chodan",
+      "industry": "METAL_PRODUCTS",
+      "final_score_industry": 53.42,
+      "common_weight_score": 55.196,
+      "equal_weight_score": 58.96,
+      "module_scores": {
+        "profitability": 66.5,
+        "growth": 50.7,
+        "valuation": 48.3,
+        "financial_health": 44.8,
+        "momentum": 84.5
+      },
+      "effective_weights": {
+        "profitability": 0.22,
+        "growth": 0.2725,
+        "valuation": 0.2125,
+        "financial_health": 0.215,
+        "momentum": 0.08
+      },
+      "rank_industry_final_score": 43,
+      "rank_common_weights": 43,
+      "rank_equal_weights": 43
+    },
+    {
+      "symbol": "kaspian",
+      "industry": "PHARMA",
+      "final_score_industry": 53.88,
+      "common_weight_score": 55.336,
+      "equal_weight_score": 60.28,
+      "module_scores": {
+        "profitability": 75.3,
+        "growth": 28.0,
+        "valuation": 54.6,
+        "financial_health": 64.2,
+        "momentum": 79.3
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2875,
+        "valuation": 0.2025,
+        "financial_health": 0.2025,
+        "momentum": 0.0725
+      },
+      "rank_industry_final_score": 40,
+      "rank_common_weights": 42,
+      "rank_equal_weights": 36
+    },
+    {
+      "symbol": "detemad",
+      "industry": "PHARMA",
+      "final_score_industry": 57.54,
+      "common_weight_score": 59.237,
+      "equal_weight_score": 62.82,
+      "module_scores": {
+        "profitability": 71.2,
+        "growth": 44.9,
+        "valuation": 57.6,
+        "financial_health": 60.2,
+        "momentum": 80.2
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2875,
+        "valuation": 0.2025,
+        "financial_health": 0.2025,
+        "momentum": 0.0725
+      },
+      "rank_industry_final_score": 27,
+      "rank_common_weights": 26,
+      "rank_equal_weights": 25
+    },
+    {
+      "symbol": "besoigh",
+      "industry": "POWER",
+      "final_score_industry": 60.51,
+      "common_weight_score": 62.259,
+      "equal_weight_score": 62.98,
+      "module_scores": {
+        "profitability": 68.8,
+        "growth": 52.9,
+        "valuation": 60.6,
+        "financial_health": 70.4,
+        "momentum": 62.2
+      },
+      "effective_weights": {
+        "profitability": 0.215,
+        "growth": 0.2425,
+        "valuation": 0.2125,
+        "financial_health": 0.245,
+        "momentum": 0.085
+      },
+      "rank_industry_final_score": 17,
+      "rank_common_weights": 11,
+      "rank_equal_weights": 24
+    },
+    {
+      "symbol": "fanoval",
+      "industry": "METALS",
+      "final_score_industry": 62.03,
+      "common_weight_score": 62.44,
+      "equal_weight_score": 65.26,
+      "module_scores": {
+        "profitability": 71.9,
+        "growth": 43.3,
+        "valuation": 67.7,
+        "financial_health": 69.8,
+        "momentum": 73.6
+      },
+      "effective_weights": {
+        "profitability": 0.21,
+        "growth": 0.255,
+        "valuation": 0.245,
+        "financial_health": 0.205,
+        "momentum": 0.085
+      },
+      "rank_industry_final_score": 9,
+      "rank_common_weights": 10,
+      "rank_equal_weights": 12
+    },
+    {
+      "symbol": "defara",
+      "industry": "PHARMA",
+      "final_score_industry": 62.72,
+      "common_weight_score": 63.322,
+      "equal_weight_score": 66.7,
+      "module_scores": {
+        "profitability": 73.2,
+        "growth": 53.7,
+        "valuation": 58.5,
+        "financial_health": 62.6,
+        "momentum": 85.5
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2875,
+        "valuation": 0.2025,
+        "financial_health": 0.2025,
+        "momentum": 0.0725
+      },
+      "rank_industry_final_score": 7,
+      "rank_common_weights": 8,
+      "rank_equal_weights": 8
+    },
+    {
+      "symbol": "shekolor",
+      "industry": "CHEMICALS",
+      "final_score_industry": 59.9,
+      "common_weight_score": 60.663,
+      "equal_weight_score": 64.24,
+      "module_scores": {
+        "profitability": 71.2,
+        "growth": 42.9,
+        "valuation": 57.0,
+        "financial_health": 71.5,
+        "momentum": 78.6
+      },
+      "effective_weights": {
+        "profitability": 0.22,
+        "growth": 0.2625,
+        "valuation": 0.2325,
+        "financial_health": 0.205,
+        "momentum": 0.08
+      },
+      "rank_industry_final_score": 21,
+      "rank_common_weights": 18,
+      "rank_equal_weights": 17
+    },
+    {
+      "symbol": "kochin",
+      "industry": "FOOD",
+      "final_score_industry": 63.08,
+      "common_weight_score": 62.24,
+      "equal_weight_score": 66.6,
+      "module_scores": {
+        "profitability": 75.8,
+        "growth": 40.8,
+        "valuation": 60.4,
+        "financial_health": 71.4,
+        "momentum": 84.6
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2625,
+        "valuation": 0.2125,
+        "financial_health": 0.2125,
+        "momentum": 0.0775
+      },
+      "rank_industry_final_score": 6,
+      "rank_common_weights": 12,
+      "rank_equal_weights": 9
+    },
+    {
+      "symbol": "shekam",
+      "industry": "CHEMICALS",
+      "final_score_industry": 53.2,
+      "common_weight_score": 55.412,
+      "equal_weight_score": 59.88,
+      "module_scores": {
+        "profitability": 63.8,
+        "growth": 51.5,
+        "valuation": 55.3,
+        "financial_health": 37.7,
+        "momentum": 91.1
+      },
+      "effective_weights": {
+        "profitability": 0.22,
+        "growth": 0.2625,
+        "valuation": 0.2325,
+        "financial_health": 0.205,
+        "momentum": 0.08
+      },
+      "rank_industry_final_score": 45,
+      "rank_common_weights": 41,
+      "rank_equal_weights": 38
+    },
+    {
+      "symbol": "shesina",
+      "industry": "CHEMICALS",
+      "final_score_industry": 67.28,
+      "common_weight_score": 69.332,
+      "equal_weight_score": 71.02,
+      "module_scores": {
+        "profitability": 68.8,
+        "growth": 65.3,
+        "valuation": 63.5,
+        "financial_health": 77.7,
+        "momentum": 79.8
+      },
+      "effective_weights": {
+        "profitability": 0.22,
+        "growth": 0.2625,
+        "valuation": 0.2325,
+        "financial_health": 0.205,
+        "momentum": 0.08
+      },
+      "rank_industry_final_score": 2,
+      "rank_common_weights": 1,
+      "rank_equal_weights": 1
+    },
+    {
+      "symbol": "derazak",
+      "industry": "PHARMA",
+      "final_score_industry": 58.1,
+      "common_weight_score": 59.26,
+      "equal_weight_score": 63.42,
+      "module_scores": {
+        "profitability": 71.3,
+        "growth": 48.6,
+        "valuation": 54.0,
+        "financial_health": 55.7,
+        "momentum": 87.5
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2875,
+        "valuation": 0.2025,
+        "financial_health": 0.2025,
+        "momentum": 0.0725
+      },
+      "rank_industry_final_score": 24,
+      "rank_common_weights": 25,
+      "rank_equal_weights": 21
+    },
+    {
+      "symbol": "deghazi",
+      "industry": "PHARMA",
+      "final_score_industry": 54.27,
+      "common_weight_score": 55.111,
+      "equal_weight_score": 60.5,
+      "module_scores": {
+        "profitability": 78.2,
+        "growth": 20.6,
+        "valuation": 58.9,
+        "financial_health": 66.5,
+        "momentum": 78.3
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2875,
+        "valuation": 0.2025,
+        "financial_health": 0.2025,
+        "momentum": 0.0725
+      },
+      "rank_industry_final_score": 39,
+      "rank_common_weights": 44,
+      "rank_equal_weights": 34
+    },
+    {
+      "symbol": "saina",
+      "industry": "CHEMICALS",
+      "final_score_industry": 57.82,
+      "common_weight_score": 58.478,
+      "equal_weight_score": 61.16,
+      "module_scores": {
+        "profitability": 60.8,
+        "growth": 48.9,
+        "valuation": 70.1,
+        "financial_health": 51.0,
+        "momentum": 75.0
+      },
+      "effective_weights": {
+        "profitability": 0.22,
+        "growth": 0.2625,
+        "valuation": 0.2325,
+        "financial_health": 0.205,
+        "momentum": 0.08
+      },
+      "rank_industry_final_score": 26,
+      "rank_common_weights": 29,
+      "rank_equal_weights": 31
+    },
+    {
+      "symbol": "ghegol",
+      "industry": "FOOD",
+      "final_score_industry": 55.05,
+      "common_weight_score": 59.008,
+      "equal_weight_score": 61.36,
+      "module_scores": {
+        "profitability": 61.7,
+        "growth": 57.4,
+        "valuation": 35.6,
+        "financial_health": 76.2,
+        "momentum": 75.9
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2625,
+        "valuation": 0.2125,
+        "financial_health": 0.2125,
+        "momentum": 0.0775
+      },
+      "rank_industry_final_score": 35,
+      "rank_common_weights": 28,
+      "rank_equal_weights": 29
+    },
+    {
+      "symbol": "dasove",
+      "industry": "PHARMA",
+      "final_score_industry": 50.46,
+      "common_weight_score": 51.755,
+      "equal_weight_score": 57.58,
+      "module_scores": {
+        "profitability": 75.8,
+        "growth": 9.8,
+        "valuation": 60.9,
+        "financial_health": 67.8,
+        "momentum": 73.6
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2875,
+        "valuation": 0.2025,
+        "financial_health": 0.2025,
+        "momentum": 0.0725
+      },
+      "rank_industry_final_score": 50,
+      "rank_common_weights": 52,
+      "rank_equal_weights": 48
+    },
+    {
+      "symbol": "ardine",
+      "industry": "FOOD",
+      "final_score_industry": 65.2,
+      "common_weight_score": 64.652,
+      "equal_weight_score": 67.38,
+      "module_scores": {
+        "profitability": 78.1,
+        "growth": 51.8,
+        "valuation": 58.8,
+        "financial_health": 68.7,
+        "momentum": 79.5
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2625,
+        "valuation": 0.2125,
+        "financial_health": 0.2125,
+        "momentum": 0.0775
+      },
+      "rank_industry_final_score": 4,
+      "rank_common_weights": 5,
+      "rank_equal_weights": 5
+    },
+    {
+      "symbol": "deler",
+      "industry": "PHARMA",
+      "final_score_industry": 49.83,
+      "common_weight_score": 51.755,
+      "equal_weight_score": 57.8,
+      "module_scores": {
+        "profitability": 74.4,
+        "growth": 13.8,
+        "valuation": 63.3,
+        "financial_health": 59.1,
+        "momentum": 78.4
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2875,
+        "valuation": 0.2025,
+        "financial_health": 0.2025,
+        "momentum": 0.0725
+      },
+      "rank_industry_final_score": 52,
+      "rank_common_weights": 53,
+      "rank_equal_weights": 46
+    },
+    {
+      "symbol": "derahavar",
+      "industry": "PHARMA",
+      "final_score_industry": 53.15,
+      "common_weight_score": 55.083,
+      "equal_weight_score": 54.4,
+      "module_scores": {
+        "profitability": 74.2,
+        "growth": 47.0,
+        "valuation": 60.9,
+        "financial_health": 42.9,
+        "momentum": 47.0
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2875,
+        "valuation": 0.2025,
+        "financial_health": 0.2025,
+        "momentum": 0.0725
+      },
+      "rank_industry_final_score": 46,
+      "rank_common_weights": 45,
+      "rank_equal_weights": 57
+    },
+    {
+      "symbol": "kehafez",
+      "industry": "TILE",
+      "final_score_industry": 54.46,
+      "common_weight_score": 55.985,
+      "equal_weight_score": 59.16,
+      "module_scores": {
+        "profitability": 61.4,
+        "growth": 44.9,
+        "valuation": 62.8,
+        "financial_health": 51.1,
+        "momentum": 75.6
+      },
+      "effective_weights": {
+        "profitability": 0.22,
+        "growth": 0.2725,
+        "valuation": 0.215,
+        "financial_health": 0.2125,
+        "momentum": 0.08
+      },
+      "rank_industry_final_score": 37,
+      "rank_common_weights": 40,
+      "rank_equal_weights": 42
+    },
+    {
+      "symbol": "fesabzevar",
+      "industry": "METALS",
+      "final_score_industry": 60.4,
+      "common_weight_score": 60.332,
+      "equal_weight_score": 64.12,
+      "module_scores": {
+        "profitability": 71.9,
+        "growth": 44.3,
+        "valuation": 63.9,
+        "financial_health": 58.4,
+        "momentum": 82.1
+      },
+      "effective_weights": {
+        "profitability": 0.21,
+        "growth": 0.255,
+        "valuation": 0.245,
+        "financial_health": 0.205,
+        "momentum": 0.085
+      },
+      "rank_industry_final_score": 18,
+      "rank_common_weights": 21,
+      "rank_equal_weights": 18
+    },
+    {
+      "symbol": "kesave",
+      "industry": "TILE",
+      "final_score_industry": 60.88,
+      "common_weight_score": 61.132,
+      "equal_weight_score": 65.22,
+      "module_scores": {
+        "profitability": 70.4,
+        "growth": 43.4,
+        "valuation": 65.4,
+        "financial_health": 63.1,
+        "momentum": 83.8
+      },
+      "effective_weights": {
+        "profitability": 0.22,
+        "growth": 0.2725,
+        "valuation": 0.215,
+        "financial_health": 0.2125,
+        "momentum": 0.08
+      },
+      "rank_industry_final_score": 15,
+      "rank_common_weights": 15,
+      "rank_equal_weights": 13
+    },
+    {
+      "symbol": "shefars",
+      "industry": "CHEMICALS",
+      "final_score_industry": 50.68,
+      "common_weight_score": 54.72,
+      "equal_weight_score": 56.34,
+      "module_scores": {
+        "profitability": 34.7,
+        "growth": 49.4,
+        "valuation": 60.8,
+        "financial_health": 75.4,
+        "momentum": 61.4
+      },
+      "effective_weights": {
+        "profitability": 0.22,
+        "growth": 0.2625,
+        "valuation": 0.2325,
+        "financial_health": 0.205,
+        "momentum": 0.08
+      },
+      "rank_industry_final_score": 49,
+      "rank_common_weights": 46,
+      "rank_equal_weights": 52
+    },
+    {
+      "symbol": "faira",
+      "industry": "METALS",
+      "final_score_industry": 67.67,
+      "common_weight_score": 67.372,
+      "equal_weight_score": 70.76,
+      "module_scores": {
+        "profitability": 75.7,
+        "growth": 48.8,
+        "valuation": 76.2,
+        "financial_health": 69.3,
+        "momentum": 83.8
+      },
+      "effective_weights": {
+        "profitability": 0.21,
+        "growth": 0.255,
+        "valuation": 0.245,
+        "financial_health": 0.205,
+        "momentum": 0.085
+      },
+      "rank_industry_final_score": 1,
+      "rank_common_weights": 2,
+      "rank_equal_weights": 2
+    },
+    {
+      "symbol": "shekarbon",
+      "industry": "CHEMICALS",
+      "final_score_industry": 47.86,
+      "common_weight_score": 49.822,
+      "equal_weight_score": 54.32,
+      "module_scores": {
+        "profitability": 61.7,
+        "growth": 21.7,
+        "valuation": 61.9,
+        "financial_health": 57.1,
+        "momentum": 69.2
+      },
+      "effective_weights": {
+        "profitability": 0.22,
+        "growth": 0.2625,
+        "valuation": 0.2325,
+        "financial_health": 0.205,
+        "momentum": 0.08
+      },
+      "rank_industry_final_score": 60,
+      "rank_common_weights": 59,
+      "rank_equal_weights": 59
+    },
+    {
+      "symbol": "kolor",
+      "industry": "CHEMICALS",
+      "final_score_industry": 60.36,
+      "common_weight_score": 60.405,
+      "equal_weight_score": 63.42,
+      "module_scores": {
+        "profitability": 75.9,
+        "growth": 40.7,
+        "valuation": 61.2,
+        "financial_health": 65.9,
+        "momentum": 73.4
+      },
+      "effective_weights": {
+        "profitability": 0.22,
+        "growth": 0.2625,
+        "valuation": 0.2325,
+        "financial_health": 0.205,
+        "momentum": 0.08
+      },
+      "rank_industry_final_score": 19,
+      "rank_common_weights": 20,
+      "rank_equal_weights": 22
+    },
+    {
+      "symbol": "damavand",
+      "industry": "POWER",
+      "final_score_industry": 48.81,
+      "common_weight_score": 48.311,
+      "equal_weight_score": 53.08,
+      "module_scores": {
+        "profitability": 69.0,
+        "growth": 12.7,
+        "valuation": 52.0,
+        "financial_health": 66.6,
+        "momentum": 65.1
+      },
+      "effective_weights": {
+        "profitability": 0.215,
+        "growth": 0.2425,
+        "valuation": 0.2125,
+        "financial_health": 0.245,
+        "momentum": 0.085
+      },
+      "rank_industry_final_score": 56,
+      "rank_common_weights": 61,
+      "rank_equal_weights": 62
+    },
+    {
+      "symbol": "desina",
+      "industry": "PHARMA",
+      "final_score_industry": 61.97,
+      "common_weight_score": 61.724,
+      "equal_weight_score": 64.68,
+      "module_scores": {
+        "profitability": 78.5,
+        "growth": 48.3,
+        "valuation": 51.1,
+        "financial_health": 67.3,
+        "momentum": 78.2
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2875,
+        "valuation": 0.2025,
+        "financial_health": 0.2025,
+        "momentum": 0.0725
+      },
+      "rank_industry_final_score": 10,
+      "rank_common_weights": 14,
+      "rank_equal_weights": 16
+    },
+    {
+      "symbol": "nann",
+      "industry": "FOOD",
+      "final_score_industry": 54.67,
+      "common_weight_score": 56.045,
+      "equal_weight_score": 59.42,
+      "module_scores": {
+        "profitability": 59.6,
+        "growth": 44.4,
+        "valuation": 62.9,
+        "financial_health": 53.6,
+        "momentum": 76.6
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2625,
+        "valuation": 0.2125,
+        "financial_health": 0.2125,
+        "momentum": 0.0775
+      },
+      "rank_industry_final_score": 36,
+      "rank_common_weights": 39,
+      "rank_equal_weights": 39
+    },
+    {
+      "symbol": "garn",
+      "industry": "CHEMICALS",
+      "final_score_industry": 51.2,
+      "common_weight_score": 53.01,
+      "equal_weight_score": 55.82,
+      "module_scores": {
+        "profitability": 66.7,
+        "growth": 40.0,
+        "valuation": 62.0,
+        "financial_health": 40.7,
+        "momentum": 69.7
+      },
+      "effective_weights": {
+        "profitability": 0.22,
+        "growth": 0.2625,
+        "valuation": 0.2325,
+        "financial_health": 0.205,
+        "momentum": 0.08
+      },
+      "rank_industry_final_score": 48,
+      "rank_common_weights": 49,
+      "rank_equal_weights": 54
+    },
+    {
+      "symbol": "gapino",
+      "industry": "FOOD",
+      "final_score_industry": 63.5,
+      "common_weight_score": 64.903,
+      "equal_weight_score": 67.86,
+      "module_scores": {
+        "profitability": 68.2,
+        "growth": 51.4,
+        "valuation": 59.3,
+        "financial_health": 80.9,
+        "momentum": 79.5
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2625,
+        "valuation": 0.2125,
+        "financial_health": 0.2125,
+        "momentum": 0.0775
+      },
+      "rank_industry_final_score": 5,
+      "rank_common_weights": 4,
+      "rank_equal_weights": 4
+    },
+    {
+      "symbol": "bemoto",
+      "industry": "POWER",
+      "final_score_industry": 55.89,
+      "common_weight_score": 56.97,
+      "equal_weight_score": 59.32,
+      "module_scores": {
+        "profitability": 60.9,
+        "growth": 47.2,
+        "valuation": 58.4,
+        "financial_health": 60.1,
+        "momentum": 70.0
+      },
+      "effective_weights": {
+        "profitability": 0.215,
+        "growth": 0.2425,
+        "valuation": 0.2125,
+        "financial_health": 0.245,
+        "momentum": 0.085
+      },
+      "rank_industry_final_score": 32,
+      "rank_common_weights": 33,
+      "rank_equal_weights": 41
+    },
+    {
+      "symbol": "dalbar",
+      "industry": "PHARMA",
+      "final_score_industry": 56.11,
+      "common_weight_score": 56.597,
+      "equal_weight_score": 61.82,
+      "module_scores": {
+        "profitability": 75.9,
+        "growth": 27.2,
+        "valuation": 66.3,
+        "financial_health": 57.6,
+        "momentum": 82.1
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2875,
+        "valuation": 0.2025,
+        "financial_health": 0.2025,
+        "momentum": 0.0725
+      },
+      "rank_industry_final_score": 30,
+      "rank_common_weights": 34,
+      "rank_equal_weights": 26
+    },
+    {
+      "symbol": "kalvand",
+      "industry": "TILE",
+      "final_score_industry": 48.58,
+      "common_weight_score": 49.744,
+      "equal_weight_score": 54.36,
+      "module_scores": {
+        "profitability": 64.0,
+        "growth": 28.2,
+        "valuation": 65.0,
+        "financial_health": 38.9,
+        "momentum": 75.7
+      },
+      "effective_weights": {
+        "profitability": 0.22,
+        "growth": 0.2725,
+        "valuation": 0.215,
+        "financial_health": 0.2125,
+        "momentum": 0.08
+      },
+      "rank_industry_final_score": 58,
+      "rank_common_weights": 60,
+      "rank_equal_weights": 58
+    },
+    {
+      "symbol": "gesfaha",
+      "industry": "SUGAR",
+      "final_score_industry": 47.58,
+      "common_weight_score": 48.226,
+      "equal_weight_score": 53.56,
+      "module_scores": {
+        "profitability": 54.0,
+        "growth": 12.5,
+        "valuation": 60.9,
+        "financial_health": 72.5,
+        "momentum": 67.9
+      },
+      "effective_weights": {
+        "profitability": 0.2275,
+        "growth": 0.255,
+        "valuation": 0.22,
+        "financial_health": 0.22,
+        "momentum": 0.0775
+      },
+      "rank_industry_final_score": 62,
+      "rank_common_weights": 62,
+      "rank_equal_weights": 61
+    },
+    {
+      "symbol": "ghekorosh",
+      "industry": "FOOD",
+      "final_score_industry": 56.02,
+      "common_weight_score": 58.46,
+      "equal_weight_score": 61.34,
+      "module_scores": {
+        "profitability": 66.8,
+        "growth": 50.3,
+        "valuation": 66.5,
+        "financial_health": 44.7,
+        "momentum": 78.4
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2625,
+        "valuation": 0.2125,
+        "financial_health": 0.2125,
+        "momentum": 0.0775
+      },
+      "rank_industry_final_score": 31,
+      "rank_common_weights": 30,
+      "rank_equal_weights": 30
+    },
+    {
+      "symbol": "desobhan",
+      "industry": "PHARMA",
+      "final_score_industry": 61.03,
+      "common_weight_score": 60.948,
+      "equal_weight_score": 65.3,
+      "module_scores": {
+        "profitability": 77.1,
+        "growth": 41.9,
+        "valuation": 63.1,
+        "financial_health": 58.6,
+        "momentum": 85.8
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2875,
+        "valuation": 0.2025,
+        "financial_health": 0.2025,
+        "momentum": 0.0725
+      },
+      "rank_industry_final_score": 14,
+      "rank_common_weights": 17,
+      "rank_equal_weights": 11
+    },
+    {
+      "symbol": "dekapsol",
+      "industry": "PHARMA",
+      "final_score_industry": 56.52,
+      "common_weight_score": 57.316,
+      "equal_weight_score": 58.44,
+      "module_scores": {
+        "profitability": 76.5,
+        "growth": 42.5,
+        "valuation": 52.9,
+        "financial_health": 61.9,
+        "momentum": 58.4
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2875,
+        "valuation": 0.2025,
+        "financial_health": 0.2025,
+        "momentum": 0.0725
+      },
+      "rank_industry_final_score": 29,
+      "rank_common_weights": 32,
+      "rank_equal_weights": 45
+    },
+    {
+      "symbol": "gheshadab",
+      "industry": "FOOD",
+      "final_score_industry": 62.2,
+      "common_weight_score": 64.135,
+      "equal_weight_score": 67.36,
+      "module_scores": {
+        "profitability": 62.6,
+        "growth": 45.6,
+        "valuation": 70.7,
+        "financial_health": 80.5,
+        "momentum": 77.4
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2625,
+        "valuation": 0.2125,
+        "financial_health": 0.2125,
+        "momentum": 0.0775
+      },
+      "rank_industry_final_score": 8,
+      "rank_common_weights": 7,
+      "rank_equal_weights": 6
+    },
+    {
+      "symbol": "kerazi",
+      "industry": "NONMETAL_PRODUCTS",
+      "final_score_industry": 49.07,
+      "common_weight_score": 50.235,
+      "equal_weight_score": 54.7,
+      "module_scores": {
+        "profitability": 63.8,
+        "growth": 34.9,
+        "valuation": 45.4,
+        "financial_health": 51.6,
+        "momentum": 77.8
+      },
+      "effective_weights": {
+        "profitability": 0.22,
+        "growth": 0.2675,
+        "valuation": 0.215,
+        "financial_health": 0.2175,
+        "momentum": 0.08
+      },
+      "rank_industry_final_score": 55,
+      "rank_common_weights": 57,
+      "rank_equal_weights": 56
+    },
+    {
+      "symbol": "gazvin",
+      "industry": "SUGAR",
+      "final_score_industry": 55.05,
+      "common_weight_score": 56.19,
+      "equal_weight_score": 59.4,
+      "module_scores": {
+        "profitability": 59.0,
+        "growth": 34.5,
+        "valuation": 61.7,
+        "financial_health": 74.2,
+        "momentum": 67.6
+      },
+      "effective_weights": {
+        "profitability": 0.2275,
+        "growth": 0.255,
+        "valuation": 0.22,
+        "financial_health": 0.22,
+        "momentum": 0.0775
+      },
+      "rank_industry_final_score": 34,
+      "rank_common_weights": 38,
+      "rank_equal_weights": 40
+    },
+    {
+      "symbol": "kapshir",
+      "industry": "NONMETAL_PRODUCTS",
+      "final_score_industry": 49.78,
+      "common_weight_score": 53.091,
+      "equal_weight_score": 56.64,
+      "module_scores": {
+        "profitability": 79.8,
+        "growth": 43.0,
+        "valuation": 20.1,
+        "financial_health": 63.5,
+        "momentum": 76.8
+      },
+      "effective_weights": {
+        "profitability": 0.22,
+        "growth": 0.2675,
+        "valuation": 0.215,
+        "financial_health": 0.2175,
+        "momentum": 0.08
+      },
+      "rank_industry_final_score": 53,
+      "rank_common_weights": 48,
+      "rank_equal_weights": 51
+    },
+    {
+      "symbol": "beterans",
+      "industry": "POWER",
+      "final_score_industry": 47.61,
+      "common_weight_score": 52.968,
+      "equal_weight_score": 56.18,
+      "module_scores": {
+        "profitability": 57.1,
+        "growth": 35.8,
+        "valuation": 65.6,
+        "financial_health": 53.8,
+        "momentum": 68.6
+      },
+      "effective_weights": {
+        "profitability": 0.215,
+        "growth": 0.2425,
+        "valuation": 0.2125,
+        "financial_health": 0.245,
+        "momentum": 0.085
+      },
+      "rank_industry_final_score": 61,
+      "rank_common_weights": 50,
+      "rank_equal_weights": 53
+    },
+    {
+      "symbol": "golrest",
+      "industry": "SUGAR",
+      "final_score_industry": 61.4,
+      "common_weight_score": 64.189,
+      "equal_weight_score": 64.1,
+      "module_scores": {
+        "profitability": 68.7,
+        "growth": 66.3,
+        "valuation": 66.8,
+        "financial_health": 52.7,
+        "momentum": 66.0
+      },
+      "effective_weights": {
+        "profitability": 0.2275,
+        "growth": 0.255,
+        "valuation": 0.22,
+        "financial_health": 0.22,
+        "momentum": 0.0775
+      },
+      "rank_industry_final_score": 13,
+      "rank_common_weights": 6,
+      "rank_equal_weights": 19
+    },
+    {
+      "symbol": "ghasino",
+      "industry": "FOOD",
+      "final_score_industry": 57.24,
+      "common_weight_score": 59.217,
+      "equal_weight_score": 61.74,
+      "module_scores": {
+        "profitability": 66.3,
+        "growth": 50.1,
+        "valuation": 49.8,
+        "financial_health": 68.7,
+        "momentum": 73.8
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2625,
+        "valuation": 0.2125,
+        "financial_health": 0.2125,
+        "momentum": 0.0775
+      },
+      "rank_industry_final_score": 28,
+      "rank_common_weights": 27,
+      "rank_equal_weights": 28
+    },
+    {
+      "symbol": "shams",
+      "industry": "POWER",
+      "final_score_industry": 49.59,
+      "common_weight_score": 50.783,
+      "equal_weight_score": 53.88,
+      "module_scores": {
+        "profitability": 74.4,
+        "growth": 29.5,
+        "valuation": 52.4,
+        "financial_health": 48.4,
+        "momentum": 64.7
+      },
+      "effective_weights": {
+        "profitability": 0.215,
+        "growth": 0.2425,
+        "valuation": 0.2125,
+        "financial_health": 0.245,
+        "momentum": 0.085
+      },
+      "rank_industry_final_score": 54,
+      "rank_common_weights": 56,
+      "rank_equal_weights": 60
+    },
+    {
+      "symbol": "shamla",
+      "industry": "CHEMICALS",
+      "final_score_industry": 52.6,
+      "common_weight_score": 52.492,
+      "equal_weight_score": 58.9,
+      "module_scores": {
+        "profitability": 77.5,
+        "growth": 14.4,
+        "valuation": 55.0,
+        "financial_health": 65.9,
+        "momentum": 81.7
+      },
+      "effective_weights": {
+        "profitability": 0.22,
+        "growth": 0.2625,
+        "valuation": 0.2325,
+        "financial_health": 0.205,
+        "momentum": 0.08
+      },
+      "rank_industry_final_score": 47,
+      "rank_common_weights": 51,
+      "rank_equal_weights": 44
+    },
+    {
+      "symbol": "ghedane",
+      "industry": "FOOD",
+      "final_score_industry": 53.46,
+      "common_weight_score": 53.161,
+      "equal_weight_score": 57.3,
+      "module_scores": {
+        "profitability": 66.2,
+        "growth": 15.9,
+        "valuation": 76.2,
+        "financial_health": 64.4,
+        "momentum": 63.8
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2625,
+        "valuation": 0.2125,
+        "financial_health": 0.2125,
+        "momentum": 0.0775
+      },
+      "rank_industry_final_score": 42,
+      "rank_common_weights": 47,
+      "rank_equal_weights": 49
+    },
+    {
+      "symbol": "defra",
+      "industry": "PHARMA",
+      "final_score_industry": 48.21,
+      "common_weight_score": 51.185,
+      "equal_weight_score": 55.6,
+      "module_scores": {
+        "profitability": 80.2,
+        "growth": 38.4,
+        "valuation": 28.1,
+        "financial_health": 50.0,
+        "momentum": 81.3
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2875,
+        "valuation": 0.2025,
+        "financial_health": 0.2025,
+        "momentum": 0.0725
+      },
+      "rank_industry_final_score": 59,
+      "rank_common_weights": 55,
+      "rank_equal_weights": 55
+    },
+    {
+      "symbol": "fama",
+      "industry": "METAL_PRODUCTS",
+      "final_score_industry": 66.36,
+      "common_weight_score": 66.69,
+      "equal_weight_score": 69.78,
+      "module_scores": {
+        "profitability": 74.1,
+        "growth": 53.8,
+        "valuation": 63.0,
+        "financial_health": 74.3,
+        "momentum": 83.7
+      },
+      "effective_weights": {
+        "profitability": 0.22,
+        "growth": 0.2725,
+        "valuation": 0.2125,
+        "financial_health": 0.215,
+        "momentum": 0.08
+      },
+      "rank_industry_final_score": 3,
+      "rank_common_weights": 3,
+      "rank_equal_weights": 3
+    },
+    {
+      "symbol": "daro",
+      "industry": "PHARMA",
+      "final_score_industry": 54.34,
+      "common_weight_score": 56.506,
+      "equal_weight_score": 61.14,
+      "module_scores": {
+        "profitability": 69.6,
+        "growth": 31.4,
+        "valuation": 61.6,
+        "financial_health": 64.2,
+        "momentum": 78.9
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2875,
+        "valuation": 0.2025,
+        "financial_health": 0.2025,
+        "momentum": 0.0725
+      },
+      "rank_industry_final_score": 38,
+      "rank_common_weights": 35,
+      "rank_equal_weights": 32
+    },
+    {
+      "symbol": "kehameda",
+      "industry": "NONMETAL_PRODUCTS",
+      "final_score_industry": 60.66,
+      "common_weight_score": 61.735,
+      "equal_weight_score": 65.42,
+      "module_scores": {
+        "profitability": 74.1,
+        "growth": 47.0,
+        "valuation": 70.7,
+        "financial_health": 51.1,
+        "momentum": 84.2
+      },
+      "effective_weights": {
+        "profitability": 0.22,
+        "growth": 0.2675,
+        "valuation": 0.215,
+        "financial_health": 0.2175,
+        "momentum": 0.08
+      },
+      "rank_industry_final_score": 16,
+      "rank_common_weights": 13,
+      "rank_equal_weights": 10
+    },
+    {
+      "symbol": "kekhak",
+      "industry": "NONMETAL_PRODUCTS",
+      "final_score_industry": 53.42,
+      "common_weight_score": 56.395,
+      "equal_weight_score": 60.34,
+      "module_scores": {
+        "profitability": 83.1,
+        "growth": 44.7,
+        "valuation": 28.2,
+        "financial_health": 63.1,
+        "momentum": 82.6
+      },
+      "effective_weights": {
+        "profitability": 0.22,
+        "growth": 0.2675,
+        "valuation": 0.215,
+        "financial_health": 0.2175,
+        "momentum": 0.08
+      },
+      "rank_industry_final_score": 44,
+      "rank_common_weights": 36,
+      "rank_equal_weights": 35
+    },
+    {
+      "symbol": "dejaber",
+      "industry": "PHARMA",
+      "final_score_industry": 53.49,
+      "common_weight_score": 56.286,
+      "equal_weight_score": 60.58,
+      "module_scores": {
+        "profitability": 63.3,
+        "growth": 41.2,
+        "valuation": 54.8,
+        "financial_health": 61.8,
+        "momentum": 81.8
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2875,
+        "valuation": 0.2025,
+        "financial_health": 0.2025,
+        "momentum": 0.0725
+      },
+      "rank_industry_final_score": 41,
+      "rank_common_weights": 37,
+      "rank_equal_weights": 33
+    },
+    {
+      "symbol": "ghezar",
+      "industry": "FOOD",
+      "final_score_industry": 48.58,
+      "common_weight_score": 50.11,
+      "equal_weight_score": 57.6,
+      "module_scores": {
+        "profitability": 67.0,
+        "growth": 9.6,
+        "valuation": 54.2,
+        "financial_health": 71.9,
+        "momentum": 85.3
+      },
+      "effective_weights": {
+        "profitability": 0.235,
+        "growth": 0.2625,
+        "valuation": 0.2125,
+        "financial_health": 0.2125,
+        "momentum": 0.0775
+      },
+      "rank_industry_final_score": 57,
+      "rank_common_weights": 58,
+      "rank_equal_weights": 47
+    },
+    {
+      "symbol": "kepars",
+      "industry": "TILE",
+      "final_score_industry": 61.89,
+      "common_weight_score": 62.545,
+      "equal_weight_score": 67.32,
+      "module_scores": {
+        "profitability": 69.7,
+        "growth": 38.9,
+        "valuation": 66.2,
+        "financial_health": 75.7,
+        "momentum": 86.1
+      },
+      "effective_weights": {
+        "profitability": 0.22,
+        "growth": 0.2725,
+        "valuation": 0.215,
+        "financial_health": 0.2125,
+        "momentum": 0.08
+      },
+      "rank_industry_final_score": 11,
+      "rank_common_weights": 9,
+      "rank_equal_weights": 7
+    },
+    {
+      "symbol": "bepeivand",
+      "industry": "POWER",
+      "final_score_industry": 44.67,
+      "common_weight_score": 45.36,
+      "equal_weight_score": 49.78,
+      "module_scores": {
+        "profitability": 67.0,
+        "growth": 16.9,
+        "valuation": 59.1,
+        "financial_health": 40.3,
+        "momentum": 65.6
+      },
+      "effective_weights": {
+        "profitability": 0.215,
+        "growth": 0.2425,
+        "valuation": 0.2125,
+        "financial_health": 0.245,
+        "momentum": 0.085
+      },
+      "rank_industry_final_score": 63,
+      "rank_common_weights": 63,
+      "rank_equal_weights": 63
+    },
+    {
+      "symbol": "famali",
+      "industry": "METALS",
+      "final_score_industry": 58.67,
+      "common_weight_score": 59.386,
+      "equal_weight_score": 61.82,
+      "module_scores": {
+        "profitability": 78.0,
+        "growth": 46.1,
+        "valuation": 43.7,
+        "financial_health": 69.8,
+        "momentum": 71.5
+      },
+      "effective_weights": {
+        "profitability": 0.21,
+        "growth": 0.255,
+        "valuation": 0.245,
+        "financial_health": 0.205,
+        "momentum": 0.085
+      },
+      "rank_industry_final_score": 23,
+      "rank_common_weights": 23,
+      "rank_equal_weights": 27
+    }
+  ],
+  "governance": {
+    "production_industry_weights_changed": false,
+    "canonical_final_score_changed_by_this_audit": false,
+    "common_weight_score_used_for_cross_industry_selection": true,
+    "selection_score_formula_weights": {
+      "score": 0.4,
+      "peer": 0.25,
+      "risk": 0.2,
+      "evidence_confidence": 0.15
+    },
+    "official_rank_authority": "BLOCKED_UNTIL_COMPARISON_GATE_PASS",
+    "shadow_only": true,
+    "trading_validated": false
+  }
+}

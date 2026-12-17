@@ -1,0 +1,37 @@
+{
+  "schema": "FIS_FAIR_SCORING_TEST_REPORT/v1",
+  "release_id": "FIS-FAIR-SCORING-SHADOW-R1.2-20261207",
+  "authority": "SHADOW_ONLY",
+  "pytest": {
+    "status": "PASS",
+    "passed": 278
+  },
+  "compileall": {
+    "status": "PASS"
+  },
+  "system_preflight": {
+    "status": "PASS",
+    "checks": 22,
+    "passed": 22,
+    "failed": 0,
+    "blocked": 0
+  },
+  "final_smoke": {
+    "status": "PASS"
+  },
+  "android_pydroid3": {
+    "status": "PENDING_USER_DEVICE_RUN"
+  },
+  "economic_walk_forward": {
+    "status": "OPEN"
+  },
+  "production_authority": {
+    "status": "NOT_GRANTED"
+  },
+  "production_freeze": {
+    "scoring_formulas_changed": false,
+    "scoring_weights_changed": false,
+    "decision_thresholds_changed": false,
+    "trend_adjustment_in_final_score": false
+  }
+}

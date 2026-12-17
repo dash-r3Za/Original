@@ -1,0 +1,22 @@
+{
+  "schema": "FIS_REMEDIATION_MATRIX/v1",
+  "release": "R1.4B2.13-FINAL-SHADOW",
+  "items": [
+    {"id":"CMP-01","priority":"P0","status":"IMPLEMENTED_TESTED","item":"Exact M cohort ranks and no gap compression","files":["comparison_period_cohorts.py","gui_display.py"],"test":"test_b213_period_cohorts.py"},
+    {"id":"CMP-02","priority":"P0","status":"IMPLEMENTED_TESTED","item":"Mode A / Trend AI reconciliation requires exact period match","files":["analysis_summary.py","analysis_summary_renderer.py"],"test":"manual V29 replay audit"},
+    {"id":"CMP-03","priority":"P0","status":"IMPLEMENTED_TESTED","item":"Separate regime hash from industry weights and split compatibility from axis validity","files":["comparison_session.py"],"test":"test_b213_regime_hash.py"},
+    {"id":"CMP-04","priority":"P1","status":"IMPLEMENTED_TESTED","item":"Add period-cohort Common Weight Score and rank to multi-stock table","files":["gui_display.py","common_weight_scoring.py"],"test":"compile + V29 replay"},
+    {"id":"CMP-05","priority":"P1","status":"IMPLEMENTED_TESTED","item":"Rank Change requires adjacent M periods and identical cohort membership","files":["comparison_period_cohorts.py","gui_display.py"],"test":"test_b213_period_cohorts.py"},
+    {"id":"IP-01","priority":"P1","status":"IMPLEMENTED_TESTED","item":"Industry percentile is period-aware; n<5 N/A and n=5..9 descriptive","files":["comparison_period_cohorts.py","gui_display.py"],"test":"test_b213_period_cohorts.py"},
+    {"id":"WR-01","priority":"P1","status":"IMPLEMENTED_TESTED","item":"Regime hash uses explicit regime identity only","files":["comparison_session.py"],"test":"test_b213_regime_hash.py"},
+    {"id":"WR-02","priority":"OPEN_EVIDENCE","status":"OPEN","item":"Complete market trend, breadth and FX regime inputs","files":["economic_regime_engine.py","GUI input contract"],"reason":"No authoritative inputs supplied in V29"},
+    {"id":"IP-02","priority":"OPEN_EVIDENCE","status":"OPEN","item":"Validate industry priors using IC and OOS / walk-forward","files":["industry_profile.py","INDUSTRY_GLOBAL_PRIORS_V1.json"],"reason":"No representative historical validation dataset"},
+    {"id":"VI-01","priority":"P1","status":"IMPLEMENTED_TESTED","item":"Expose quality, consistency and warning details in Value Integrity projection","files":["fis_three_axis_audit.py","analysis_summary_renderer.py"],"test":"full pytest"},
+    {"id":"VI-02","priority":"OWNER_DECISION_REQUIRED","status":"OPEN","item":"Evaluate module-scoped cashflow blocker rather than global decision block","files":["data_sufficiency.py"],"reason":"Preserved conservative BLOCK for bepeivand and zesharif"},
+    {"id":"GOV-01","priority":"P0","status":"IMPLEMENTED_TESTED","item":"Update build identity and active release manifest to B2.13","files":["core_base.py","patch23_output_integrity.py","system_preflight.py"],"test":"verify_final_device.py"},
+    {"id":"GOV-02","priority":"P1","status":"IMPLEMENTED_TESTED","item":"Resolve nested input_data.period_identity propagation in Data Sufficiency","files":["data_sufficiency.py"],"test":"test_b213_data_sufficiency_nested_period.py"},
+    {"id":"GOV-03","priority":"OWNER_DECISION_REQUIRED","status":"OPEN","item":"Clarify whether fh_weight=0.20 locks baseline only or effective post-shrinkage weight","files":["industry_profile.py","fis_three_axis_audit.py"],"reason":"No production weights changed; actual post-shrinkage values remain visible"},
+    {"id":"GOV-04","priority":"DEVICE_VALIDATION","status":"OPEN","item":"Run GUI and table rendering on Android/Pydroid3","files":["gui_display.py"],"reason":"Target device execution required"},
+    {"id":"GOV-05","priority":"REGENERATION","status":"OPEN","item":"Regenerate all 104 symbols with B2.13 and one comparison session","files":["orchestrator.py","analysis_summary.py"],"reason":"V29 artifacts are B2.10 historical outputs and were not rewritten"}
+  ]
+}

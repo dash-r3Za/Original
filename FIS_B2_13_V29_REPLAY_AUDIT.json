@@ -1,0 +1,651 @@
+{
+  "schema": "FIS_B2_13_V29_REPLAY_AUDIT/v1",
+  "source_archive": "خروجیv29.zip",
+  "source_archive_sha256": "b1b67e04300497d9c2370b22f90ee1cc7f4af03cc193cb42a958f0886b156389",
+  "symbols": {
+    "out_A": 104,
+    "trend_ai": 104,
+    "summary": 104,
+    "matched": 104
+  },
+  "source_build_ids": {
+    "FIS-54.0.0-BUILD-20261213-R1.4B2.10-SHADOW-CANDIDATE": 104
+  },
+  "trend_latest_periods": {
+    "M7": 99,
+    "M6": 5
+  },
+  "mode_a_period_keys": {
+    "M": 66,
+    "M7": 38
+  },
+  "mode_a_trend_period_reconciliation": {
+    "counts": {
+      "UNKNOWN": 66,
+      "ALIGNED": 35,
+      "MISMATCH": 3
+    },
+    "non_aligned_examples": [
+      {
+        "symbol": "bepeivand",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "faira",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "fama",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "kochin",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "gheshadab",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "ardine",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "gapino",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "defra",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "shekarbon",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "beterans",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "deler",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "shams",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "damavand",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "kehameda",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "fesabzevar",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "Farzin",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "shekolor",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "kimiya",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "golrest",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "derazak",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "ghamino",
+        "mode_a_period": "M",
+        "trend_period": "M6",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "detemad",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "kesave",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "dekapsol",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "deghazi",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "garn",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "fanoval",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "dezagros",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "shefars",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "kepars",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "saina",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "ghekorosh",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "dasove",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "desina",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "ddana",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "kaspian",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "besoigh",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "shekam",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "kolor",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "derahavar",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "bemoto",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "shesina",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "shamla",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "defara",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "dejaber",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "desobhan",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "dalbar",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "delogma",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "daro",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "famali",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "ghasino",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "gesfaha",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "behpak",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "fanavard",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "seshargh",
+        "mode_a_period": "M7",
+        "trend_period": "M6",
+        "status": "MISMATCH"
+      },
+      {
+        "symbol": "sesophi",
+        "mode_a_period": "M7",
+        "trend_period": "M6",
+        "status": "MISMATCH"
+      },
+      {
+        "symbol": "shifte",
+        "mode_a_period": "M7",
+        "trend_period": "M6",
+        "status": "MISMATCH"
+      },
+      {
+        "symbol": "kehafez",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "alomina",
+        "mode_a_period": "M",
+        "trend_period": "M6",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "ghedane",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "ghezar",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "kalvand",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "ghegol",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "kapshir",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "kerazi",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "chodan",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "gazvin",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "kekhak",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      },
+      {
+        "symbol": "nann",
+        "mode_a_period": "M",
+        "trend_period": "M7",
+        "status": "UNKNOWN"
+      }
+    ],
+    "numeric_deltas_gt_0_5": [
+      {
+        "symbol": "ghamino",
+        "delta": 6.86,
+        "period_status": "UNKNOWN"
+      },
+      {
+        "symbol": "shekam",
+        "delta": -0.78,
+        "period_status": "UNKNOWN"
+      },
+      {
+        "symbol": "dalbar",
+        "delta": 0.72,
+        "period_status": "UNKNOWN"
+      },
+      {
+        "symbol": "seshargh",
+        "delta": 3.92,
+        "period_status": "MISMATCH"
+      },
+      {
+        "symbol": "sesophi",
+        "delta": -1.46,
+        "period_status": "MISMATCH"
+      },
+      {
+        "symbol": "shifte",
+        "delta": 2.84,
+        "period_status": "MISMATCH"
+      },
+      {
+        "symbol": "alomina",
+        "delta": 4.79,
+        "period_status": "UNKNOWN"
+      },
+      {
+        "symbol": "kerazi",
+        "delta": -4.64,
+        "period_status": "UNKNOWN"
+      }
+    ]
+  },
+  "comparison_gate": {
+    "status": "RESTRICTED",
+    "axes": {
+      "schema_version": "PASS",
+      "config_hash": "PASS",
+      "system_build_id": "PASS",
+      "module_versions": "PASS",
+      "threshold_registry": "PASS",
+      "effect_ledger": "PASS",
+      "semantic_schema": "PASS",
+      "weight_regime_compatibility": "PASS",
+      "weight_regime": "RESTRICTED",
+      "industry_profile_compatibility": "MISMATCH",
+      "industry_profile": "RESTRICTED",
+      "period_axis_integrity": "PASS",
+      "last_period_alignment": "RESTRICTED",
+      "data_evidence": "PASS",
+      "value_integrity": "RESTRICTED",
+      "period_compatibility": "PASS"
+    },
+    "latest_period_groups": {
+      "M7": 99,
+      "M6": 5
+    },
+    "regime_hash_unique_count": 1,
+    "comparison_universe_fingerprint": "75a819d23fef85b7a11a6712",
+    "comparison_symbols_count": 104,
+    "last_period_groups": {
+      "M7": 99,
+      "M6": 5
+    }
+  },
+  "three_axis_audit": {
+    "status": "RESTRICTED",
+    "symbols_checked": 104,
+    "axes": {
+      "weight_regime": {
+        "status": "RESTRICTED",
+        "regime_profiles": {
+          "IRAN_VERY_HIGH_INFLATION": 104
+        },
+        "inflation_regimes": {
+          "VERY_HIGH_INFLATION": 104
+        },
+        "regime_evidence": {
+          "PARTIAL": 104
+        },
+        "missing_inputs": {
+          "market_trend_12m": 104,
+          "market_breadth": 104,
+          "fx_change": 104
+        },
+        "note": "The regime engine classifies inflation, but market trend, market breadth and FX are absent; industry weights override the regime vector in the audited outputs. A regime+industry candidate vector is computed for SHADOW only. The baseline fh_weight remains 0.20; the effective post-industry-shrinkage financial_health weight is separately reported and is not silently forced to 0.20 in production.",
+        "shadow_candidate_method": "75_percent_regime_vector_plus_25_percent_industry_prior; lock_financial_health_at_0.20_and_renormalize_other_modules",
+        "shadow_candidate_application": "NOT_APPLIED"
+      },
+      "industry_profile": {
+        "status": "RESTRICTED",
+        "industry_counts": {
+          "POWER": 6,
+          "METALS": 7,
+          "METAL_PRODUCTS": 2,
+          "FOOD": 12,
+          "PHARMA": 18,
+          "CHEMICALS": 10,
+          "NONMETAL_PRODUCTS": 4,
+          "SUGAR": 3,
+          "TILE": 4,
+          "AGRICULTURE": 13,
+          "IRON_ORE": 5,
+          "CEMENT": 20
+        },
+        "recognized_user_industry_assignments": 104,
+        "lambda_prior_vector_matches": 104,
+        "lambda": 0.25,
+        "prior_status": "PROPOSED_NOT_VALIDATED",
+        "sector_percentile_eligible_symbols": 91,
+        "small_industry_groups": {
+          "METAL_PRODUCTS": 2,
+          "NONMETAL_PRODUCTS": 4,
+          "SUGAR": 3,
+          "TILE": 4
+        },
+        "note": "The 75/25 baseline-prior blend is reconstructed from effective weights; priors are applied but remain unvalidated. Watchlist counts support descriptive peer percentiles only, not statistical calibration of sector weights."
+      },
+      "value_integrity": {
+        "status": "RESTRICTED",
+        "symbol_status_counts": {
+          "BLOCK": 2,
+          "PASS": 91,
+          "REVIEW": 11
+        },
+        "data_sufficiency_counts": {
+          "PROVISIONAL": 2,
+          "SUFFICIENT": 102
+        },
+        "note": "Current cross-sectional value checks use data_sufficiency plus source-quality anomaly/outlier/consistency diagnostics. PIT provenance is not required for this current snapshot comparison, but historical OOS claims remain unauthorized."
+      }
+    },
+    "industry_counts": null,
+    "value_status_counts": {
+      "BLOCK": 2,
+      "PASS": 91,
+      "REVIEW": 11
+    }
+  },
+  "common_weight_score": {
+    "latest_m7_count": 99,
+    "purpose": "DIAGNOSTIC_ONLY",
+    "period_cohort_sizes": {
+      "M3": 97,
+      "M4": 104,
+      "M5": 104,
+      "M6": 104,
+      "M7": 99,
+      "M1": 71,
+      "M2": 93
+    },
+    "latest_period_cohort_sizes": {
+      "M7": 99,
+      "M6": 5
+    },
+    "note": "M6 period cohort has 104 members across historical observations; only 5 symbols have M6 as their latest period."
+  },
+  "industry_percentile": {
+    "computed_symbols": 104,
+    "low_sample_na": 13,
+    "low_sample_descriptive": 18
+  },
+  "effective_financial_health_weight": {
+    "min": 0.2025,
+    "max": 0.245,
+    "unique_values": [
+      0.2025,
+      0.205,
+      0.2125,
+      0.215,
+      0.2175,
+      0.22,
+      0.245
+    ],
+    "baseline_fh_weight": 0.2,
+    "production_changed": false
+  },
+  "comparison_universe_fingerprints_in_v29_summary": {
+    "3d191111c567e7b2e39b5a79": 42,
+    "d6b07e8ff62e0356aad289ff": 31,
+    "8c9ce501796a4d5db9a05dba": 31
+  },
+  "module_version_distribution": {
+    "output_contract=v1.4.7-B2.11-UNIT-CONTRACT-DETAILS": 104,
+    "analysis_summary=v1.4.6-R1.4B2.12-THREE-AXIS-AUDIT": 104
+  },
+  "official_rank_authority": {
+    "all_summaries_comparison_gate_restricted": true,
+    "official_rank_null_count": 104
+  },
+  "limitations": [
+    "V29 outputs were generated under B2.10 build ID, not B2.13.",
+    "This replay validates deterministic comparison helpers and audit projection, not Android/Pydroid3 GUI rendering.",
+    "Industry priors remain APPLIED_UNVALIDATED; no IC/OOS validation.",
+    "Economic regime evidence remains PARTIAL because market trend, breadth and FX are absent.",
+    "No production score, weight, threshold, or decision formula was changed in B2.13."
+  ]
+}

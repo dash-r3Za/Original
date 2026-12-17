@@ -1,0 +1,81 @@
+{
+  "release": "R1.4B2.14 FINAL SHADOW",
+  "items": [
+    {
+      "id": "TR-UNIT-01",
+      "status": "IMPLEMENTED_TESTED",
+      "description": "Normalize percentage-point inputs using Field Rules; no double division."
+    },
+    {
+      "id": "TR-M-02",
+      "status": "IMPLEMENTED_TESTED",
+      "description": "Preserve actual M ordinal gaps in v3.3 Trend Engine."
+    },
+    {
+      "id": "TR-JUMP-03",
+      "status": "IMPLEMENTED_TESTED_DIAGNOSTIC_ONLY",
+      "description": "Latest-period jump detection for revenue, production and sales volume; 170 quality-screened candidates and 20 review-required."
+    },
+    {
+      "id": "TR-SUM-04",
+      "status": "IMPLEMENTED_TESTED",
+      "description": "Score Trajectory and universe-derived Rank Trajectory projected to Summary for 104 symbols."
+    },
+    {
+      "id": "FL-STATUS-01",
+      "status": "IMPLEMENTED_TESTED",
+      "description": "All 279 anomaly/diagnostic flags have explicit TRIGGERED, NONE, diagnostic_only status; no active flags."
+    },
+    {
+      "id": "FL-BADGE-02",
+      "status": "OPEN",
+      "description": "Mode A emits no badges; Badge registry and semantics remain undefined."
+    },
+    {
+      "id": "VAL-RISK-01",
+      "status": "IMPLEMENTED_DIAGNOSTIC_ONLY",
+      "description": "Bubble Risk and Pre-priced Growth are projected into Summary; thresholds require historical/industry calibration."
+    },
+    {
+      "id": "AX-WR-01",
+      "status": "RESTRICTED_OWNER_DATA_REQUIRED",
+      "description": "Market trend 12m, market breadth, FX change missing; annual inflation 0.88 carried forward; regime vector not applied to final weights for recognized industries."
+    },
+    {
+      "id": "AX-IP-02",
+      "status": "RESTRICTED_VALIDATION_REQUIRED",
+      "description": "All 104 industry weight vectors reconcile; priors remain APPLIED_UNVALIDATED; IC/OOS/WF not validated."
+    },
+    {
+      "id": "AX-VI-03",
+      "status": "RESTRICTED",
+      "description": "82 PASS, 20 REVIEW, 2 BLOCK; two CFO-blocked symbols remain blocked."
+    },
+    {
+      "id": "PIT-04",
+      "status": "OPEN_DATA_PROVENANCE",
+      "description": "PIT eligibility false for all 104 due six missing provenance fields."
+    },
+    {
+      "id": "FH-05",
+      "status": "OWNER_DECISION_REQUIRED",
+      "description": "Effective FH weight ranges 0.2025-0.245 after shrinkage; decide baseline-only vs post-shrinkage lock."
+    },
+    {
+      "id": "CFO-06",
+      "status": "OWNER_DECISION_REQUIRED",
+      "description": "bepeivand and zesharif remain blocked by insufficient_cashflow_data."
+    },
+    {
+      "id": "UI-07",
+      "status": "IMPLEMENTED_HOST_TEST_ONLY",
+      "description": "LTR, row spacing 5, extended_8/N8 removed; Android/Pydroid3 acceptance not run."
+    },
+    {
+      "id": "DEVICE-08",
+      "status": "OPEN_DEVICE_ACCEPTANCE",
+      "description": "Actual Android/Pydroid3 GUI, storage and export tests remain pending."
+    }
+  ],
+  "release_gate": "SHADOW_ONLY_NOT_TRADING_VALIDATED"
+}

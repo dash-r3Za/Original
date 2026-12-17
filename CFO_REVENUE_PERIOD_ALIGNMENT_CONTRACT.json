@@ -1,0 +1,38 @@
+{
+  "contract_id": "CFO_REVENUE_PERIOD_ALIGNMENT",
+  "version": "v1.1.0",
+  "status": "MANUAL_OWNER_VERIFIED_SHADOW_IMPLEMENTED",
+  "purpose": "Compute and use CFO/Revenue from two owner-confirmed manual values that occupy the same canonical M-period input record.",
+  "input_fields": [
+    "operating_cash_flow",
+    "revenue_quarterly"
+  ],
+  "derived_field": "operating_cash_to_revenue",
+  "formula": "operating_cash_flow / revenue_quarterly",
+  "verification_rules": {
+    "manual_input_mode": "OWNER_CONFIRMED_MANUAL_ONLY",
+    "same_record_required": true,
+    "canonical_period_key_required": "M1..M999",
+    "revenue_must_be_positive": true,
+    "both_values_must_be_finite": true,
+    "explicit_field_level_period_conflict_rejected": true,
+    "explicit_unit_or_currency_conflict_rejected": true,
+    "source_ref_or_external_attestation_required": false,
+    "analysis_date_is_financial_period": false,
+    "ytd_cfo_may_be_divided_by_quarterly_revenue_without_conversion": false
+  },
+  "statuses": {
+    "MANUAL_VERIFIED": "Owner-confirmed manual pair in one canonical M record; eligible for configured FIS calculations.",
+    "ASSUMED": "Missing/invalid M period or incomplete pair; scoring blocked.",
+    "INVALID": "Non-finite values or nonpositive revenue; scoring blocked.",
+    "MISMATCH": "Explicit field-level period, basis, unit or currency conflict; scoring blocked."
+  },
+  "negative_values": "Negative CFO and negative CFO/Revenue are preserved and evaluated by existing configured formulas.",
+  "invariants": {
+    "no_cfo_estimation": true,
+    "missing_values_not_fabricated": true,
+    "production_weights_changed": false,
+    "production_thresholds_changed": false,
+    "shadow_only": true
+  }
+}

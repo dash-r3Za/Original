@@ -1,0 +1,1525 @@
+{
+  "schema_version": "1.0.0",
+  "audit_id": "FIS_B2_9_BACKLOG_CARRY_FORWARD_VALIDATION_20261212",
+  "checks": [
+    {
+      "check": "roadmap_count",
+      "status": "PASS",
+      "detail": "54"
+    },
+    {
+      "check": "roadmap_ids_unique",
+      "status": "PASS",
+      "detail": "B29-01..B29-54"
+    },
+    {
+      "check": "manifest_p0_carried",
+      "status": "PASS",
+      "detail": "2"
+    },
+    {
+      "check": "manifest_p1_carried",
+      "status": "PASS",
+      "detail": "5"
+    },
+    {
+      "check": "all_dbt_ids_carried",
+      "status": "PASS",
+      "detail": "11"
+    },
+    {
+      "check": "all_matrix_unresolved_carried",
+      "status": "PASS",
+      "detail": "27"
+    },
+    {
+      "check": "frozen_release_constraints",
+      "status": "PASS",
+      "detail": "SHADOW_ONLY; TRADING_VALIDATED=false; config=54"
+    },
+    {
+      "check": "sha:ANALYSIS_SUMMARY_CONTRACT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:AUTHORITY_MATRIX.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:BUSINESS_TREND_ENGINE_AUTHORITY.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:BUSINESS_TREND_SCORING_CONTRACT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:CANONICAL_INPUT_MANIFEST.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:CFO_REVENUE_PERIOD_ALIGNMENT_CONTRACT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:CFO_REVENUE_SOURCE_AUTHENTICITY_GATE_CONTRACT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_ANDROID_GUI_STABILITY_PATCH1_MANIFEST.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_ANDROID_GUI_STABILITY_PATCH1_REPORT_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_BENCHMARK_DATA.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_CANONICAL_FILE_REGISTRY.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_COMPARISON_PRICE_ALIGNMENT_AUDIT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_COMPARISON_REFRESH_REPORT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_DEBT_REGISTRY_canonical.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_DIVIDEND_REWARD_AUDIT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_EFFECT_RUNTIME_RECONCILIATION.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_ENV_DIAGNOSTICS.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FAIR_SCORING_CHANGELOG_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FAIR_SCORING_CONTRACT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FAIR_SCORING_FORENSIC_AUDIT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FAIR_SCORING_R1_3_STATUS_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FAIR_SCORING_REMEDIATION_MATRIX.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FAIR_SCORING_SHADOW_RELEASE_MANIFEST.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FAIR_SCORING_SMOKE_REPORT.txt",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FAIR_SCORING_STATUS_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FAIR_SCORING_TEST_REPORT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FAIR_SCORING_TEST_REPORT.txt",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FINAL_ACTIVE_RELEASE_MANIFEST.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FINAL_CHANGELOG_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FINAL_COMPILE_REPORT.txt",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FINAL_DEVICE_SMOKE_REPORT.txt",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FINAL_R1_CLEANUP_AUDIT_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FINAL_R1_CLEANUP_README_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FINAL_R1_CLEANUP_REPORT_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FINAL_R1_OUTPUT16_REAUDIT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FINAL_R1_OUTPUT16_REAUDIT_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FINAL_R1_P1_REMEDIATION_REPORT_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FINAL_R1_TEMPORAL_FIX_REPORT_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FINAL_R1_TEST_REPORT.txt",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FINAL_REMEDIATION_MATRIX.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FINAL_START_HERE_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FINAL_STATUS.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_FINAL_V14_ARTIFACT_AUDIT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_GOLD_DATA.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_GOVERNANCE_LEDGER.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_HALT_001_LOCK.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_HISTORY_AUDIT_REPORT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_INDEX_COMPARISON_MONTHLY.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_INDEX_COMPARISON_MONTHLY_PRE_REFRESH_20261203.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_INDEX_GOLD_FINAL_AUDIT.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_MANUAL_INPUT_TRUST_POLICY.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_MASTER_FACTOR_FLAG_THRESHOLD_REGISTRY.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_OUTPUT_V3_FORENSIC_AUDIT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_OUTPUT_V3_FORENSIC_AUDIT.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_OUTPUT_V3_PRICE_ALIGNMENT_AUDIT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_OUTPUT_V3_REFRESH_REPORT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_PANEL_MONTHLY.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_PANEL_MONTHLY.json.before_F22i",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_PATCH23_ACTIVE_RELEASE_MANIFEST.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_PATCH24_ACTIVE_RELEASE_MANIFEST.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_PATCH24_POLICY_CONTRACT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_PATCH25_ACTIVE_RELEASE_MANIFEST.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_3_DIVIDEND_RANK_SENSITIVITY.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_3_DIVIDEND_SHADOW_SCORE_AUDIT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_3_FLAG_SCORE_ROUTING_AUDIT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_3_RELEASE_MANIFEST.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_3_SHADOW_SCORING_CONTRACT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_3_TEST_REPORT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4A_PATCH1_CHANGELOG_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4A_PATCH1_MANIFEST.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4A_PATCH1_README_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4A_PATCH1_REPORT_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_2_MANIFEST_SHA256.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_2_TEST_REPORT.txt",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_3_ACTIVE_RELEASE_MANIFEST.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_3_AUDIT_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_3_CHANGELOG_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_3_TEST_REPORT.txt",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_4_ACTIVE_RELEASE_MANIFEST.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_4_AUDIT_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_4_CHANGELOG_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_4_TEST_REPORT.txt",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_5_ACTIVE_RELEASE_MANIFEST.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_5_AUDIT_EVIDENCE.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_5_AUDIT_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_5_CHANGELOG_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_5_TEST_REPORT.txt",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_6_AUDIT_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_6_CHANGELOG_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_6_TEST_REPORT.txt",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_8_AUDIT_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_8_CANONICAL_REGISTRY_RECONCILIATION.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_8_CHANGELOG_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_8_README_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_4B2_8_TEST_REPORT.txt",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_ACTIVE_TREND_ATTRIBUTION_CHANGELOG_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_ACTIVE_TREND_ATTRIBUTION_TEST_REPORT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_P1_DECISION_RECORD_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R1_P1_SHA_BEFORE_AFTER.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_R4_ROE_INPUT_CONSISTENCY_AUDIT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_RELEASE_MANIFEST.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_RETURN_COMPARISON_CONTRACT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_SPLIT_ADJUSTMENT_AUDIT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FORENSIC_AUDIT_EVIDENCE/FIS_R1_4A_FORENSIC_AUDIT_REPORT_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FORENSIC_AUDIT_EVIDENCE/R1_4A_remediation_matrix.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FORENSIC_AUDIT_EVIDENCE/README.txt",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FORENSIC_AUDIT_EVIDENCE/audit_aggregate_stats.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FORENSIC_AUDIT_EVIDENCE/dividend_56_audit.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FORENSIC_AUDIT_EVIDENCE/effect_registry_104_crosswalk.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FORENSIC_AUDIT_EVIDENCE/factor_to_score_observed_effects.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FORENSIC_AUDIT_EVIDENCE/flag_registry_22_declared.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FORENSIC_AUDIT_EVIDENCE/flag_routing_19_observed.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FORENSIC_AUDIT_EVIDENCE/master_registry_341_records.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FORENSIC_AUDIT_EVIDENCE/metric_registry_45.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FORENSIC_AUDIT_EVIDENCE/outA_56_stock_score_audit.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FORENSIC_AUDIT_EVIDENCE/risk_components_56x7.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FORENSIC_AUDIT_EVIDENCE/risk_factor_contribution_summary.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FORENSIC_AUDIT_EVIDENCE/runtime_effects_observed_37.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FORENSIC_AUDIT_EVIDENCE/runtime_thresholds_observed_54.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FORENSIC_AUDIT_EVIDENCE/score_transform_56x_metrics.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FORENSIC_AUDIT_EVIDENCE/threshold_registry_170_crosswalk.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FORENSIC_AUDIT_EVIDENCE/trend_summary_103_audit.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:INDUSTRY_GLOBAL_PRIORS_V1.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:MONTHLY_ORDINAL_PERIOD_CONTRACT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:MONTHLY_ORDINAL_PERIOD_CONTRACT_v1.0.0_SUPERSEDED.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:MULTI_STOCK_COMPARISON_CONTRACT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:PATCH1_CHANGE_MATRIX.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:PRODUCT_OBJECTIVE_CONTRACT.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:R1_4B2_2_TREND_THRESHOLD_AUDIT/B2_2_38_UNRESOLVED_THRESHOLD_DEEP_TRACE.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:R1_4B2_2_TREND_THRESHOLD_AUDIT/B2_2_AUDIT_SUMMARY.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:R1_4B2_2_TREND_THRESHOLD_AUDIT/B2_2_CHANGE_MATRIX.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:R1_4B2_2_TREND_THRESHOLD_AUDIT/B2_2_OUTA_TRENDAI_56_SCORE_AND_PERIOD_RECONCILIATION.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:R1_4B2_2_TREND_THRESHOLD_AUDIT/B2_2_SOURCE_JSON_SHA256.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:R1_4B2_2_TREND_THRESHOLD_AUDIT/B2_2_THRESHOLD_170_FINAL_CROSSWALK.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:R1_4B2_2_TREND_THRESHOLD_AUDIT/B2_2_TREND_AI_103_FILE_AUDIT.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:R1_4B2_2_TREND_THRESHOLD_AUDIT/B2_2_TREND_ENGINE_THRESHOLD_INVENTORY.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:R1_4B2_2_TREND_THRESHOLD_AUDIT/B2_2_VALIDATION.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:R1_4B2_2_TREND_THRESHOLD_AUDIT/FIS_R1_4B2_2_TREND_THRESHOLD_AUDIT_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:R1_4B2_2_TREND_THRESHOLD_AUDIT/README_B2_2_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:R1_4B2_2_TREND_THRESHOLD_AUDIT/REPLAY_TEST/B2_2_REPLAY_OUTA_COMPARISON.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:R1_4B2_2_TREND_THRESHOLD_AUDIT/REPLAY_TEST/B2_2_REPLAY_SUMMARY.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:R1_4B2_2_TREND_THRESHOLD_AUDIT/REPLAY_TEST/B2_2_REPLAY_TREND_AI.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:R1_4B2_2_TREND_THRESHOLD_AUDIT/SOURCE_EVIDENCE/FIS_R1_4B2_1_LINEAGE_RECONCILIATION_20261208.zip",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:R1_4B2_2_TREND_THRESHOLD_AUDIT/SOURCE_EVIDENCE/out_A_56_files_source.zip",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:R1_4B2_2_TREND_THRESHOLD_AUDIT/SOURCE_EVIDENCE/trend_ai_103_files_source.zip",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:README.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:RUN_FINAL_FULL_TESTS.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:RUN_FINAL_OUTPUT_AUDIT.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:START_HERE_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:START_HERE_R1_4B2_3_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:VALIDATION_RERUN_56/GROWTH_SCENARIO_METHOD_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:VALIDATION_RERUN_56/factor_event_telemetry_56.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:VALIDATION_RERUN_56/growth_penalty_scenarios_56.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:VALIDATION_RERUN_56/growth_penalty_scenarios_summary.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:VALIDATION_RERUN_56/score_equivalence_56.csv",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:analysis_summary.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:analysis_summary_renderer.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:analyzers.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:audit/archived_runtime_logs/fis_fatal.log",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:audit/archived_runtime_logs/fis_runtime.log",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:audit_r14b22_trend_thresholds.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:bubble_risk_engine.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:build_fair_scoring_artifacts.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:build_r13_shadow_artifacts.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:business_trend_detail.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:business_trend_score.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:business_trend_score_v3_2.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:business_trend_score_v3_2_experimental.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:comparison_integrity.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:comparison_price_alignment.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:comparison_session.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:confidence_manager.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:contract_registry.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:contracts.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:convention_registry.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:core_base.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:data_sufficiency.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:data_validator.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:decision_attribution.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:decision_contract.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:decision_engine.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:decision_features.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:deduplication_engine.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:derived_metrics.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:dividend_reward_engine.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:economic_regime_engine.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:effect_ledger.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:engines_part1.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:engines_part2.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:enrich_trend_files.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:factor_master_registry.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:factor_registry.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:fallback_contract.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:field_rules.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:final_artifact_audit.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:fis_fairness_audit.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:gold_validation.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:growth_quality_engine.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:gui_analysis.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:gui_app.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:gui_core.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:gui_display.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:gui_helpers.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:history_audit.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:history_store.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:industry_profile.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:interaction_engine.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:internal_validator.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:metric_registry.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:mode_a_score_attribution.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:narrative_consistency.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:narrative_engine.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:orchestrator.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:output_contract.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:patch23_output_integrity.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:patch24_integrity.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:patch25_artifact_audit.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:peer_engine.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:period_semantics.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:pipeline.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:pre_priced_growth_engine.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:proof_chain.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:pytest.ini",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:real_growth_engine.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:refresh_summary_comparison_gate.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:relative_trend_engine.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:reporting_utils.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:runtime_evidence_collector.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:runtime_input.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:score_attribution.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:score_engine.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:score_selection_engine.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:shadow_executor.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:shadow_scoring_overlay.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:system_manifest.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:system_preflight.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:system_state.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_cfo_period_provenance_patch9.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_comparison_score_validation_patch11.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_comparison_session_patch8.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_derived_metric_definition_fixes.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_final_artifact_audit.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_final_m_period_identity.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_fis_deep_audit_fixes.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_fis_fair_scoring_shadow_r1_2.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_fis_r13_shadow_scoring_overlay.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_fis_shadow_perturbation.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_gold_index_independence.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_growth_horizon_profile_contract.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_history_audit_readonly.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_index_comparison_partial_windows.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_mode_a_score_attribution_r4.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch12_score_range_contract.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch13_monthly_ordinal_contract.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch14_period_axis_enforcement.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch15_numeric_integrity.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch15_pipeline_period_contract.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch16_peer_evidence.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch17_comparison_statuses.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch17_negative_growth_penalty.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch17_provenance_projection.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch18_preflight_runtime_artifacts.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch20_comparison_gate_projection.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch20_fundamental_temporal_identity.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch20_period_scope_authority.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch22_android_save_dialog.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch22_index_gold_refresh.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch22_m_axis_and_integrity.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch22_r2_benchmark_and_period_guard.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch22_r5_rank_and_audit_hardening.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch23_output_integrity.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch23_summary_contract.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch24_policy.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_patch25_artifact_integrity.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_period_integrity_gate.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_period_key_input.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_r14a_score_lineage.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_r14b22_trend_ai_audit.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_r14b23_generic_m_snapshot.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_r1_active_trend_and_attribution.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_r1_icr_negative_and_universe_run.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_r1_p1_remediation.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_r1_unit_contract_projection.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_real_growth_all_horizons.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_tab_manager_lifecycle.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:tests/test_trend_temporal_scope_fix.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:threshold_contract.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:threshold_manager.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:threshold_registry.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:trend_engine.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:trust_override.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:universe_snapshot.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:utils.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:verify_final_device.py",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_B2_9_MASTER_BACKLOG_20261212.json",
+      "status": "PASS",
+      "detail": "source hash"
+    },
+    {
+      "check": "sha:FIS_B2_9_MASTER_BACKLOG_20261212_FA.md",
+      "status": "PASS",
+      "detail": "source hash"
+    }
+  ],
+  "passed": 303,
+  "failed": 0,
+  "result": "PASS",
+  "scope_note": "Validates backlog carry-forward and source hashes; does not validate economic correctness or close any debt."
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "fis_remediation_matrix/v1",
+  "release": "R1.4B2.12_FINAL_SHADOW",
+  "status": "IMPLEMENTED_WITH_EVIDENCE_RESTRICTIONS",
+  "deferred_axes": [],
+  "axis_implementation": {
+    "weight_regime": "IMPLEMENTED_RESTRICTED_INFLATION_ONLY_PLUS_SHADOW_REGIME_INDUSTRY_CANDIDATE_NOT_APPLIED",
+    "industry_profile": "IMPLEMENTED_RESTRICTED_CLASSIFICATION_VALID_PRIORS_APPLIED_UNVALIDATED",
+    "value_integrity": "IMPLEMENTED_RESTRICTED_91_PASS_11_REVIEW_2_BLOCK"
+  },
+  "invariants": {
+    "shadow_only": true,
+    "trading_validated": false,
+    "config_version": 54,
+    "fh_weight": 0.2,
+    "lambda": 0.25,
+    "trend_ai_direct_final_score_effect": false,
+    "production_weights_changed": false,
+    "thresholds_changed": false,
+    "owner_input_contracts_preserved": true
+  },
+  "open_validation": [
+    "uniform B2.12 regeneration of all 104 symbols",
+    "market trend / market breadth / FX regime evidence",
+    "industry prior IC and walk-forward / OOS validation",
+    "Android / Pydroid3 GUI runtime test"
+  ]
+}

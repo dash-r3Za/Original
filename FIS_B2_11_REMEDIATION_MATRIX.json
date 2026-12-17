@@ -1,0 +1,31 @@
+{
+  "schema": "fis_remediation_matrix/v1",
+  "release": "R1.4B2.11_FINAL_SHADOW",
+  "status": "IMPLEMENTED_WITH_DEFERRED_VALIDATION",
+  "deferred_axes": ["weight_regime", "industry_profile", "value_integrity"],
+  "owner_input_authority": {
+    "inflation": "OWNER_SUPPLIED_MONTHLY_WHEN_REQUIRED",
+    "index": "OWNER_VALIDATED_INPUT",
+    "gold": "OWNER_VALIDATED_INPUT"
+  },
+  "items": [
+    {"id":"B211-01","issue":"Unit Contract Details lost in Mode A projection","status":"IMPLEMENTED","files":["gui_helpers.py","output_contract.py"]},
+    {"id":"B211-02","issue":"Decision Attribution not passed to Summary","status":"IMPLEMENTED","files":["gui_display.py","analysis_summary.py"]},
+    {"id":"B211-03","issue":"Mode A evidence absent from Summary narrative","status":"IMPLEMENTED","files":["analysis_summary.py","analysis_summary_renderer.py"]},
+    {"id":"B211-04","issue":"Multi-stock comparison omitted independent Mode A diagnostics","status":"IMPLEMENTED","files":["gui_display.py"]},
+    {"id":"B211-05","issue":"Multi-stock comparison omitted selected aggregate Trend AI diagnostics","status":"IMPLEMENTED","files":["gui_display.py"]},
+    {"id":"B211-06","issue":"Active release manifest precedence","status":"IMPLEMENTED","files":["system_preflight.py"]},
+    {"id":"B211-07","issue":"Android/Pydroid3 end-to-end GUI validation","status":"NOT_RUN","files":[]},
+    {"id":"B211-08","issue":"Walk-forward/out-of-sample economic validation","status":"OPEN","files":[]}
+  ],
+  "invariants": {
+    "shadow_only": true,
+    "trading_validated": false,
+    "config_version": 54,
+    "fh_weight": 0.2,
+    "lambda": 0.25,
+    "trend_ai_direct_final_score_effect": false,
+    "production_industry_weights_changed": false,
+    "thresholds_changed": false
+  }
+}

@@ -1,0 +1,34 @@
+FIS R1.4 B2.13 FINAL SHADOW — TEST REPORT
+Date: 2026-12-16
+Parent: R1.4B2.12 FINAL SHADOW
+
+Baseline B2.12: 364 passed, 0 failed.
+B2.13: 378 passed, 0 failed, 0 skipped.
+
+Additional regression coverage:
+- exact M cohort ranks (M6 and M7 isolated)
+- no gap compression in prev..prev4 offsets
+- rank change requires adjacent M and identical cohort membership
+- industry percentile is period-specific and sample-aware
+- weight_regime_hash is independent from industry weights
+- missing regime evidence remains UNKNOWN
+- nested input_data.period_identity propagation into Data Sufficiency
+
+Compileall: PASS
+Python module compile checks: PASS
+V29 replay audit: PASS (104/104 symbols mapped across out_A/trend_ai/summary)
+ComparisonSession replay: RESTRICTED as expected; last-period cohorts M7=99, M6=5.
+Production score/weight/threshold mutation: NONE.
+
+Not performed:
+- Android/Pydroid3 GUI execution
+- economic walk-forward / OOS validation
+- industry-prior IC validation
+- fresh 104-symbol regeneration under B2.13 build ID
+
+Release authority: SHADOW ONLY
+TRADING_VALIDATED: false
+
+System preflight: PASS (manifest content, 346 immutable hashes, 56 runtime modules).
+Final device smoke: PASS (host-side; Android/Pydroid3 not executed).
+GUI table contract: PASS (37 columns; every column has a header and configured width; row values wired except rank_change which is conditionally populated by its dedicated branch).

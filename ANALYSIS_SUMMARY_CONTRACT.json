@@ -1,0 +1,2131 @@
+{
+  "analysis_scope": {
+    "audience": "ai_consumer",
+    "current_period": "last_in_chronological_order",
+    "history_depth": "count_of_periods_used",
+    "history_role": "evidence_only_not_archive",
+    "note": "history is used to explain current_state; not preserved as independent archive",
+    "periods_are_synthetic_derived_from": null,
+    "time_scope": "user_supplied_monthly_ordinal_period_axis",
+    "period_identity_source": "MONTHLY_ORDINAL_PERIOD_CONTRACT.json",
+    "period_identity_rule": "Use the exact user-supplied M identity. Bare M is valid as a standalone period; M1..M999 are ordered monthly identities. Never derive period identity from trend significance, analysis run date, or another axis; never drop or compress missing periods.",
+    "trend_significance_role": "analytical_property_not_period_identity"
+  },
+  "audience_contract": {
+    "deterministic_ordering": true,
+    "encoding": "unicode_default",
+    "encoding_policy_note": "F-42 (app25) alignment: original 'ascii_only' claim was aspirational. Actual output contains Persian text and Unicode indicators (★, ⚠). Consumers requiring strict ASCII must use *_ascii companion fields or sanitize output themselves.",
+    "ascii_companion_available": true,
+    "ascii_companion_fields": [
+      "decision_grade_ascii"
+    ],
+    "field_naming": "snake_case",
+    "language": "en",
+    "no_emoji_in_structured_fields": true,
+    "no_persian_numerals": true,
+    "no_rtl_text_in_structured_fields": true,
+    "rtl_allowed_in": [
+      "decision_grade",
+      "narrative.executive_summary",
+      "narrative.strengths_text",
+      "narrative.weaknesses_text",
+      "flags[].flag",
+      "flags[].reason"
+    ],
+    "nullable_explicit": true,
+    "primary": "ai_consumer"
+  },
+  "primary_window": {
+    "target": 5,
+    "status": "BASELINE_ASSUMPTION",
+    "justification": "Preserve compatibility with current trend_ai generation; change requires independent audit.",
+    "effect_on_final_score": "none"
+  },
+  "extended_window": {
+    "target": 8,
+    "min_snapshots": 8,
+    "max_gap_count": 0,
+    "max_partial_snapshots": 0,
+    "consecutive_required": true,
+    "applicable_to": "extended_analysis_only",
+    "effect_on_final_score": "none",
+    "effect_on_recommendation": "none",
+    "effect_on_human_visible_output": "advisory_only",
+    "insufficient_data_status": "INSUFFICIENT_DATA",
+    "note": "Primary 5-period analysis unchanged; extended 8-period is supplementary only."
+  },
+  "sensitivity_scenarios": {
+    "description": "Canonical weight-perturbation scenarios for score sensitivity range.",
+    "scenarios": [
+      {
+        "id": "baseline",
+        "desc": "current effective weights",
+        "params": {}
+      },
+      {
+        "id": "industry_prior",
+        "desc": "proposed industry weights",
+        "params": {}
+      },
+      {
+        "id": "lambda_sweep",
+        "desc": "linear blend at 0.25/0.50/0.75",
+        "params": {
+          "lambda": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      },
+      {
+        "id": "one_at_a_time",
+        "desc": "±25% per module, one at a time",
+        "params": {
+          "delta_pct": 0.25,
+          "mode": "one_at_a_time"
+        }
+      }
+    ],
+    "output_field": "score_sensitivity_range",
+    "output_note": "Not a confidence_interval; min/max over scenarios_tested."
+  },
+  "authority_matrix_entry": {
+    "canonical_source": "analysis_summary.py",
+    "contract": "ANALYSIS_SUMMARY",
+    "domain": "ANALYSIS_SUMMARY",
+    "scope": "double_click_analysis_projection",
+    "secondary_sources": [
+      "score_attribution.py",
+      "decision_attribution.py"
+    ]
+  },
+  "classification_types": [
+    "projection",
+    "derivation",
+    "heuristic",
+    "contract"
+  ],
+  "compatibility": {
+    "additive": true,
+    "backward_compatible": true,
+    "does_not_modify": [
+      "trend_ai.json",
+      "comparison_summary/v1.1"
+    ],
+    "produces": [
+      "{symbol}_analysis_summary.json"
+    ],
+    "reads_from": [
+      "trend_ai.json",
+      "comparison_summary/v1.1",
+      "derived_metrics",
+      "score_attribution",
+      "decision_attribution",
+      "comparison_session"
+    ]
+  },
+  "config_keys": {
+    "analysis_summary.improvement_quality.breadth.high": {
+      "default": 0.8,
+      "type": "number"
+    },
+    "analysis_summary.improvement_quality.breadth.moderate": {
+      "default": 0.5,
+      "type": "number"
+    },
+    "analysis_summary.improvement_quality.fundamental_support_min_real": {
+      "default": 0.0,
+      "type": "number"
+    },
+    "analysis_summary.improvement_quality.magnitude.high": {
+      "default": 5.0,
+      "type": "number"
+    },
+    "analysis_summary.improvement_quality.magnitude.low": {
+      "default": 0.5,
+      "type": "number"
+    },
+    "analysis_summary.improvement_quality.magnitude.moderate": {
+      "default": 2.0,
+      "type": "number"
+    },
+    "analysis_summary.improvement_quality.persistence_min_periods": {
+      "default": 2,
+      "type": "integer"
+    },
+    "analysis_summary.inflection_detection.collapse_std_multiplier": {
+      "default": -2.0,
+      "type": "number"
+    },
+    "analysis_summary.inflection_detection.surge_std_multiplier": {
+      "default": 2.0,
+      "type": "number"
+    },
+    "analysis_summary.reversal_detection.post_peak_drop_min": {
+      "default": 3.0,
+      "type": "number"
+    },
+    "analysis_summary.reversal_detection.post_trough_rise_min": {
+      "default": 3.0,
+      "type": "number"
+    },
+    "analysis_summary.state_classification.peak_detection_min_distance": {
+      "default": 3.0,
+      "type": "number"
+    },
+    "analysis_summary.state_classification.recent_window": {
+      "default": 3,
+      "type": "integer"
+    },
+    "analysis_summary.state_classification.score_down_threshold": {
+      "default": -2.0,
+      "type": "number"
+    },
+    "analysis_summary.state_classification.score_up_threshold": {
+      "default": 2.0,
+      "type": "number"
+    }
+  },
+  "contract_id": "ANALYSIS_SUMMARY",
+  "contract_version": "1.8.6",
+  "created_at": "2026-10-06",
+  "evidence_levels": [
+    "PROVEN",
+    "PARTIALLY_PROVEN",
+    "PLAUSIBLE",
+    "HEURISTIC",
+    "CONTRACT",
+    "UNKNOWN",
+    "BLOCKED"
+  ],
+  "evidence_semantics": {
+    "BLOCKED": {
+      "consumer_action": "do_not_infer",
+      "example": "missing_field_due_to_lineage",
+      "meaning": "value cannot be computed due to hard dependency"
+    },
+    "CONTRACT": {
+      "consumer_action": "reference_contract_json",
+      "example": "evidence_confidence",
+      "meaning": "value is part of the contract specification itself"
+    },
+    "HEURISTIC": {
+      "consumer_action": "consumer_must_check_config_thresholds",
+      "example": "final_diagnosis.state_classification",
+      "meaning": "value produced by config-driven rule"
+    },
+    "PARTIALLY_PROVEN": {
+      "consumer_action": "trust_value_with_caveats",
+      "example": "why_score_changed.unattributed",
+      "meaning": "value computed but decomposition into causes is incomplete"
+    },
+    "PLAUSIBLE": {
+      "consumer_action": "do_not_treat_as_fact",
+      "example": "improvement_signals.emerging",
+      "meaning": "value derived from heuristic with limited evidence"
+    },
+    "PROVEN": {
+      "consumer_action": "trust_value",
+      "example": "score_trajectory.overall.delta",
+      "meaning": "value derived deterministically from canonical sources"
+    },
+    "UNKNOWN": {
+      "consumer_action": "do_not_infer",
+      "example": "unattributed.source_decomposition",
+      "meaning": "value cannot be determined from available evidence"
+    }
+  },
+  "hardened_at": "2026-12-15",
+  "hardening_applied": true,
+  "invariant": "NO_INFERENCE_WITHOUT_EVIDENCE",
+  "metric_units": {
+    "analytical_score": "score_0_100",
+    "confidence": "ratio_0_1",
+    "conviction": "ratio_0_1",
+    "distance_from_peak": "score_points",
+    "evidence_quality": "ratio_0_1",
+    "distance_from_trough": "score_points",
+    "dps_eps_ratio": "ratio",
+    "interest_coverage_ratio": "ratio",
+    "module_delta": "score_0_100_delta",
+    "percentile": "ratio_0_1",
+    "range": "score_points",
+    "reliability": "ratio_0_1",
+    "revenue_growth_1m": "percent",
+    "revenue_growth_3m": "percent",
+    "revenue_growth_5m": "percent",
+    "revenue_growth_9m": "percent",
+    "risk_score": "score_0_100",
+    "roa": "percent",
+    "roe": "percent",
+    "score": "score_0_100",
+    "score_contribution": "score_points",
+    "score_delta": "score_points",
+    "volatility": "score_points",
+    "weight": "ratio_0_1"
+  },
+  "owner": "analyzers",
+  "produced_artifact": {
+    "filename_pattern": "{symbol}_analysis_summary.json",
+    "input_required": [
+      "trend_ai",
+      "comparison_summary_1_1",
+      "derived_metrics",
+      "score_attribution",
+      "decision_attribution",
+      "comparison_session"
+    ],
+    "isolated_from": [
+      "trend_ai.json",
+      "comparison_summary/v1.1"
+    ],
+    "produced_by": "analysis_summary.py",
+    "produced_when": "double_click_in_comparison_view"
+  },
+  "schema_version": "analysis_summary/v1",
+  "scope": "double_click_analysis_projection",
+  "sections": {
+    "comparability_warnings": {
+      "classification": "projection",
+      "evidence_default": "PROVEN",
+      "fields": {
+        "warnings": {
+          "item_fields": {
+            "at_period": {
+              "nullable": true,
+              "type": "string"
+            },
+            "detail": {
+              "language": "en",
+              "type": "string"
+            },
+            "from_period": {
+              "nullable": true,
+              "type": "string"
+            },
+            "impact": {
+              "type": "enum",
+              "values": [
+                "blocking",
+                "major",
+                "minor",
+                "informational"
+              ]
+            },
+            "to_period": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": {
+              "type": "enum",
+              "values": [
+                "universe_change",
+                "missing_data",
+                "coverage_change",
+                "structural_break",
+                "low_confidence_transition"
+              ]
+            }
+          },
+          "type": "array"
+        }
+      },
+      "purpose": "Warnings that limit comparability across periods"
+    },
+    "current_state": {
+      "classification": "projection",
+      "evidence_default": "PROVEN",
+      "fields": {
+        "classification": {
+          "nullable": true,
+          "source": "trend_ai.periods[last].headline.classification",
+          "type": "string"
+        },
+        "analytical_score": {
+          "nullable": true,
+          "source": "trend_ai.periods[last].headline.analytical_score",
+          "type": "number",
+          "unit": "score_0_100",
+          "note": "app8 (Blocking-B): weighted mean of module raw_scores BEFORE per-module coverage blend. Represents what the model says independent of data completeness. Compare with score (final_score_canonical) to see the coverage penalty."
+        },
+        "evidence_quality": {
+          "nullable": true,
+          "range": [
+            0,
+            1
+          ],
+          "source": "trend_ai.periods[last].headline.evidence_quality",
+          "type": "number",
+          "unit": "ratio_0_1",
+          "note": "app8 (Blocking-B): weighted mean of module coverages. 0 = no evidence, 1 = fully covered. Compare with analytical_score to judge how much data backs the score."
+        },
+        "gate": {
+          "source": "trend_ai.periods[last].headline.confidence_gate",
+          "type": "enum",
+          "values": [
+            "full",
+            "conditional",
+            "weak",
+            "no_verdict",
+            "unknown"
+          ]
+        },
+        "percentile": {
+          "nullable": true,
+          "range": [
+            0,
+            1
+          ],
+          "source": "derived_from: rank, universe",
+          "type": "number",
+          "unit": "ratio_0_1"
+        },
+        "rank": {
+          "min": 1,
+          "nullable": true,
+          "source": "comparison_summary.stocks[sym].latest.rank",
+          "type": "integer"
+        },
+        "rank_universe": {
+          "min": 1,
+          "nullable": true,
+          "source": "comparison_summary.stocks[sym].latest.rank_universe",
+          "type": "integer"
+        },
+        "recommendation": {
+          "source": "trend_ai.periods[last].headline.recommendation",
+          "type": "enum",
+          "values": [
+            "strong_buy",
+            "buy",
+            "hold_cautious",
+            "hold",
+            "reduce",
+            "sell",
+            null
+          ]
+        },
+        "risk_level": {
+          "source": "trend_ai.periods[last].risk.level",
+          "type": "enum",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "critical",
+            "unknown"
+          ]
+        },
+        "risk_score": {
+          "note": "score scale, not ratio; low values = low risk",
+          "nullable": true,
+          "range": [
+            0,
+            100
+          ],
+          "source": "trend_ai.periods[last].risk.score",
+          "type": "number",
+          "unit": "score_0_100"
+        },
+        "score": {
+          "nullable": false,
+          "range": [
+            0,
+            100
+          ],
+          "source": "trend_ai.periods[last].final_score_canonical",
+          "type": "number",
+          "unit": "score_0_100"
+        },
+        "stars": {
+          "nullable": false,
+          "range": [
+            0,
+            5
+          ],
+          "source": "trend_ai.periods[last].headline.stars",
+          "type": "integer"
+        },
+        "decision_grade_ascii": {
+          "nullable": true,
+          "source": "derived_from:analysis_summary.py::_build_current_state.decision_grade (transliterated to ASCII)",
+          "type": "string",
+          "encoding": "ascii_only",
+          "note": "DBT-053 resolution: ASCII transliteration of decision_grade. Consumers requiring strict ASCII MUST use this."
+        },
+        "decision_grade_stars": {
+          "nullable": true,
+          "type": "integer",
+          "range": [
+            0,
+            5
+          ],
+          "note": "DBT-053 resolution: integer extraction of stars from decision_grade. Always matches stars field.",
+          "source": "derived_from:analysis_summary.py::_build_current_state.decision_grade (stars portion)"
+        },
+        "decision_trust_level": {
+          "nullable": false,
+          "type": "enum",
+          "values": [
+            "full",
+            "provisional",
+            "blocked",
+            "unknown"
+          ],
+          "note": "DBT-069 resolution: explicit trust signal derived from gate + decision_grade. 'full' = gate in {full, conditional} AND decision_grade != NO_VERDICT. 'provisional' = gate in {weak} AND decision_grade != NO_VERDICT. 'blocked' = gate == no_verdict OR decision_grade == NO_VERDICT. 'unknown' = cannot determine."
+        },
+        "decision_grade": {
+          "type": "string",
+          "nullable": true,
+          "encoding": "unicode_allowed",
+          "source": "analysis_summary.py::_build_current_state (derived from recommendation + stars)",
+          "known_special_values": [
+            "NO_VERDICT"
+          ],
+          "note": "Human-readable decision text in Persian with Unicode indicators (star symbols). Values: (a) null when gate is weak or data insufficient; (b) 'NO_VERDICT' when gate is no_verdict; (c) a Persian string like Persian-hold-stars in normal case. Consumers requiring ASCII MUST use decision_grade_ascii. Consumers requiring integer stars MUST use decision_grade_stars. GOV-F1/GOV-F2 resolution: this field was declared as source of decision_grade_ascii and decision_grade_stars but was itself absent from the contract. v1.7.1 fixes this. NO_VERDICT belongs to this field, not to the recommendation enum."
+        }
+      },
+      "purpose": "Immediate snapshot at latest period"
+    },
+    "decision_evolution": {
+      "classification": "projection",
+      "evidence_default": "PROVEN",
+      "fields": {
+        "changes": {
+          "item_fields": {
+            "from_period": {
+              "type": "string"
+            },
+            "from_recommendation": {
+              "type": "string"
+            },
+            "reason": {
+              "language": "en",
+              "type": "string"
+            },
+            "to_period": {
+              "type": "string"
+            },
+            "to_recommendation": {
+              "type": "string"
+            }
+          },
+          "type": "array"
+        },
+        "path": {
+          "items": "string",
+          "type": "array"
+        },
+        "was_fundamental_change": {
+          "type": "boolean"
+        },
+        "was_gate_driven": {
+          "type": "boolean"
+        },
+        "was_policy_driven": {
+          "type": "boolean"
+        },
+        "was_universe_driven": {
+          "type": "boolean"
+        }
+      },
+      "purpose": "Engine decision path across periods and its drivers"
+    },
+    "evidence_confidence": {
+      "classification": "contract",
+      "evidence_default": "CONTRACT",
+      "fields": {
+        "_dynamic_mapping": {
+          "type": "object",
+          "item_value_ref": "evidence_levels",
+          "items_key_pattern": "{section_name}",
+          "note": "Top-level keys of evidence_confidence ARE section names; values ARE evidence levels."
+        }
+      },
+      "purpose": "Per-section evidence level, machine-readable",
+      "structure": "flat_mapping",
+      "p1_2_note": "Contract previously declared a nested {levels: {section: level}} wrapper; analysis_summary.py::_build_evidence_confidence returns a flat dict {section: level} directly. This contract now matches the implementation consumed by analysis_summary_renderer.py."
+    },
+    "final_diagnosis": {
+      "classification": "heuristic",
+      "config_ref": "analysis_summary.state_classification",
+      "evidence_default": "HEURISTIC",
+      "fields": {
+        "improvement_broad_or_narrow": {
+          "type": "enum",
+          "values": [
+            "broad",
+            "mixed",
+            "narrow",
+            "unknown"
+          ]
+        },
+        "improvement_fundamentally_supported": {
+          "type": "boolean"
+        },
+        "improvement_persistent": {
+          "type": "boolean"
+        },
+        "state_classification": {
+          "type": "enum",
+          "values": [
+            "healthy_improvement",
+            "momentum_led_improvement",
+            "recovery",
+            "peak_then_deteriorating",
+            "weak_but_improving",
+            "strong_but_deteriorating",
+            "chronic_weak",
+            "stable_neutral",
+            "unknown"
+          ]
+        },
+        "state_explanation": {
+          "language": "en",
+          "type": "string"
+        },
+        "unresolved": {
+          "items": "string",
+          "type": "array"
+        },
+        "what_is_improving": {
+          "item_fields": {
+            "delta": {
+              "nullable": true,
+              "type": "number"
+            },
+            "field": {
+              "type": "string"
+            },
+            "from_period": {
+              "nullable": true,
+              "type": "string"
+            },
+            "note": {
+              "language": "en",
+              "nullable": true,
+              "type": "string"
+            },
+            "to_period": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          "type": "array"
+        },
+        "what_is_weakening": {
+          "item_fields": {
+            "delta": {
+              "nullable": true,
+              "type": "number"
+            },
+            "field": {
+              "type": "string"
+            },
+            "from_period": {
+              "nullable": true,
+              "type": "string"
+            },
+            "note": {
+              "language": "en",
+              "nullable": true,
+              "type": "string"
+            },
+            "to_period": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          "type": "array"
+        },
+        "why_score_moving": {
+          "language": "en",
+          "type": "string"
+        }
+      },
+      "purpose": "Synthesized answer to core questions"
+    },
+    "fundamental_reality_check": {
+      "classification": "projection",
+      "evidence_default": "PROVEN",
+      "fields": {
+        "chronic_negatives": {
+          "items": "string",
+          "type": "array"
+        },
+        "nominal_vs_real": {
+          "item_fields": {
+            "delta_nominal": {
+              "nullable": true,
+              "type": "number"
+            },
+            "delta_real": {
+              "nullable": true,
+              "type": "number"
+            },
+            "nominal": {
+              "nullable": true,
+              "type": "number"
+            },
+            "real": {
+              "nullable": true,
+              "type": "number"
+            },
+            "unit": {
+              "source": "metric_units[metric_name]",
+              "type": "string"
+            }
+          },
+          "items_key_pattern": "{metric_name}",
+          "type": "object"
+        },
+        "score_vs_fundamentals": {
+          "flag": {
+            "type": "boolean"
+          },
+          "fundamental_trend": {
+            "type": "enum",
+            "values": [
+              "improving",
+              "chronic_weak",
+              "stable",
+              "deteriorating",
+              "mixed"
+            ]
+          },
+          "gap": {
+            "type": "enum",
+            "values": [
+              "large",
+              "moderate",
+              "small",
+              "none"
+            ]
+          },
+          "score_trend": {
+            "type": "enum",
+            "values": [
+              "up",
+              "down",
+              "flat"
+            ]
+          }
+        }
+      },
+      "purpose": "Compare score trajectory with fundamental trajectory"
+    },
+    "improvement_quality": {
+      "classification": "heuristic",
+      "config_ref": "analysis_summary.improvement_quality",
+      "evidence_default": "HEURISTIC",
+      "fields": {
+        "breadth": {
+          "improving_count": {
+            "type": "integer"
+          },
+          "total_count": {
+            "type": "integer"
+          },
+          "weakening_count": {
+            "type": "integer"
+          },
+          "weighted_improving": {
+            "range": [
+              0,
+              1
+            ],
+            "type": "number",
+            "unit": "ratio_0_1"
+          }
+        },
+        "confidence": {
+          "type": "enum",
+          "values": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "fundamental_support": {
+          "type": "enum",
+          "values": [
+            "strong",
+            "moderate",
+            "weak",
+            "none"
+          ]
+        },
+        "magnitude": {
+          "type": "enum",
+          "values": [
+            "high",
+            "moderate",
+            "low",
+            "none"
+          ]
+        },
+        "note": {
+          "language": "en",
+          "type": "string"
+        },
+        "overall": {
+          "type": "enum",
+          "values": [
+            "high",
+            "medium_high",
+            "medium",
+            "medium_low",
+            "low"
+          ]
+        },
+        "persistence": {
+          "type": "enum",
+          "values": [
+            "strong",
+            "moderate",
+            "weak",
+            "none"
+          ]
+        },
+        "risk_support": {
+          "type": "enum",
+          "values": [
+            "strong",
+            "moderate",
+            "weak",
+            "none"
+          ]
+        }
+      },
+      "purpose": "Composite quality score for the improvement"
+    },
+    "improvement_signals": {
+      "classification": "heuristic",
+      "config_ref": "analysis_summary.improvement_quality",
+      "evidence_default": "PARTIALLY_PROVEN",
+      "fields": {
+        "confirmed": {
+          "item_fields": {
+            "evidence": {
+              "language": "en",
+              "type": "string"
+            },
+            "from_period": {
+              "type": "string"
+            },
+            "signal": {
+              "type": "string"
+            },
+            "to_period": {
+              "type": "string"
+            }
+          },
+          "type": "array"
+        },
+        "emerging": {
+          "item_fields": {
+            "from_period": {
+              "type": "string"
+            },
+            "signal": {
+              "type": "string"
+            },
+            "value": {
+              "nullable": true,
+              "type": "number"
+            }
+          },
+          "type": "array"
+        },
+        "persistent": {
+          "item_fields": {
+            "period_range": {
+              "items": "string",
+              "length": 2,
+              "type": "array"
+            },
+            "periods_count": {
+              "type": "integer"
+            },
+            "signal": {
+              "type": "string"
+            }
+          },
+          "type": "array"
+        }
+      },
+      "purpose": "Detected improvement patterns by temporal class"
+    },
+    "module_trajectory": {
+      "classification": "derivation",
+      "evidence_default": "PROVEN",
+      "fields": {
+        "modules": {
+          "item_fields": {
+            "current": {
+              "range": [
+                0,
+                100
+              ],
+              "type": "number",
+              "unit": "score_0_100"
+            },
+            "delta_total": {
+              "type": "number",
+              "unit": "score_0_100_delta"
+            },
+            "recent_delta": {
+              "type": "number",
+              "unit": "score_0_100_delta"
+            },
+            "shape": {
+              "type": "enum",
+              "values": [
+                "steady_rise",
+                "steady_fall",
+                "surge_then_plateau",
+                "spike_then_collapse",
+                "rise_then_fall",
+                "fall_then_rise",
+                "plateau",
+                "volatile",
+                "unknown"
+              ]
+            },
+            "state": {
+              "type": "enum",
+              "values": [
+                "good",
+                "strong",
+                "weak",
+                "worsening",
+                "stable_good",
+                "stable_weak",
+                "unknown"
+              ]
+            }
+          },
+          "items_key_pattern": "{module_name}",
+          "type": "object"
+        },
+        "recent_window": {
+          "items": "string",
+          "note": "H10: explicit window definition for recent_delta",
+          "type": "array"
+        }
+      },
+      "purpose": "Per-module score evolution and shape"
+    },
+    "risk_evolution": {
+      "classification": "heuristic",
+      "config_ref": "analysis_summary.reversal_detection",
+      "evidence_default": "PARTIALLY_PROVEN",
+      "fields": {
+        "condition_at_first": {
+          "type": "enum",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "critical",
+            "unknown"
+          ]
+        },
+        "condition_at_last": {
+          "type": "enum",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "critical",
+            "unknown"
+          ]
+        },
+        "new": {
+          "type": "array"
+        },
+        "note": {
+          "default_hint": "trajectory=improving does NOT imply condition is good; see persistent",
+          "language": "en",
+          "type": "string"
+        },
+        "persistent": {
+          "item_fields": {
+            "risk": {
+              "type": "string"
+            },
+            "since_period": {
+              "type": "string"
+            }
+          },
+          "type": "array"
+        },
+        "resolved": {
+          "item_fields": {
+            "resolved_at_period": {
+              "type": "string"
+            },
+            "risk": {
+              "type": "string"
+            }
+          },
+          "type": "array"
+        },
+        "trajectory": {
+          "type": "enum",
+          "values": [
+            "improving",
+            "stable",
+            "worsening",
+            "volatile",
+            "unknown"
+          ]
+        },
+        "trajectory_scope": {
+          "note": "what improved: risk_score / specific_component / overall",
+          "type": "string"
+        }
+      },
+      "purpose": "Risk timeline: condition, trajectory, and persistent/resolved sets"
+    },
+    "score_trajectory": {
+      "classification": "derivation",
+      "evidence_default": "PROVEN",
+      "fields": {
+        "acceleration": {
+          "sign": {
+            "type": "enum",
+            "values": [
+              "accelerating",
+              "decelerating",
+              "stable"
+            ]
+          },
+          "value": {
+            "type": "number"
+          }
+        },
+        "overall": {
+          "delta": {
+            "type": "number",
+            "unit": "score_points"
+          },
+          "direction": {
+            "type": "enum",
+            "values": [
+              "up",
+              "down",
+              "flat"
+            ]
+          },
+          "first_period": {
+            "type": "string"
+          },
+          "first_score": {
+            "type": "number",
+            "unit": "score_0_100"
+          },
+          "last_period": {
+            "type": "string"
+          },
+          "last_score": {
+            "type": "number",
+            "unit": "score_0_100"
+          }
+        },
+        "peak": {
+          "distance_from_peak": {
+            "type": "number",
+            "unit": "score_points"
+          },
+          "period": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number",
+            "unit": "score_0_100"
+          }
+        },
+        "range": {
+          "type": "number",
+          "unit": "score_points"
+        },
+        "recent": {
+          "delta": {
+            "type": "number",
+            "unit": "score_points"
+          },
+          "direction": {
+            "type": "enum",
+            "values": [
+              "up",
+              "down",
+              "flat"
+            ]
+          },
+          "from_period": {
+            "type": "string"
+          },
+          "from_score": {
+            "type": "number",
+            "unit": "score_0_100"
+          },
+          "to_period": {
+            "type": "string"
+          },
+          "to_score": {
+            "type": "number",
+            "unit": "score_0_100"
+          },
+          "window": {
+            "type": "string"
+          }
+        },
+        "reversal": {
+          "at_period": {
+            "nullable": true,
+            "type": "string"
+          },
+          "detected": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "enum",
+            "values": [
+              "peak_to_decline",
+              "trough_to_recovery",
+              "none"
+            ]
+          }
+        },
+        "trough": {
+          "distance_from_trough": {
+            "type": "number",
+            "unit": "score_points"
+          },
+          "period": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number",
+            "unit": "score_0_100"
+          }
+        },
+        "volatility": {
+          "type": "number",
+          "unit": "score_points"
+        }
+      },
+      "purpose": "Score evolution across periods"
+    },
+    "weakness_signals": {
+      "classification": "heuristic",
+      "config_ref": "analysis_summary.improvement_quality",
+      "evidence_default": "PARTIALLY_PROVEN",
+      "fields": {
+        "accelerating": {
+          "type": "array"
+        },
+        "chronic": {
+          "item_fields": {
+            "field": {
+              "type": "string"
+            },
+            "periods_count": {
+              "type": "integer"
+            },
+            "unit": {
+              "source": "metric_units[field]",
+              "type": "string"
+            },
+            "value_range": {
+              "items": "number",
+              "length": 2,
+              "type": "array"
+            }
+          },
+          "type": "array"
+        },
+        "current": {
+          "type": "array"
+        },
+        "emerging": {
+          "type": "array"
+        },
+        "persistent": {
+          "item_fields": {
+            "field": {
+              "type": "string"
+            },
+            "period_range": {
+              "items": "string",
+              "length": 2,
+              "type": "array"
+            }
+          },
+          "type": "array"
+        },
+        "resolved": {
+          "type": "array"
+        }
+      },
+      "purpose": "Detected weakness patterns by temporal class"
+    },
+    "why_score_changed": {
+      "classification": "projection",
+      "evidence_default": "PARTIALLY_PROVEN",
+      "fields": {
+        "negative_contributors": {
+          "items_key_pattern": "{module_name}",
+          "type": "object"
+        },
+        "positive_contributors": {
+          "item_fields": {
+            "module_delta": {
+              "type": "number",
+              "unit": "score_0_100_delta"
+            },
+            "score_contribution": {
+              "type": "number",
+              "unit": "score_points"
+            },
+            "weight": {
+              "range": [
+                0,
+                1
+              ],
+              "type": "number",
+              "unit": "ratio_0_1"
+            }
+          },
+          "items_key_pattern": "{module_name}",
+          "type": "object"
+        },
+        "unattributed": {
+          "cross_reference": {
+            "type": "string"
+          },
+          "decomposable_from_available_evidence": {
+            "type": "boolean"
+          },
+          "evidence_status": {
+            "type": "enum",
+            "values": [
+              "PARTIALLY_PROVEN",
+              "UNKNOWN"
+            ]
+          },
+          "expected_sources": {
+            "example": [
+              "policy_modifiers",
+              "interaction_diagnostic_only",
+              "coverage_blending"
+            ],
+            "items": "string",
+            "type": "array"
+          },
+          "expected_sources_status": {
+            "type": "enum",
+            "values": [
+              "MEASURED",
+              "HYPOTHESIS_NOT_MEASURED",
+              "UNKNOWN"
+            ]
+          },
+          "formula": {
+            "default_hint": "final_score_delta - sum(module_contributions)",
+            "language": "en",
+            "type": "string"
+          },
+          "note": {
+            "language": "en",
+            "type": "string"
+          },
+          "reason": {
+            "type": "enum",
+            "values": [
+              "UNATTRIBUTED_RESIDUAL"
+            ]
+          },
+          "value": {
+            "nullable": true,
+            "type": "number",
+            "unit": "score_points"
+          }
+        },
+        "pairwise_attribution": {
+          "type": "object",
+          "description": "Canonical historical causes are emitted only when every adjacent interval has explicit validated previous/current weight regimes; otherwise endpoint-only estimates remain labelled hypotheses."
+        }
+      },
+      "purpose": "Decomposition of score movement into module contributions"
+    },
+    "vs_gold": {
+      "classification": "projection",
+      "evidence_default": "PROVEN",
+      "purpose": "Gold-relative return. Formula: (1 + stock_return) / (1 + gold_return) - 1. Parallel to vs_index. Sources: FIS_GOLD_DATA.json + FIS_INDEX_COMPARISON_MONTHLY.json. Summary fields (status, eligible_for_ranking, reason) are backward-compatible aggregates; per-window fields are authoritative.",
+      "fields": {
+        "available": {
+          "type": "boolean"
+        },
+        "computed_value_1m": {
+          "nullable": true,
+          "type": "number",
+          "note": "diagnostic; primary field stays null when status is suspected or pending_validation"
+        },
+        "computed_value_3m": {
+          "nullable": true,
+          "type": "number",
+          "note": "diagnostic; primary field stays null when status is suspected or pending_validation"
+        },
+        "computed_value_5m": {
+          "nullable": true,
+          "type": "number",
+          "note": "diagnostic; primary field stays null when status is suspected or pending_validation"
+        },
+        "eligible_for_ranking": {
+          "type": "boolean"
+        },
+        "eligible_for_ranking_1m": {
+          "type": "boolean"
+        },
+        "eligible_for_ranking_3m": {
+          "type": "boolean"
+        },
+        "eligible_for_ranking_5m": {
+          "type": "boolean"
+        },
+        "formula": {
+          "type": "string",
+          "default": "(1 + stock_return) / (1 + gold_return) - 1"
+        },
+        "gold_relative_return_1m": {
+          "nullable": true,
+          "type": "number"
+        },
+        "gold_relative_return_3m": {
+          "nullable": true,
+          "type": "number"
+        },
+        "gold_relative_return_5m": {
+          "nullable": true,
+          "type": "number"
+        },
+        "reason": {
+          "nullable": true,
+          "type": "string",
+          "note": "summary reason; per-window reason_*m is authoritative"
+        },
+        "reason_1m": {
+          "nullable": true,
+          "type": "string"
+        },
+        "reason_3m": {
+          "nullable": true,
+          "type": "string"
+        },
+        "reason_5m": {
+          "nullable": true,
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "unavailable",
+            "partial",
+            "computed",
+            "suspected",
+            "pending_validation"
+          ],
+          "note": "summary status; per-window status_*m is authoritative"
+        },
+        "status_1m": {
+          "nullable": true,
+          "type": "enum",
+          "values": [
+            "unavailable",
+            "suspected",
+            "pending_validation",
+            "computed"
+          ]
+        },
+        "status_3m": {
+          "nullable": true,
+          "type": "enum",
+          "values": [
+            "unavailable",
+            "suspected",
+            "pending_validation",
+            "computed"
+          ]
+        },
+        "status_5m": {
+          "nullable": true,
+          "type": "enum",
+          "values": [
+            "unavailable",
+            "suspected",
+            "pending_validation",
+            "computed"
+          ]
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "threshold_1m": {
+          "type": "number",
+          "default": 0.9
+        },
+        "threshold_3m": {
+          "type": "number",
+          "default": 0.9
+        },
+        "threshold_5m": {
+          "type": "number",
+          "default": 0.9
+        },
+        "threshold_policy": {
+          "type": "string",
+          "default": "fixed_0.9_per_window (annualized deferred)"
+        },
+        "trust_level": {
+          "nullable": true,
+          "type": "enum",
+          "values": [
+            "verified",
+            "suspected",
+            "unverified"
+          ],
+          "note": "Derived from source alpha_status. None (unknown) is treated as 'unverified'."
+        },
+        "calculation_valid": {
+          "type": "boolean",
+          "note": "True iff any gold_relative_return_*m computable. Independent of source trust."
+        },
+        "source_trusted": {
+          "type": "boolean",
+          "note": "True iff trust_level == 'verified'."
+        },
+        "displayable_count": {
+          "type": "integer",
+          "range": [
+            0,
+            3
+          ],
+          "note": "number of windows whose split audit is clean"
+        },
+        "evidence_at_threshold_0.5": {
+          "nullable": true,
+          "type": "boolean",
+          "note": "True when split audit had suspect evidence at 0.5 threshold"
+        },
+        "evidence_at_threshold_0.9": {
+          "nullable": true,
+          "type": "boolean",
+          "note": "True when fresh_jump > 0.9 found; otherwise False"
+        },
+        "displayable_1m": {
+          "type": "boolean",
+          "note": "display only (not for ranking)"
+        },
+        "displayable_3m": {
+          "type": "boolean"
+        },
+        "displayable_5m": {
+          "type": "boolean"
+        },
+        "window_split_clean_1m": {
+          "type": "boolean"
+        },
+        "window_split_clean_3m": {
+          "type": "boolean"
+        },
+        "window_split_clean_5m": {
+          "type": "boolean"
+        },
+        "displayable_gold_relative_return_1m": {
+          "nullable": true,
+          "type": "number",
+          "note": "display-only; primary gold_relative_return_1m stays null"
+        },
+        "displayable_gold_relative_return_3m": {
+          "nullable": true,
+          "type": "number"
+        },
+        "displayable_gold_relative_return_5m": {
+          "nullable": true,
+          "type": "number"
+        }
+      }
+    },
+    "vs_index": {
+      "classification": "projection",
+      "evidence_default": "PROVEN",
+      "purpose": "Structured index comparison alphas + trust status",
+      "fields": {
+        "available": {
+          "type": "boolean"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "alpha_1m": {
+          "nullable": true,
+          "type": "string"
+        },
+        "alpha_3m": {
+          "nullable": true,
+          "type": "string"
+        },
+        "alpha_5m": {
+          "nullable": true,
+          "type": "string"
+        },
+        "source": {
+          "nullable": true,
+          "type": "string"
+        },
+        "source_meta": {
+          "nullable": true,
+          "type": "object"
+        },
+        "reason": {
+          "type": "enum",
+          "values": [
+            "computed",
+            "symbol_not_in_index_file",
+            "all_alphas_suspected",
+            "no_alpha_values_in_file"
+          ]
+        },
+        "trust_level": {
+          "type": "enum",
+          "values": [
+            "verified",
+            "suspected",
+            "unverified",
+            null
+          ],
+          "note": "always present; null only if vs_index not available"
+        },
+        "warning": {
+          "nullable": true,
+          "type": "string"
+        },
+        "metadata_warning": {
+          "nullable": true,
+          "type": "string"
+        },
+        "validation": {
+          "type": "object"
+        },
+        "note": {
+          "type": "string"
+        },
+        "calculation_valid": {
+          "type": "boolean",
+          "note": "True iff any alpha_1m/3m/5m is numeric. May be True even when source_trusted is False."
+        },
+        "source_trusted": {
+          "type": "boolean",
+          "note": "True iff trust_level == 'verified'. False for suspected, unverified, or missing."
+        },
+        "eligible_for_ranking": {
+          "type": "boolean",
+          "note": "True iff calculation_valid AND source_trusted. The ONLY field a ranking engine should use."
+        }
+      }
+    },
+    "temporal_integrity": {
+      "classification": "derivation",
+      "evidence_default": "PROVEN",
+      "purpose": "Explicit temporal validity marker, derived from vs_index.trust_level. Must always be present; null forbidden.",
+      "fields": {
+        "available": {
+          "type": "boolean"
+        },
+        "trust_level": {
+          "type": "enum",
+          "values": [
+            "verified",
+            "suspected",
+            "unverified",
+            null
+          ]
+        },
+        "alpha_status": {
+          "nullable": true,
+          "type": "string"
+        },
+        "warning": {
+          "nullable": true,
+          "type": "string"
+        },
+        "temporal_comparison_valid": {
+          "nullable": true,
+          "type": "boolean"
+        },
+        "temporal_comparison_scope": {
+          "type": "enum",
+          "values": [
+            "alpha_only",
+            "not_applicable"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "why_decision": {
+      "classification": "projection",
+      "evidence_default": "PROVEN_WHEN_DECISION_ATTRIBUTION_PRESENT",
+      "purpose": "Explain current decision inputs, outputs and applied constraints separately from score movement.",
+      "fields": {
+        "decision_inputs": {
+          "type": "object"
+        },
+        "decision_output": {
+          "type": "object"
+        },
+        "applied_constraints": {
+          "type": "array"
+        },
+        "historical_transition": {
+          "type": "object"
+        },
+        "score_delta_is_not_decision_delta": {
+          "type": "boolean"
+        }
+      }
+    },
+    "mode_a_evidence": {
+      "classification": "projection",
+      "evidence_default": "PROVEN_WHEN_MODE_A_PRESENT",
+      "purpose": "Independent Mode-A decision and score evidence projected into Summary; fields are never inferred from Trend AI.",
+      "fields": {
+        "available": {
+          "type": "boolean"
+        },
+        "final_score": {
+          "type": "number",
+          "nullable": true,
+          "unit": "score_0_100",
+          "source": "out_A.final_decision.final_score_canonical"
+        },
+        "recommendation": {
+          "type": "string",
+          "nullable": true,
+          "source": "out_A.final_decision.canonical_recommendation"
+        },
+        "stars": {
+          "type": "integer",
+          "nullable": true,
+          "range": [
+            0,
+            5
+          ]
+        },
+        "risk_level": {
+          "type": "string",
+          "nullable": true,
+          "source": "out_A.risk.risk_level"
+        },
+        "risk_score": {
+          "type": "number",
+          "nullable": true
+        },
+        "confidence_score": {
+          "type": "number",
+          "nullable": true,
+          "unit": "score_0_100"
+        },
+        "conviction": {
+          "type": "number",
+          "nullable": true,
+          "unit": "ratio_0_1"
+        },
+        "module_scores": {
+          "type": "object",
+          "keys": [
+            "profitability",
+            "growth",
+            "valuation",
+            "financial_health",
+            "momentum"
+          ],
+          "value_type": "number_or_null",
+          "unit": "score_0_100"
+        },
+        "gate": {
+          "type": "string",
+          "nullable": true
+        },
+        "decision_usable": {
+          "type": "boolean",
+          "nullable": true
+        },
+        "active_flags": {
+          "type": "array"
+        },
+        "flag_counts": {
+          "type": "object"
+        },
+        "critical_flag_count": {
+          "type": "integer",
+          "nullable": true
+        },
+        "score_attribution": {
+          "type": "object",
+          "nullable": true
+        },
+        "decision_attribution": {
+          "type": "object",
+          "nullable": true
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "out_A"
+          ]
+        },
+        "missing_policy": {
+          "type": "string",
+          "enum": [
+            "MISSING_REMAINS_NULL_NOT_INFERRED_FROM_TREND_AI"
+          ]
+        },
+        "critical_flags": {
+          "type": "array",
+          "items": "out_A.flags where severity=critical"
+        },
+        "limiting_reasons": {
+          "type": "array"
+        },
+        "blocked_reasons": {
+          "type": "array"
+        },
+        "constraint_trace": {
+          "type": "array"
+        },
+        "unit_contract": {
+          "type": "object",
+          "source": "out_A.unit_contract"
+        },
+        "unit_contract_details": {
+          "type": "object_or_array_or_null",
+          "source": "out_A.unit_contract_details",
+          "note": "Only producer-supplied details are projected; never fabricated."
+        },
+        "three_axis_audit": {
+          "type": "object_or_null",
+          "source": "comparison_session.mode_a_axis_audit.symbols[symbol]",
+          "note": "Per-symbol diagnostic evidence for weight_regime, industry_profile and value_integrity; never mutates score or promotes unvalidated weights."
+        },
+        "flags": {
+          "type": "array",
+          "source": "out_A.flags",
+          "note": "Full diagnostic flag list; no automatic score authority."
+        },
+        "flag_inventory": {
+          "type": "array",
+          "source": "out_A.flag_inventory",
+          "note": "Condition/status inventory; reconciled separately from active_flags."
+        },
+        "badges": {
+          "type": "array",
+          "source": "out_A.badges",
+          "note": "Empty when the producer emits no badge registry output."
+        },
+        "badge_status": {
+          "type": "string",
+          "enum": [
+            "EMITTED",
+            "NOT_EMITTED_BY_MODE_A"
+          ]
+        },
+        "valuation_risk_alerts": {
+          "type": "object",
+          "source": "out_A.calibration.bubble_risk+pre_priced_growth",
+          "note": "Diagnostic-only risk indicators; not a definitive bubble verdict."
+        },
+        "data_sufficiency_m_period_key": {
+          "type": "string",
+          "pattern": "^M([1-9][0-9]{0,2})$",
+          "nullable": true
+        },
+        "period_alignment_status": {
+          "type": "string",
+          "enum": [
+            "MATCHABLE",
+            "UNMATCHED",
+            "UNKNOWN"
+          ]
+        },
+        "pit_eligibility": {
+          "type": "boolean",
+          "nullable": true
+        },
+        "pit_missing_fields": {
+          "type": "array",
+          "items": "string"
+        }
+      }
+    },
+    "trend_diagnostics": {
+      "classification": "diagnostic_projection",
+      "evidence_default": "DIAGNOSTIC_ONLY",
+      "purpose": "Keep canonical score trend, operating trend, v3.2 trend, direction concordance, M3 sensitivity and temporal significance distinct. No direct final-score influence.",
+      "fields": {
+        "temporal_significance": {
+          "type": "object",
+          "fields": {
+            "level": {
+              "type": "string",
+              "nullable": true
+            },
+            "period_count": {
+              "type": "integer",
+              "nullable": true
+            },
+            "span_days": {
+              "type": "number",
+              "nullable": true
+            },
+            "span_days_source": {
+              "type": "string",
+              "nullable": true
+            },
+            "label_based_span_days": {
+              "type": "number",
+              "nullable": true
+            },
+            "temporal_source": {
+              "type": "string",
+              "nullable": true
+            },
+            "note": {
+              "type": "string",
+              "nullable": true
+            }
+          }
+        },
+        "canonical_score_trend": {
+          "type": "object"
+        },
+        "operating_trend": {
+          "type": "object"
+        },
+        "business_trend_v32": {
+          "type": "object"
+        },
+        "direction_concordance": {
+          "type": "object"
+        },
+        "m3_base_sensitivity": {
+          "type": "object"
+        },
+        "final_score_bridge": {
+          "type": "object"
+        }
+      }
+    },
+    "three_axis_universe_summary": {
+      "classification": "diagnostic_projection",
+      "evidence_default": "CONDITIONAL",
+      "purpose": "Universe-level summary of the three deferred comparison axes, sourced from paired out_A artifacts.",
+      "fields": {
+        "weight_regime": {
+          "type": "object"
+        },
+        "industry_profile": {
+          "type": "object"
+        },
+        "value_integrity": {
+          "type": "object"
+        }
+      }
+    },
+    "source_reconciliation": {
+      "classification": "diagnostic_reconciliation",
+      "evidence_default": "PARTIALLY_PROVEN",
+      "purpose": "Keep the latest Trend-AI period score/decision separate from independent out_A score/decision and expose divergence without overwriting either source.",
+      "fields": {
+        "mode_a_score": {
+          "type": "number_or_null",
+          "source": "mode_a_evidence.final_score"
+        },
+        "trend_ai_score": {
+          "type": "number_or_null",
+          "source": "current_state.score"
+        },
+        "mode_a_minus_trend_ai_score": {
+          "type": "number_or_null"
+        },
+        "score_status": {
+          "type": "enum",
+          "values": [
+            "ALIGNED",
+            "DIVERGENT",
+            "UNKNOWN"
+          ]
+        },
+        "recommendation_relation": {
+          "type": "enum",
+          "values": [
+            "SAME_ACTION",
+            "CONDITIONALITY_OR_INTENSITY_DIFFERENCE",
+            "OPPOSITE_DIRECTION",
+            "ACTION_DIFFERENCE",
+            "UNKNOWN"
+          ]
+        }
+      }
+    },
+    "fundamental_change_alerts": {
+      "classification": "diagnostic_projection",
+      "evidence_default": "DIAGNOSTIC_ONLY",
+      "purpose": "Expose latest-period operational changes and provisional jump candidates independently from multi-period averages and final score.",
+      "fields": {
+        "authority": {
+          "type": "string",
+          "enum": [
+            "DIAGNOSTIC_ONLY_NO_SCORE_EFFECT"
+          ]
+        },
+        "recent_change_alerts": {
+          "type": "array"
+        },
+        "jump_candidates": {
+          "type": "array"
+        },
+        "operational_growth_group": {
+          "type": "object"
+        },
+        "temporal_status": {
+          "type": "string",
+          "nullable": true
+        },
+        "review_required_jump_candidates": {
+          "type": "array",
+          "note": "Jump candidates requiring data-quality review before interpretation."
+        },
+        "quality_screened_jump_candidates": {
+          "type": "array",
+          "note": "Heuristic jump candidates whose latest-period data-quality gate is clear; still diagnostic and not statistically validated."
+        }
+      }
+    },
+    "valuation_risk_alerts": {
+      "classification": "diagnostic_projection",
+      "evidence_default": "DIAGNOSTIC_ONLY",
+      "purpose": "Expose valuation, bubble-risk and priced-in-growth diagnostics from Mode A without asserting a definitive bubble or market consensus forecast.",
+      "fields": {
+        "authority": {
+          "type": "string",
+          "enum": [
+            "DIAGNOSTIC_ONLY_NO_SCORE_EFFECT"
+          ]
+        },
+        "bubble_risk": {
+          "type": "object"
+        },
+        "pre_priced_growth": {
+          "type": "object"
+        },
+        "overvaluation_classifier": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "status": "HARDENED",
+  "_section_tiers": {
+    "note": "Contract v1.7.1 continues the explicit tiering introduced in v1.6.0 to resolve DBT-040. Each section belongs to exactly ONE tier per consumer. Historical: v1.6.0 introduced this structure.",
+    "required_in_output": {
+      "description": "MUST be present in the artifact (build() output). Missing any of these → artifact invalid.",
+      "sections": [
+        "comparability_warnings",
+        "current_state",
+        "decision_evolution",
+        "evidence_confidence",
+        "final_diagnosis",
+        "fundamental_reality_check",
+        "improvement_quality",
+        "improvement_signals",
+        "module_trajectory",
+        "risk_evolution",
+        "score_trajectory",
+        "weakness_signals",
+        "why_score_changed",
+        "vs_index",
+        "vs_gold",
+        "temporal_integrity",
+        "analysis_windows",
+        "why_decision"
+      ],
+      "count": 18
+    },
+    "rendered_by_default": {
+      "description": "MUST be rendered by analysis_summary_renderer.py BLOCK_ORDER. Consumers of rendered text expect these.",
+      "blocks": [
+        "current_state",
+        "session_peer_context",
+        "vs_index",
+        "vs_gold",
+        "temporal_integrity",
+        "analysis_windows",
+        "score_trajectory",
+        "module_snapshot",
+        "top_positive_drivers",
+        "top_negative_drivers",
+        "trend_diagnosis",
+        "risk_evolution",
+        "improvement_quality",
+        "fundamental_reality",
+        "comparability_warnings",
+        "gate",
+        "recommendation",
+        "decision",
+        "final_diagnosis"
+      ],
+      "count": 19,
+      "renderer_module_version_min": "v1.0.5"
+    },
+    "rendered_not_required": {
+      "description": "Blocks rendered by renderer that map to a different underlying section name in the artifact.",
+      "mappings": {
+        "session_peer_context": "session_peer_context (attached by orchestrator)",
+        "module_snapshot": "module_trajectory",
+        "top_positive_drivers": "why_score_changed.positive_contributors",
+        "top_negative_drivers": "why_score_changed.negative_contributors",
+        "trend_diagnosis": "final_diagnosis",
+        "fundamental_reality": "fundamental_reality_check",
+        "gate": "current_state.gate",
+        "recommendation": "current_state.recommendation",
+        "decision": "current_state + decision_evolution.path"
+      }
+    },
+    "required_not_rendered": {
+      "description": "Required in output, but NOT rendered by default renderer. AI consumers requiring these MUST parse JSON directly.",
+      "sections": [
+        "decision_evolution",
+        "improvement_signals",
+        "weakness_signals",
+        "why_score_changed",
+        "why_decision"
+      ],
+      "consumer_guidance": "For AI consumers, parse JSON directly if these matter. The renderer intentionally omits these because they are verbose and better suited to structured consumption."
+    },
+    "json_only": {
+      "description": "Produced in JSON output by build() or attached by orchestrator, NOT declared in v1.5.0 contract, NOT rendered. Now explicitly declared as optional extensions.",
+      "sections": [
+        "key_metrics_trust",
+        "decision_overrides_projection",
+        "momentum_decomposition",
+        "rank_trajectory",
+        "comparison_gate",
+        "trend_metadata"
+      ],
+      "evidence_default": "PROVEN",
+      "producer": "analysis_summary.py::build()"
+    },
+    "dbt_069_note": "decision_usable (pipeline) and decision_trust_level (analysis_summary) are DISTINCT. decision_usable indicates technical capability (pipeline produced output). decision_trust_level indicates semantic trust."
+  },
+  "output_contract_validation": {
+    "note": "Contract v1.7.1 declares how output_contract.py should validate analysis_summary.",
+    "validator_module": "output_contract.py",
+    "must_validate": {
+      "required_in_output": [
+        "all 17 sections present"
+      ],
+      "rendered_by_default": [
+        "all 19 blocks renderable"
+      ],
+      "encoding": [
+        "decision_grade may be Unicode",
+        "decision_grade_ascii MUST be ASCII"
+      ]
+    },
+    "may_skip": [
+      "json_only sections",
+      "rendered_not_required mappings"
+    ],
+    "validation_optional": "Recommended: full tier-based validation in output_contract v1.5.0+"
+  },
+  "contract_changelog": {
+    "previous": {
+      "1.7.1": {
+        "date": "2026-11-15",
+        "changes": [
+          "Added decision_grade field to current_state.fields (was absent in 1.7.0)",
+          "Updated decision_grade_ascii.source from circular 'derived_from_decision_grade' to explicit path",
+          "Updated decision_grade_stars.source (was absent)",
+          "Updated _section_tiers.note and output_contract_validation.note to reference v1.7.1 as current"
+        ],
+        "dbts_addressed": [
+          "DBT-053",
+          "DBT-069"
+        ],
+        "gov_findings_addressed": [
+          "GOV-02",
+          "GOV-F1",
+          "GOV-F2"
+        ],
+        "supersedes": "1.7.0 (incomplete: decision_grade field was not declared)"
+      },
+      "1.7.0": {
+        "date": "2026-11-15",
+        "changes": [
+          "Initial version with decision_grade_ascii and decision_grade_stars",
+          "Added 4-tier section structure"
+        ],
+        "known_issues": [
+          "decision_grade field itself not declared (addressed in 1.7.1)"
+        ]
+      },
+      "1.8.0": {
+        "date": "2026-11-28",
+        "changes": [
+          "Added separate fundamental level and directional-improvement fields to prevent chronic negative levels from hiding genuine improvement.",
+          "Added directional_magnitude and directional_overall as diagnostic-only parallel classifications; legacy fields remain unchanged."
+        ],
+        "compatibility": "Backward-compatible; no final-score formula, weights, thresholds, FH, or Lambda changed."
+      },
+      "1.8.1": {
+        "date": "2026-12-07",
+        "changes": [
+          "Added required JSON-only why_decision projection, separate from why_score_changed.",
+          "Added pairwise_attribution contract: canonical causes require validated adjacent previous/current weight regimes.",
+          "Preserved legacy endpoint-only attribution as a labelled hypothesis when pairwise evidence is incomplete."
+        ],
+        "compatibility": "Backward-compatible additive JSON fields; no scoring formula, weights, thresholds, or recommendation logic changed."
+      }
+    },
+    "1.8.3": "Added required mode_a_evidence projection sourced only from out_A."
+  },
+  "version": "v1.8.6-R1.4B2.14-TREND-FLAG-VALUATION",
+  "period_identity_rule": "Use the exact user-supplied M identity and numeric order. Bare M remains a standalone non-ordinal identity. Available M-labelled reports form the consecutive observed sequence for calculations; unexpected label jumps do not create missing slots or penalties. Preserve original M labels for audit. Never derive period identity from analysis/run date. A missing metric inside an available report remains null and is not zero-filled.",
+  "period_semantics_revision": {
+    "authority": "MONTHLY_ORDINAL_PERIOD_CONTRACT.json v1.1.0",
+    "computational_axis": "0..n-1 over available reports after numeric M ordering",
+    "audit_identity": "original M labels retained",
+    "unexpected_label_jump": "ignored for continuity/slope penalties; no synthetic missing periods",
+    "metric_missing": "remains null; no zero fill"
+  },
+  "version_history": {
+    "1.8.4": "Added three_axis_audit and three_axis_universe_summary for B2.12.",
+    "1.8.5": "Added explicit out_A vs Trend-AI source reconciliation and three-axis summary for B2.12."
+  },
+  "updated_at": "2026-12-17T00:00:00+03:30"
+}

@@ -1,0 +1,527 @@
+{
+  "schema_version": "canonical_file_registry/v1",
+  "content_version": "v1.2.0-B2.14-SHADOW-RELEASE",
+  "created_at": "2026-11-16",
+  "created_by": "app_p_2026_11_16_p06",
+  "authority": "FIS_OWNER_DECISION_RECORD_2026-11-16",
+  "decisions_referenced": [
+    "S2",
+    "D-EXTRA-5"
+  ],
+  "entries": [
+    {
+      "path": "PRODUCT_OBJECTIVE_CONTRACT.json",
+      "current_version": "v2.0.0",
+      "authority_type": "Product Authority",
+      "canonical_status": "CANONICAL",
+      "signed_at": "2026-11-16T05:46:05.691796+00:00",
+      "sha16": "a007d3e76dac9ac2",
+      "references": [
+        "Q1",
+        "Q2",
+        "Q3"
+      ]
+    },
+    {
+      "path": "FIS_OWNER_DECISION_RECORD_2026-11-16.md",
+      "current_version": "v1.0.0",
+      "authority_type": "Governance Authority",
+      "canonical_status": "CANONICAL",
+      "sha16": "1710a7b241db5715",
+      "references": [
+        "Q1-Q15",
+        "B.1-B.3"
+      ],
+      "package_presence": "NOT_INCLUDED_IN_B2_8_INPUT_ARCHIVE",
+      "source_integrity": "NOT_VERIFIABLE_IN_THIS_PACKAGE; expected sha16 retained; file not fabricated"
+    },
+    {
+      "path": "FIS_GOVERNANCE_LEDGER.json",
+      "current_version": "content_v0.21-B2.13-SHADOW",
+      "authority_type": "Governance Ledger",
+      "canonical_status": "CANONICAL",
+      "sha16": "b851d618fff81f26",
+      "references": [
+        "Q7",
+        "Q15",
+        "S1",
+        "D-EXTRA-3"
+      ]
+    },
+    {
+      "path": "MONTHLY_ORDINAL_PERIOD_CONTRACT.json",
+      "current_version": "v1.1.0",
+      "authority_type": "Contract Authority",
+      "canonical_status": "CANONICAL",
+      "sha16": "0fdd49186f0c251f",
+      "references": [
+        "Q3"
+      ],
+      "replaces": "v1.0.0",
+      "approved_revision": "2026-12-12 owner decision"
+    },
+    {
+      "path": "ANALYSIS_SUMMARY_CONTRACT.json",
+      "current_version": "v1.8.2-R1-M-OBSERVED-SEQUENCE",
+      "authority_type": "Contract Authority",
+      "canonical_status": "CANONICAL",
+      "sha16": "76a8fcceddbf5e34",
+      "references": [
+        "Q2",
+        "Q3"
+      ],
+      "known_issues_pending": [
+        "Missing three scores (Q2)",
+        "Changelog missing v1.6.0"
+      ],
+      "resolved_in": "B2.8 / MONTHLY_ORDINAL_PERIOD_CONTRACT v1.1.0"
+    },
+    {
+      "path": "FIS_RETURN_COMPARISON_CONTRACT.json",
+      "current_version": "v1.4.0",
+      "authority_type": "Contract Authority",
+      "canonical_status": "CANONICAL",
+      "sha16": "281f013273aeccd6",
+      "known_issues_pending": [
+        "Version chain 1.2→1.3→1.4 incomplete",
+        "Trust model 4-enum vs ANALYSIS_SUMMARY 3-enum"
+      ]
+    },
+    {
+      "path": "FIS_DEBT_REGISTRY_canonical.json",
+      "current_version": "v1.0.0",
+      "target_version": "v1.0.0",
+      "authority_type": "Debt Authority",
+      "canonical_status": "CANONICAL",
+      "predecessor_files": [
+        "FIS_DEBT_REGISTRY.json (v15) — HISTORICAL_REFERENCE",
+        "FIS_DEBT_REGISTRY_v16.json — HISTORICAL_REFERENCE"
+      ],
+      "references": [
+        "S2"
+      ],
+      "sha16": "e2fba3e9a2d721b3",
+      "created_by": "app_p_2026_11_16_p07",
+      "digest_reconciled_in": "B2.8; content_version unchanged v1.0.0",
+      "predecessor_availability": {
+        "FIS_DEBT_REGISTRY.json": "NOT_INCLUDED_IN_B2_8_INPUT_ARCHIVE",
+        "FIS_DEBT_REGISTRY_v16.json": "NOT_INCLUDED_IN_B2_8_INPUT_ARCHIVE"
+      }
+    },
+    {
+      "path": "STAGE_10_FINAL_CLOSURE.md",
+      "current_version": "v1.0.0",
+      "authority_type": "Documentation",
+      "canonical_status": "CANONICAL",
+      "sha16": "0e4b1660632797f9",
+      "created_by": "app_p_2026_11_16_p31",
+      "references": [
+        "Stage 10 closure"
+      ],
+      "package_presence": "NOT_INCLUDED_IN_B2_8_INPUT_ARCHIVE",
+      "source_integrity": "NOT_VERIFIABLE_IN_THIS_PACKAGE; expected sha16 retained; file not fabricated"
+    },
+    {
+      "path": "STAGE_11_METHODOLOGY_PREP.md",
+      "current_version": "v1.0.0",
+      "authority_type": "Documentation",
+      "canonical_status": "CANONICAL",
+      "sha16": "c9df9079b86707b9",
+      "created_by": "app_p_2026_11_16_p31",
+      "references": [
+        "Stage 11 prep"
+      ],
+      "package_presence": "NOT_INCLUDED_IN_B2_8_INPUT_ARCHIVE",
+      "source_integrity": "NOT_VERIFIABLE_IN_THIS_PACKAGE; expected sha16 retained; file not fabricated"
+    },
+    {
+      "path": "FIS_B2_9_MASTER_BACKLOG_20261212.json",
+      "current_version": "v1.1.0",
+      "authority_type": "Release Governance / Backlog Authority",
+      "canonical_status": "CANONICAL",
+      "signed_at": "2026-12-12T00:00:00+00:00",
+      "sha16": "719e315ab00cf836",
+      "references": [
+        "B2.8_OPEN_P0_P1",
+        "DBT_CANONICAL",
+        "MATRIX_V3"
+      ]
+    },
+    {
+      "path": "FIS_B2_9_MASTER_BACKLOG_20261212_FA.md",
+      "current_version": "v1.0.0",
+      "authority_type": "Release Governance / Human-readable Backlog",
+      "canonical_status": "CANONICAL",
+      "signed_at": "2026-12-12T00:00:00+00:00",
+      "sha16": "00c201d71b2b63be",
+      "references": [
+        "B2.8_OPEN_P0_P1",
+        "DBT_CANONICAL",
+        "MATRIX_V3"
+      ]
+    },
+    {
+      "path": "FIS_B2_9_BACKLOG_CARRY_FORWARD_VALIDATION_20261212.json",
+      "current_version": "v1.0.0",
+      "authority_type": "Release Verification Evidence",
+      "canonical_status": "CANONICAL",
+      "signed_at": "2026-12-12T00:00:00+00:00",
+      "sha16": "206cf38c347306b0",
+      "references": [
+        "FIS_B2_9_MASTER_BACKLOG_20261212.json",
+        "FIS_R1_4B2_8_ACTIVE_RELEASE_MANIFEST.json"
+      ]
+    },
+    {
+      "path": "FIS_B2_9_IMPLEMENTATION_STATUS_20261212.md",
+      "current_version": "v1.0.0",
+      "authority_type": "Release Implementation Status",
+      "canonical_status": "CANONICAL",
+      "signed_at": "2026-12-12T00:00:00+00:00",
+      "sha16": "61fa6aa2a7108d08",
+      "references": [
+        "FIS_B2_9_MASTER_BACKLOG_20261212.json",
+        "FIS_B2_9_BACKLOG_CARRY_FORWARD_VALIDATION_20261212.json"
+      ]
+    },
+    {
+      "path": "FIS_B2_9_IMPLEMENTATION_REPORT_FA.md",
+      "current_version": "v1.0.0",
+      "authority_type": "Release Implementation Report",
+      "canonical_status": "CANONICAL",
+      "signed_at": "2026-12-13T00:00:00+00:00",
+      "sha16": "23bea236a8d1781c",
+      "references": [
+        "B2.9_CODE_CHANGES",
+        "P0_P1_STATUS",
+        "TEST_EVIDENCE"
+      ]
+    },
+    {
+      "path": "FIS_R1_4B2_9_README_FA.md",
+      "current_version": "v1.0.0",
+      "authority_type": "Release Readme",
+      "canonical_status": "CANONICAL",
+      "signed_at": "2026-12-13T00:00:00+00:00",
+      "sha16": "bf8d7952c6c877c1",
+      "references": [
+        "B2.9_CANDIDATE"
+      ]
+    },
+    {
+      "path": "common_weight_scoring.py",
+      "current_version": "v1.1.0-B2.13-PERIOD-COHORT-CWS",
+      "authority_type": "Runtime Module",
+      "canonical_status": "CANDIDATE",
+      "sha16": "647b5eff2d27f701",
+      "references": [
+        "B2.13",
+        "R1.4B2.10_SHADOW_CANDIDATE"
+      ],
+      "description": "B2.10 candidate common-weight scoring source"
+    },
+    {
+      "path": "FIS_B2_10_REPLAY_V25.py",
+      "current_version": "v1.0.0",
+      "authority_type": "Replay Reproducibility Script",
+      "canonical_status": "CANDIDATE",
+      "sha16": "bc45361042433bfb",
+      "references": [
+        "R1.4B2.10_SHADOW_CANDIDATE"
+      ],
+      "description": "Reproduce 66-symbol V25 shadow replay"
+    },
+    {
+      "path": "FIS_B2_10_MASTER_BACKLOG_20261213.json",
+      "current_version": "v1.0.0",
+      "authority_type": "Release Governance / Backlog",
+      "canonical_status": "CANDIDATE",
+      "sha16": "2e6802749874ee31",
+      "references": [
+        "R1.4B2.10_SHADOW_CANDIDATE"
+      ],
+      "description": "B2.10 approved and open work items"
+    },
+    {
+      "path": "FIS_B2_10_IMPLEMENTATION_REPORT_FA.md",
+      "current_version": "v1.0.0",
+      "authority_type": "Release Implementation Report",
+      "canonical_status": "CANDIDATE",
+      "sha16": "1787ec37cc83b420",
+      "references": [
+        "R1.4B2.10_SHADOW_CANDIDATE"
+      ],
+      "description": "B2.10 implementation evidence and limits"
+    },
+    {
+      "path": "FIS_B2_10_WEIGHT_SENSITIVITY_AUDIT_V25.json",
+      "current_version": "v1.0.0",
+      "authority_type": "Weight Sensitivity Audit",
+      "canonical_status": "CANDIDATE",
+      "sha16": "68d0d8e3ed03c237",
+      "references": [
+        "R1.4B2.10_SHADOW_CANDIDATE"
+      ],
+      "description": "Industry vs common/equal weights on B2.10 replay"
+    },
+    {
+      "path": "FIS_B2_10_V25_REPLAY_AUDIT.json",
+      "current_version": "v1.0.0",
+      "authority_type": "Replay Verification Evidence",
+      "canonical_status": "CANDIDATE",
+      "sha16": "906756a8ed5d9f3d",
+      "references": [
+        "R1.4B2.10_SHADOW_CANDIDATE"
+      ],
+      "description": "66-symbol B2.10 replay statistics"
+    },
+    {
+      "path": "FIS_B2_10_RELEASE_NOTES_FA.md",
+      "current_version": "v1.0.0",
+      "authority_type": "Release Notes",
+      "canonical_status": "CANDIDATE",
+      "sha16": "36aa27c97fc87e93",
+      "references": [
+        "R1.4B2.10_SHADOW_CANDIDATE"
+      ],
+      "description": "B2.10 change summary"
+    },
+    {
+      "path": "FIS_R1_4B2_10_README_FA.md",
+      "current_version": "v1.0.0",
+      "authority_type": "Release Readme",
+      "canonical_status": "CANDIDATE",
+      "sha16": "a3950eb4187c7a1d",
+      "references": [
+        "R1.4B2.10_SHADOW_CANDIDATE"
+      ],
+      "description": "B2.10 Shadow Candidate instructions"
+    },
+    {
+      "path": "FIS_B2_10_TEST_REPORT.txt",
+      "current_version": "v1.0.0",
+      "authority_type": "Release Verification Evidence",
+      "canonical_status": "CANDIDATE",
+      "sha16": "229e5777a85e2ae0",
+      "references": [
+        "R1.4B2.10_SHADOW_CANDIDATE"
+      ],
+      "description": "353 tests, compileall and system preflight results"
+    },
+    {
+      "path": "comparison_session.py",
+      "current_version": "v1.11.0-B2.13-PERIOD-COHORT-REGIME-HASH",
+      "authority_type": "Implementation Module",
+      "canonical_status": "CANDIDATE",
+      "references": [
+        "B2.13"
+      ],
+      "note": "B2.13 implementation; not promoted to canonical production authority pending Shadow/device/OOS validation.",
+      "sha16": "d47e9d8725f2b98f"
+    },
+    {
+      "path": "gui_display.py",
+      "current_version": "v49.0-R11.0-B2.13-PERIOD-COHORT-COMPARISON",
+      "authority_type": "Implementation Module",
+      "canonical_status": "CANDIDATE",
+      "references": [
+        "B2.13"
+      ],
+      "note": "B2.13 implementation; not promoted to canonical production authority pending Shadow/device/OOS validation.",
+      "sha16": "e84b054b827b173b"
+    },
+    {
+      "path": "analysis_summary.py",
+      "current_version": "v1.5.0-R1.4B2.13-PERIOD-SOURCE-RECONCILIATION",
+      "authority_type": "Implementation Module",
+      "canonical_status": "CANDIDATE",
+      "references": [
+        "B2.13"
+      ],
+      "note": "B2.13 implementation; not promoted to canonical production authority pending Shadow/device/OOS validation.",
+      "sha16": "08b5e0f2fd17e4fb"
+    },
+    {
+      "path": "analysis_summary_renderer.py",
+      "current_version": "v1.2.0-B2.13-PERIOD-SOURCE-RECONCILIATION",
+      "authority_type": "Implementation Module",
+      "canonical_status": "CANDIDATE",
+      "references": [
+        "B2.13"
+      ],
+      "note": "B2.13 implementation; not promoted to canonical production authority pending Shadow/device/OOS validation.",
+      "sha16": "cd02bc77923530f1"
+    },
+    {
+      "path": "fis_three_axis_audit.py",
+      "current_version": "v1.1.0-B2.13-REGIME-INDUSTRY-VALUE-AUDIT",
+      "authority_type": "Implementation Module",
+      "canonical_status": "CANDIDATE",
+      "references": [
+        "B2.13"
+      ],
+      "note": "B2.13 implementation; not promoted to canonical production authority pending Shadow/device/OOS validation.",
+      "sha16": "aecd98c5bf1c70bd"
+    },
+    {
+      "path": "data_sufficiency.py",
+      "current_version": "v1.2.4-B2.13-NESTED-PERIOD-IDENTITY",
+      "authority_type": "Implementation Module",
+      "canonical_status": "CANDIDATE",
+      "references": [
+        "B2.13"
+      ],
+      "note": "B2.13 implementation; not promoted to canonical production authority pending Shadow/device/OOS validation.",
+      "sha16": "884fb72af0495315"
+    },
+    {
+      "path": "comparison_period_cohorts.py",
+      "current_version": "v1.0.0-B2.13-EXACT-M-COHORTS",
+      "authority_type": "Implementation Module",
+      "canonical_status": "CANDIDATE",
+      "references": [
+        "B2.13"
+      ],
+      "note": "B2.13 implementation; not promoted to canonical production authority pending Shadow/device/OOS validation.",
+      "sha16": "39697989a962ccf2"
+    },
+    {
+      "path": "core_base.py",
+      "current_version": "v52.64-R10.58-B2.13-SHADOW-RELEASE",
+      "authority_type": "Implementation Module",
+      "canonical_status": "CANDIDATE",
+      "references": [
+        "B2.13"
+      ],
+      "note": "B2.13 implementation; not promoted to canonical production authority pending Shadow/device/OOS validation.",
+      "sha16": "b4bbb97e644123b6"
+    },
+    {
+      "path": "patch23_output_integrity.py",
+      "current_version": "v1.4.0-B2.13-RELEASE-BUILD-IDENTITY",
+      "authority_type": "Implementation Module",
+      "canonical_status": "CANDIDATE",
+      "references": [
+        "B2.13"
+      ],
+      "note": "B2.13 implementation; not promoted to canonical production authority pending Shadow/device/OOS validation.",
+      "sha16": "4b5741e567574c28"
+    },
+    {
+      "path": "system_preflight.py",
+      "current_version": "v1.11.0-R1.4B2.13-FINAL-SHADOW-MANIFEST",
+      "authority_type": "Implementation Module",
+      "canonical_status": "CANDIDATE",
+      "references": [
+        "B2.13"
+      ],
+      "note": "B2.13 implementation; not promoted to canonical production authority pending Shadow/device/OOS validation.",
+      "sha16": "4bc9238d76a9b26b"
+    },
+    {
+      "path": "orchestrator.py",
+      "current_version": "v3.121-R14.94-B2.13-PERIOD-COHORT-RECONCILIATION",
+      "authority_type": "Implementation Module",
+      "canonical_status": "CANDIDATE",
+      "references": [
+        "B2.13"
+      ],
+      "note": "B2.13 implementation; not promoted to canonical production authority pending Shadow/device/OOS validation.",
+      "sha16": "f47096dd157f363a"
+    },
+    {
+      "path": "FIS_B2_13_IMPLEMENTATION_REPORT_FA.md",
+      "current_version": "v1.0.0-B2.13",
+      "authority_type": "Implementation Artifact",
+      "canonical_status": "CANDIDATE",
+      "references": [
+        "B2.13"
+      ],
+      "sha16": "493eccdbcb4f1a2c"
+    },
+    {
+      "path": "FIS_B2_13_CHANGELOG_FA.md",
+      "current_version": "v1.0.0-B2.13",
+      "authority_type": "Implementation Artifact",
+      "canonical_status": "CANDIDATE",
+      "references": [
+        "B2.13"
+      ],
+      "sha16": "9cd455a3544b0cfb"
+    },
+    {
+      "path": "FIS_B2_13_TEST_REPORT.txt",
+      "current_version": "v1.0.0-B2.13",
+      "authority_type": "Implementation Artifact",
+      "canonical_status": "CANDIDATE",
+      "references": [
+        "B2.13"
+      ],
+      "sha16": "e968e1cfea7d1365"
+    },
+    {
+      "path": "FIS_B2_13_REMEDIATION_MATRIX.json",
+      "current_version": "v1.0.0-B2.13",
+      "authority_type": "Implementation Artifact",
+      "canonical_status": "CANDIDATE",
+      "references": [
+        "B2.13"
+      ],
+      "sha16": "717b1df2a8c9abd8"
+    },
+    {
+      "path": "FIS_B2_13_V29_REPLAY_AUDIT.json",
+      "current_version": "v1.0.0-B2.13",
+      "authority_type": "Implementation Artifact",
+      "canonical_status": "CANDIDATE",
+      "references": [
+        "B2.13"
+      ],
+      "sha16": "a58e6e2c3ec3478c"
+    }
+  ],
+  "pending_expansion": [
+    "SOURCE_BASELINE_MANIFEST_v4.0.json",
+    "MANIFEST.json",
+    "FIS_MEMORY.md",
+    "FINAL_DEBT_MATRIX_v2/v3",
+    "PHASE_REGISTRY.md",
+    "PHASE_REGISTRY_v2.md",
+    "START_HERE.md",
+    "PROJECT_PATCH_PROTOCOL_v3.8.md"
+  ],
+  "last_updated_at": "2026-12-17T00:00:00+03:30",
+  "last_updated_by": "FIS_R1_4B2_14_FINAL_SHADOW",
+  "updated_at": "2026-12-13T21:27:00+00:00",
+  "updated_by": "B2.10 final verification workflow",
+  "release_history": [
+    {
+      "release_id": "R1.4B2.14-FINAL-SHADOW",
+      "system_build_id": "FIS-54.0.0-BUILD-20261217-R1.4B2.14-FINAL-SHADOW",
+      "date": "2026-12-17",
+      "parent_release_id": "R1.4B2.13-FINAL-SHADOW",
+      "history_policy": "B2.13 manifest and registry entries preserved; B2.14 is additive and no historical canonical ownership entry was deleted.",
+      "changed_canonical_paths": [
+        "core_base.py",
+        "orchestrator.py",
+        "data_validator.py",
+        "business_trend_score_v3_2.py",
+        "gui_helpers.py",
+        "gui_display.py",
+        "analysis_summary.py",
+        "analysis_summary_renderer.py",
+        "comparison_session.py",
+        "fis_three_axis_audit.py",
+        "system_preflight.py",
+        "patch23_output_integrity.py",
+        "verify_final_device.py",
+        "system_manifest.json",
+        "ANALYSIS_SUMMARY_CONTRACT.json",
+        "BUSINESS_TREND_SCORING_CONTRACT.json",
+        "BUSINESS_TREND_ENGINE_AUTHORITY.json"
+      ],
+      "evidence": "FIS_B2_14_TEST_REPORT.txt; FIS_B2_14_V30_AUDIT_REPORT_FA.md; FIS_R1_4B2_14_FINAL_SHADOW_MANIFEST.json",
+      "authority": "SHADOW_ONLY_NOT_TRADING_VALIDATED"
+    }
+  ]
+}

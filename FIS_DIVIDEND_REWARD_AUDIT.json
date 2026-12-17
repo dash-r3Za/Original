@@ -1,0 +1,671 @@
+{
+  "schema": "FIS_DIVIDEND_REWARD_AUDIT/v1",
+  "authority": "SHADOW_READ_ONLY",
+  "sample": "out_A uploaded sample",
+  "sample_symbols": 56,
+  "coverage": {
+    "payout_quality": 56,
+    "dividend_yield_nominal": 56,
+    "real_dividend_yield": 56,
+    "payout_ratio": 56
+  },
+  "statistics": {
+    "payout_quality": {
+      "n": 56,
+      "mean": 0.7194242325582858,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "dividend_yield_nominal": {
+      "n": 56,
+      "mean": 0.059786448133250236,
+      "min": 0.011516946363935505,
+      "max": 0.19056224899598392
+    },
+    "real_dividend_yield": {
+      "n": 56,
+      "mean": -0.43628380418444135,
+      "min": -0.46195907108301304,
+      "max": -0.3667222079808595
+    },
+    "payout_ratio": {
+      "n": 56,
+      "mean": 0.52875,
+      "min": 0.1,
+      "max": 1.86
+    }
+  },
+  "inflation": {
+    "rows": 56,
+    "annual_inflation_values": [
+      0.88
+    ],
+    "provenance_missing_true": 0,
+    "provenance_missing_false": 56,
+    "unknown_provenance": 0
+  },
+  "score_path_findings": {
+    "dividend_yield_nominal_direct_score_consumer_found": false,
+    "real_dividend_yield_direct_score_consumer_found": false,
+    "payout_quality_direct_score_consumer_found": false,
+    "dps_eps_risk_component_active": true,
+    "payout_ratio_risk_thresholds_used_by_RiskEngine_score_path": false,
+    "payout_ratio_recommendation_cap_path_active": true,
+    "payout_quality_used_for_derived_metrics_only": true,
+    "reason": "RiskEngine computes dividend risk from DPS/EPS ratio; payout_ratio risk thresholds are loaded in RiskEngine but not consumed in its risk-score calculation. RecommendationEngine separately applies a star cap above its payout threshold. Derived payout_quality and dividend yield metrics are computed but no direct score consumer was found."
+  },
+  "thresholds": [
+    {
+      "id": "THR_RISK_DPS_EPS_HIGH",
+      "value": 1.2,
+      "runtime_path": "RiskEngine._dividend_risk_score",
+      "registry_calibration": "uncalibrated",
+      "registry_branch_reachable_flag": "false_stale_or_unverified"
+    },
+    {
+      "id": "THR_RISK_DPS_EPS_CRITICAL",
+      "value": 1.5,
+      "runtime_path": "RiskEngine._dividend_risk_score",
+      "registry_calibration": "uncalibrated",
+      "registry_branch_reachable_flag": "false_stale_or_unverified"
+    },
+    {
+      "id": "THR_PAYOUT_RISK_HIGH",
+      "value": 0.9,
+      "runtime_path": "loaded_to_RiskEngine_but_not_used_in_risk_score",
+      "registry_calibration": "uncalibrated",
+      "status": "DECLARED_BUT_NOT_CONSUMED"
+    },
+    {
+      "id": "THR_PAYOUT_RISK_CRITICAL",
+      "value": 1.0,
+      "runtime_path": "loaded_to_RiskEngine_but_not_used_in_risk_score",
+      "registry_calibration": "uncalibrated",
+      "status": "DECLARED_BUT_NOT_CONSUMED"
+    },
+    {
+      "id": "THR_PAYOUT_SMART_RULE_CRITICAL",
+      "value": 1.0,
+      "runtime_path": "RecommendationEngine_star_cap",
+      "registry_calibration": "uncalibrated",
+      "status": "ACTIVE_CONSTRAINT_NOT_SCORE_REWARD"
+    }
+  ],
+  "policy_decision": "Do not change production score yet. Build calibrated positive reward only after field-level source/period validation, comparable cash coverage, at least three ordered M dividend observations, peer/industry context and walk-forward validation.",
+  "sample_rows": [
+    {
+      "symbol": "ardstan",
+      "payout_quality": 0.9580482443263976,
+      "dividend_yield_nominal": 0.12432432432432433,
+      "real_dividend_yield": -0.40195514663599763,
+      "payout_ratio": 0.82,
+      "dps": 4600.0,
+      "eps": 5600.0
+    },
+    {
+      "symbol": "chodan",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.02936630602782071,
+      "real_dividend_yield": -0.4524647308362656,
+      "payout_ratio": 0.32,
+      "dps": 190.0,
+      "eps": 600.0
+    },
+    {
+      "symbol": "fama",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.03324937027707808,
+      "real_dividend_yield": -0.45039927112921385,
+      "payout_ratio": 0.27,
+      "dps": 264.0,
+      "eps": 991.0
+    },
+    {
+      "symbol": "garn",
+      "payout_quality": 0.49874147081122056,
+      "dividend_yield_nominal": 0.04059040590405904,
+      "real_dividend_yield": -0.4464944649446495,
+      "payout_ratio": 0.38,
+      "dps": 1100.0,
+      "eps": 2870.0
+    },
+    {
+      "symbol": "gazvin",
+      "payout_quality": 0.0,
+      "dividend_yield_nominal": 0.07547169811320754,
+      "real_dividend_yield": -0.42794058610999597,
+      "payout_ratio": 0.7,
+      "dps": 1200.0,
+      "eps": 1714.0
+    },
+    {
+      "symbol": "gesfaha",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.0415944540727903,
+      "real_dividend_yield": -0.44596039676979227,
+      "payout_ratio": 0.4,
+      "dps": 120.0,
+      "eps": 303.0
+    },
+    {
+      "symbol": "golrest",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.04086302713305002,
+      "real_dividend_yield": -0.4463494536526329,
+      "payout_ratio": 0.32,
+      "dps": 1250.0,
+      "eps": 3955.0
+    },
+    {
+      "symbol": "kalvand",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.03170289855072464,
+      "real_dividend_yield": -0.45122186247301876,
+      "payout_ratio": 0.26,
+      "dps": 350.0,
+      "eps": 1341.0
+    },
+    {
+      "symbol": "kapshir",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.026874496103198066,
+      "real_dividend_yield": -0.45379016164723496,
+      "payout_ratio": 0.51,
+      "dps": 1000.0,
+      "eps": 1959.0
+    },
+    {
+      "symbol": "kehafez",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.040049751243781094,
+      "real_dividend_yield": -0.44678204721075465,
+      "payout_ratio": 0.35,
+      "dps": 161.0,
+      "eps": 460.0
+    },
+    {
+      "symbol": "kehameda",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.03164556962025317,
+      "real_dividend_yield": -0.45125235658497176,
+      "payout_ratio": 0.22,
+      "dps": 300.0,
+      "eps": 1390.0
+    },
+    {
+      "symbol": "kekhak",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.026862279161070358,
+      "real_dividend_yield": -0.4537966600207072,
+      "payout_ratio": 0.51,
+      "dps": 2600.0,
+      "eps": 5110.0
+    },
+    {
+      "symbol": "kepars",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.02407566638005159,
+      "real_dividend_yield": -0.45527890086167466,
+      "payout_ratio": 0.2,
+      "dps": 840.0,
+      "eps": 4294.0
+    },
+    {
+      "symbol": "kerazi",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.011516946363935505,
+      "real_dividend_yield": -0.46195907108301304,
+      "payout_ratio": 0.14,
+      "dps": 35.0,
+      "eps": 251.0
+    },
+    {
+      "symbol": "kesave",
+      "payout_quality": 0.2929824561403509,
+      "dividend_yield_nominal": 0.04247104247104247,
+      "real_dividend_yield": -0.44549412634519014,
+      "payout_ratio": 0.33,
+      "dps": 2200.0,
+      "eps": 6601.0
+    },
+    {
+      "symbol": "kimiya",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.036390101892285295,
+      "real_dividend_yield": -0.4487286692062312,
+      "payout_ratio": 0.31,
+      "dps": 1000.0,
+      "eps": 3260.0
+    },
+    {
+      "symbol": "kolor",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.06341890315052509,
+      "real_dividend_yield": -0.434351647260359,
+      "payout_ratio": 0.56,
+      "dps": 1087.0,
+      "eps": 1926.0
+    },
+    {
+      "symbol": "sabic",
+      "payout_quality": 0.9086419145508559,
+      "dividend_yield_nominal": 0.08907254361799816,
+      "real_dividend_yield": -0.42070609382021373,
+      "payout_ratio": 0.85,
+      "dps": 9700.0,
+      "eps": 11440.0
+    },
+    {
+      "symbol": "saina",
+      "payout_quality": 0.964,
+      "dividend_yield_nominal": 0.013215859030837005,
+      "real_dividend_yield": -0.4610553941325334,
+      "payout_ratio": 0.1,
+      "dps": 60.0,
+      "eps": 620.0
+    },
+    {
+      "symbol": "sarbil",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.08004321351404439,
+      "real_dividend_yield": -0.4255089289818913,
+      "payout_ratio": 0.69,
+      "dps": 8150.0,
+      "eps": 11864.0
+    },
+    {
+      "symbol": "sarom",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.08415622267560478,
+      "real_dividend_yield": -0.423321158151274,
+      "payout_ratio": 0.65,
+      "dps": 28874.0,
+      "eps": 44088.0
+    },
+    {
+      "symbol": "sebagher",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.049538392253996845,
+      "real_dividend_yield": -0.4417348977372356,
+      "payout_ratio": 0.34,
+      "dps": 22000.0,
+      "eps": 65000.0
+    },
+    {
+      "symbol": "sebojno",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.0896637608966376,
+      "real_dividend_yield": -0.42039161654434176,
+      "payout_ratio": 0.74,
+      "dps": 7200.0,
+      "eps": 9793.0
+    },
+    {
+      "symbol": "seghaen",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.07242339832869081,
+      "real_dividend_yield": -0.4295620221655899,
+      "payout_ratio": 0.62,
+      "dps": 2600.0,
+      "eps": 4179.0
+    },
+    {
+      "symbol": "segharb",
+      "payout_quality": 0.0,
+      "dividend_yield_nominal": 0.0848458904109589,
+      "real_dividend_yield": -0.42295431361119207,
+      "payout_ratio": 0.75,
+      "dps": 991.0,
+      "eps": 1319.0
+    },
+    {
+      "symbol": "seheghmat",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.11019417475728155,
+      "real_dividend_yield": -0.4094711836397439,
+      "payout_ratio": 0.72,
+      "dps": 22700.0,
+      "eps": 31717.0
+    },
+    {
+      "symbol": "sejam",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.04661280298321939,
+      "real_dividend_yield": -0.44329106224296844,
+      "payout_ratio": 0.36,
+      "dps": 750.0,
+      "eps": 2108.0
+    },
+    {
+      "symbol": "sekerma",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.043387728459530026,
+      "real_dividend_yield": -0.44500652741514357,
+      "payout_ratio": 0.56,
+      "dps": 6647.0,
+      "eps": 11830.0
+    },
+    {
+      "symbol": "sekhash",
+      "payout_quality": 0.0,
+      "dividend_yield_nominal": 0.08894090111176127,
+      "real_dividend_yield": -0.4207761164299142,
+      "payout_ratio": 0.65,
+      "dps": 1520.0,
+      "eps": 2328.0
+    },
+    {
+      "symbol": "sekhzar",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.07150205761316872,
+      "real_dividend_yield": -0.43005209701427194,
+      "payout_ratio": 0.73,
+      "dps": 695.0,
+      "eps": 951.0
+    },
+    {
+      "symbol": "senir",
+      "payout_quality": 0.0,
+      "dividend_yield_nominal": 0.07273706896551724,
+      "real_dividend_yield": -0.4293951760821716,
+      "payout_ratio": 0.62,
+      "dps": 675.0,
+      "eps": 1082.0
+    },
+    {
+      "symbol": "sepaha",
+      "payout_quality": 0.8219164718410219,
+      "dividend_yield_nominal": 0.12475915221579961,
+      "real_dividend_yield": -0.40172385520436193,
+      "payout_ratio": 0.9,
+      "dps": 2590.0,
+      "eps": 2884.0
+    },
+    {
+      "symbol": "serod",
+      "payout_quality": 0.05452084461288577,
+      "dividend_yield_nominal": 0.05738880918220947,
+      "real_dividend_yield": -0.43755914405201624,
+      "payout_ratio": 0.57,
+      "dps": 1600.0,
+      "eps": 2822.0
+    },
+    {
+      "symbol": "seshargh",
+      "payout_quality": 0.8224744818519687,
+      "dividend_yield_nominal": 0.1113782295121877,
+      "real_dividend_yield": -0.40884136728075116,
+      "payout_ratio": 0.9,
+      "dps": 3660.0,
+      "eps": 4077.0
+    },
+    {
+      "symbol": "seshomal",
+      "payout_quality": 0.12089503963529237,
+      "dividend_yield_nominal": 0.19056224899598392,
+      "real_dividend_yield": -0.3667222079808595,
+      "payout_ratio": 1.86,
+      "dps": 4745.0,
+      "eps": 2556.0
+    },
+    {
+      "symbol": "sesophi",
+      "payout_quality": 0.9229714486448657,
+      "dividend_yield_nominal": 0.12392582541836274,
+      "real_dividend_yield": -0.4021671141391687,
+      "payout_ratio": 0.84,
+      "dps": 27400.0,
+      "eps": 32616.0
+    },
+    {
+      "symbol": "setran",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.08052631578947368,
+      "real_dividend_yield": -0.42525195968645013,
+      "payout_ratio": 0.78,
+      "dps": 1530.0,
+      "eps": 1966.0
+    },
+    {
+      "symbol": "shamla",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.02940270935960591,
+      "real_dividend_yield": -0.45244536736191177,
+      "payout_ratio": 0.33,
+      "dps": 1910.0,
+      "eps": 5721.0
+    },
+    {
+      "symbol": "shefars",
+      "payout_quality": 0.0,
+      "dividend_yield_nominal": 0.04400440044004401,
+      "real_dividend_yield": -0.4446785104042319,
+      "payout_ratio": 0.47,
+      "dps": 120.0,
+      "eps": 256.0
+    },
+    {
+      "symbol": "shekam",
+      "payout_quality": 0.0,
+      "dividend_yield_nominal": 0.035103115401491886,
+      "real_dividend_yield": -0.4494132364885681,
+      "payout_ratio": 0.4,
+      "dps": 800.0,
+      "eps": 2007.0
+    },
+    {
+      "symbol": "shekarbon",
+      "payout_quality": 0.5992893177505016,
+      "dividend_yield_nominal": 0.1197398622800306,
+      "real_dividend_yield": -0.40439369027657945,
+      "payout_ratio": 1.06,
+      "dps": 1565.0,
+      "eps": 1482.0
+    },
+    {
+      "symbol": "shekolor",
+      "payout_quality": 0.0,
+      "dividend_yield_nominal": 0.05608322026232474,
+      "real_dividend_yield": -0.4382536062434442,
+      "payout_ratio": 0.62,
+      "dps": 1240.0,
+      "eps": 1992.0
+    },
+    {
+      "symbol": "shesina",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.027359781121751026,
+      "real_dividend_yield": -0.4535320313182175,
+      "payout_ratio": 0.27,
+      "dps": 200.0,
+      "eps": 748.0
+    },
+    {
+      "symbol": "shifte",
+      "payout_quality": 0.05399780941949617,
+      "dividend_yield_nominal": 0.021052631578947368,
+      "real_dividend_yield": -0.45688689809630456,
+      "payout_ratio": 0.25,
+      "dps": 500.0,
+      "eps": 2000.0
+    },
+    {
+      "symbol": "telise",
+      "payout_quality": 0.09597585513078472,
+      "dividend_yield_nominal": 0.07331571994715984,
+      "real_dividend_yield": -0.4290873830068298,
+      "payout_ratio": 0.61,
+      "dps": 1110.0,
+      "eps": 1821.0
+    },
+    {
+      "symbol": "zebina",
+      "payout_quality": 0.75230166503428,
+      "dividend_yield_nominal": 0.05605935696619951,
+      "real_dividend_yield": -0.438266299486064,
+      "payout_ratio": 0.49,
+      "dps": 1360.0,
+      "eps": 2797.0
+    },
+    {
+      "symbol": "zedasht",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.021149674620390455,
+      "real_dividend_yield": -0.456835279457239,
+      "payout_ratio": 0.24,
+      "dps": 390.0,
+      "eps": 1621.0
+    },
+    {
+      "symbol": "zefoka",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.06074766355140187,
+      "real_dividend_yield": -0.4357725193875521,
+      "payout_ratio": 0.54,
+      "dps": 650.0,
+      "eps": 1206.0
+    },
+    {
+      "symbol": "zegiam",
+      "payout_quality": 0.19986945169712794,
+      "dividend_yield_nominal": 0.06514206514206514,
+      "real_dividend_yield": -0.43343507173294404,
+      "payout_ratio": 0.54,
+      "dps": 940.0,
+      "eps": 1728.0
+    },
+    {
+      "symbol": "zegoldasht",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.02536699941280094,
+      "real_dividend_yield": -0.45459202158893564,
+      "payout_ratio": 0.28,
+      "dps": 432.0,
+      "eps": 1519.0
+    },
+    {
+      "symbol": "zekesht",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.021149674620390455,
+      "real_dividend_yield": -0.456835279457239,
+      "payout_ratio": 0.24,
+      "dps": 390.0,
+      "eps": 1621.0
+    },
+    {
+      "symbol": "zemagsa",
+      "payout_quality": 0.2211305518169583,
+      "dividend_yield_nominal": 0.06590038314176246,
+      "real_dividend_yield": -0.4330317110948072,
+      "payout_ratio": 0.55,
+      "dps": 8600.0,
+      "eps": 15543.0
+    },
+    {
+      "symbol": "zemelard",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.038040893961008085,
+      "real_dividend_yield": -0.4478505883186127,
+      "payout_ratio": 0.36,
+      "dps": 80.0,
+      "eps": 225.0
+    },
+    {
+      "symbol": "zesharif",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.07996523250760539,
+      "real_dividend_yield": -0.4255504082406354,
+      "payout_ratio": 0.68,
+      "dps": 1840.0,
+      "eps": 2715.0
+    },
+    {
+      "symbol": "zeshegza",
+      "payout_quality": 0.0,
+      "dividend_yield_nominal": 0.08338493292053664,
+      "real_dividend_yield": -0.423731418659289,
+      "payout_ratio": 0.64,
+      "dps": 4040.0,
+      "eps": 6287.0
+    },
+    {
+      "symbol": "zorat",
+      "payout_quality": 1.0,
+      "dividend_yield_nominal": 0.019730941704035873,
+      "real_dividend_yield": -0.45758992462551284,
+      "payout_ratio": 0.21,
+      "dps": 220.0,
+      "eps": 1050.0
+    }
+  ],
+  "runtime_effect_observations": {
+    "out_A_payout_ratio_bands": {
+      "gt_80pct": 7,
+      "gt_90pct": 2,
+      "gt_100pct": 2
+    },
+    "out_A_dps_eps_ratio_bands": {
+      "gt_120pct": 1,
+      "gt_150pct": 1
+    },
+    "out_A_dividend_risk_positive_components": [
+      {
+        "symbol": "seshomal",
+        "dps_eps_ratio": 1.85641627543036,
+        "component_score": 100.0,
+        "effective_modifier": 0.1,
+        "final_effect": 10.0,
+        "risk_level": "critical"
+      }
+    ],
+    "out_A_dividend_star_caps": [
+      {
+        "symbol": "seshomal",
+        "detail": "تقسیم سود (186٪) بیش از سود خالص دوره است",
+        "source": "RecommendationEngine"
+      },
+      {
+        "symbol": "seshomal",
+        "detail": "cap=3 (before=5)",
+        "source": "RecommendationEngine.smart_rule_trace"
+      },
+      {
+        "symbol": "shekarbon",
+        "detail": "تقسیم سود (106٪) بیش از سود خالص دوره است",
+        "source": "RecommendationEngine"
+      },
+      {
+        "symbol": "shekarbon",
+        "detail": "cap=3 (before=5)",
+        "source": "RecommendationEngine.smart_rule_trace"
+      }
+    ],
+    "interpretation": "DPS/EPS risk is actively represented in risk_payload through the dividend component. Payout-ratio 90%/100% RiskEngine thresholds are loaded but not consumed by that risk-score path. RecommendationEngine independently applies a star cap above 100% payout. Derived payout_quality uses a separate 80% config threshold but has no direct score consumer."
+  },
+  "trend_ai_history": {
+    "symbols": 103,
+    "period_records": 668,
+    "dps_period_coverage": 668,
+    "price_period_coverage": 668,
+    "real_dividend_yield_period_coverage": 668,
+    "symbols_with_at_least_three_DPS_periods": 103,
+    "unique_DPS_values_per_symbol_distribution": {
+      "2": 58,
+      "1": 36,
+      "3": 9
+    },
+    "invalid_M_axes": [],
+    "inflation_source_values": {
+      "user_input_from_gui": 668
+    },
+    "inflation_provenance_status_values": {
+      "UNVERIFIED_USER_INPUT": 668
+    },
+    "annual_inflation_values": {
+      "0.88": 668
+    },
+    "annual_inflation_as_of_missing_periods": 668,
+    "annual_inflation_source_series_id_missing_periods": 668,
+    "interpretation": "DPS and price exist in each Trend AI period and all 103 symbols have at least three DPS observations. This is coverage, not proof of field-level point-in-time provenance or actual cash dividend payment stability. The 668 Trend periods mark inflation provenance as UNVERIFIED_USER_INPUT and omit as_of and source_series_id. Per the manual-input trust policy, manually entered data may be owner-attested; this artifact does not capture the actual source/date/period needed to reconcile the runtime status."
+  }
+}

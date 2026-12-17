@@ -1,0 +1,47 @@
+{
+  "schema_version": "fis_runtime_comparison_refresh_report/v1",
+  "release_id": "FIS_FINAL_RUNTIME_PATCH6_INDEX_GOLD_FINAL_2026-11-26",
+  "index_result_count": 117,
+  "index_coverage": {
+    "1m": {
+      "usable": 117,
+      "total": 117
+    },
+    "3m": {
+      "usable": 108,
+      "total": 117
+    },
+    "5m": {
+      "usable": 96,
+      "total": 117
+    }
+  },
+  "index_trust_distribution": {
+    "VERIFIED": 81,
+    "REVIEW_REQUIRED": 19,
+    "SUSPECTED": 17,
+    "INVALID": 0
+  },
+  "runtime_trend_panel_alignment": {
+    "ALIGNED": 49,
+    "MISMATCH": 9,
+    "PARTIAL": 1,
+    "AMBIGUOUS": 0,
+    "NO_OVERLAP": 0
+  },
+  "runtime_trend_ai_files_considered": 59,
+  "output_v3_trend_panel_alignment": {
+    "ALIGNED": 10,
+    "MISMATCH": 2,
+    "PARTIAL": 0,
+    "AMBIGUOUS": 0,
+    "NO_OVERLAP": 1
+  },
+  "output_v3_symbols_mismatched": [
+    "GAZVIN",
+    "KALVAND"
+  ],
+  "output_v3_refreshed_trend_ai": 13,
+  "output_v3_refreshed_summaries": 13,
+  "note": "Trend/Panel conflicts are recorded and trust is downgraded; source data is not silently overwritten."
+}

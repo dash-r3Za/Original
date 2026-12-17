@@ -1,0 +1,23 @@
+FIS R1.4B2.12 FINAL SHADOW - TEST REPORT
+
+B2.11 ZIP integrity: PASS (testzip=None)
+B2.11 manifest source hashes: 330/330 PASS
+B2.11 regression baseline: 360 passed
+B2.12 regression suite: 364 passed
+compileall: PASS
+Module registry: fis_three_axis_audit registered as projection_only
+104-symbol integration audit: PASS (three axes explicit; overall comparison remains RESTRICTED)
+104-symbol shadow candidate weights: PASS (104/104 vectors; sum=1.0; financial_health=0.20; diagnostic-only)
+Summary projection smoke test: PASS (per-symbol three-axis evidence and source_reconciliation)
+Renderer smoke test: PASS
+Comparison GUI static wiring: PASS (three axis columns + independent out_A decision column)
+verify_final_device.py: PASS (System Preflight and active B2.12 manifest integrity)
+Android/Pydroid3 GUI runtime: NOT RUN
+Walk-forward / OOS economic validation: OPEN
+SHADOW_ONLY=true
+TRADING_VALIDATED=false
+config_version=54
+fh_weight=0.20
+lambda=0.25
+Trend AI direct final-score influence=false
+Production weights/thresholds changed=false

@@ -1,0 +1,36 @@
+{
+  "contract_id": "CFO_REVENUE_SOURCE_AUTHENTICITY_GATE",
+  "version": "1.0.0",
+  "policy": "RETIRED_AUTOMATED_SOURCE_PATH_OUT_OF_SCOPE",
+  "statuses": {
+    "ASSUMED": "missing or incomplete field-level identity; scoring blocked",
+    "INVALID": "malformed period_end_date; scoring blocked",
+    "MISMATCH": "period, basis, unit, or source reference differs; scoring blocked",
+    "MATCHED_UNATTESTED": "caller-supplied metadata matches but source authenticity is not independently attested; scoring blocked",
+    "VERIFIED": "reserved for a future trusted ingestion adapter and independently verifiable attestation; not emitted by the current offline runtime"
+  },
+  "required_field_identity": [
+    "period_id",
+    "period_end_date",
+    "period_basis",
+    "unit",
+    "source_ref"
+  ],
+  "current_runtime": {
+    "trusted_source_adapter_present": false,
+    "cryptographic_or_registry_attestation_present": false,
+    "cfo_scoring_eligible_from_caller_metadata": false,
+    "negative_cfo_preserved_for_diagnostic_audit": true
+  },
+  "future_unlock_requirements": [
+    "trusted adapter allowlisted by application configuration, not caller input",
+    "attestation binds issuer, filing identifier, field name, value hash, period identity, unit and extraction timestamp",
+    "signature or authenticated server-side registry verification succeeds",
+    "CFO and quarterly revenue attestations resolve to the same fiscal period and compatible units",
+    "period_end_date is a valid canonical ISO date and period semantics are validated by the adapter",
+    "end-to-end tests prove forged, replayed, mismatched and expired attestations fail closed"
+  ],
+  "status": "SUPERSEDED_FOR_MANUAL_ONLY_WORKFLOW",
+  "replacement": "FIS_MANUAL_INPUT_TRUST_POLICY.json",
+  "note": "Automatic source collection was cancelled by the owner. This contract is retained as historical design only and does not gate manually entered data."
+}

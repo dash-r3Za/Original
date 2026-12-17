@@ -1,0 +1,36 @@
+{
+  "schema_version": "benchmark_data/v1",
+  "index_name": "TEDPIX",
+  "unit": "index_level",
+  "source": "user_provided_manual_series",
+  "generated_at_utc": "2026-12-02T21:38:40.640551+00:00",
+  "convention": "end-of-month level",
+  "next_period": "M8",
+  "month_labels": {},
+  "per_period": {
+    "M1": 3760000,
+    "M2": 5160000,
+    "M3": 4880000,
+    "M4": 6000000,
+    "M5": 7300000,
+    "M6": 8000000,
+    "M7": 8200000
+  },
+  "history": [],
+  "notes": "Owner-provided TEDPIX end-of-period levels, entered in the shared ordinal M-axis. M1-M7 are complete; no calendar month names inferred. Preserve ordinal gaps and never infer periods from analysis date.",
+  "data_entry_audit": {
+    "entry_mode": "owner_directed_bulk_reset_and_reload",
+    "periods": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7"
+    ],
+    "count": 7,
+    "axis": "shared_M_ordinal",
+    "reset_scope": "benchmark_series_only"
+  }
+}

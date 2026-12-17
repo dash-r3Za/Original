@@ -1,0 +1,124 @@
+{
+  "schema": "FIS_FAIR_SCORING_REMEDIATION_MATRIX/v1",
+  "release_id": "FIS-FAIR-SCORING-SHADOW-R1.2-20261207",
+  "authority": "SHADOW_ONLY",
+  "items": [
+    {
+      "id": "FS-P0-01",
+      "priority": "P0",
+      "issue": "Complete factor/flag/threshold/effect inventory was not current or joined into one auditable registry.",
+      "evidence": "Current runtime registries contain 170 thresholds, 104 effects and 45 metrics; uploaded out_A contains 19 observed flag IDs. The historical factor_master_registry.json was generated 2026-11-13 and is not sufficient as the current cross-layer registry.",
+      "action_in_r1_2": "Added read-only AST/runtime auditor and consolidated 341 current records across metrics, effects, thresholds and known flags.",
+      "status": "IMPLEMENTED_SHADOW",
+      "files": [
+        "fis_fairness_audit.py",
+        "build_fair_scoring_artifacts.py",
+        "FIS_MASTER_FACTOR_FLAG_THRESHOLD_REGISTRY.json"
+      ]
+    },
+    {
+      "id": "FS-P0-02",
+      "priority": "P0",
+      "issue": "Payout risk thresholds at 90% and 100% are declared and loaded into RiskEngine but not consumed by its risk score path.",
+      "evidence": "RiskEngine._dividend_risk_score uses DPS/EPS thresholds; self.payout_high and RiskEngine self.payout_critical are loaded but not read in the risk score path. RecommendationEngine separately uses THR_PAYOUT_SMART_RULE_CRITICAL for a star cap.",
+      "action_in_r1_2": "Recorded as a confirmed code-path gap; no production formula changed. Requires owner decision on whether payout ratio belongs in risk score, quality factor, or both under deduplication.",
+      "status": "CONFIRMED_OPEN_DESIGN_DECISION",
+      "files": [
+        "engines_part2.py",
+        "threshold_registry.py",
+        "effect_ledger.py",
+        "FIS_DIVIDEND_REWARD_AUDIT.json"
+      ]
+    },
+    {
+      "id": "FS-P0-03",
+      "priority": "P0",
+      "issue": "Dividend yield and payout_quality are computed but have no direct score consumer.",
+      "evidence": "No direct scoring consumer was found for dividend_yield_nominal, real_dividend_yield or payout_quality. payout_quality is computed from payout ratio, cash conversion, ROE and debt, but is currently not passed to a scoring module.",
+      "action_in_r1_2": "Added a shadow dividend reward evidence interface; it intentionally returns zero score impact until calibration evidence exists.",
+      "status": "SHADOW_INTERFACE_IMPLEMENTED_CALIBRATION_OPEN",
+      "files": [
+        "derived_metrics.py",
+        "dividend_reward_engine.py",
+        "FIS_DIVIDEND_REWARD_AUDIT.json"
+      ]
+    },
+    {
+      "id": "FS-P0-04",
+      "priority": "P0",
+      "issue": "Flag count and direct scoring semantics require exact output evidence.",
+      "evidence": "Across 56 uploaded out_A files: 148 flag instances, 19 distinct runtime IDs; all 148 are diagnostic_only, all have impact=0, active_flags total is zero, and after_interaction equals after_flags in all 56 outputs.",
+      "action_in_r1_2": "Added exact per-flag runtime counts and stage-delta evidence. Flags remain diagnostic; economic factors and governed effects own score impact.",
+      "status": "AUDITED_SHADOW",
+      "files": [
+        "fis_fairness_audit.py",
+        "FIS_FAIR_SCORING_FORENSIC_AUDIT.json"
+      ]
+    },
+    {
+      "id": "FS-P0-05",
+      "priority": "P0",
+      "issue": "Causal attribution must distinguish a flag event from the underlying economic factor and its score path.",
+      "evidence": "DPS/EPS risk contributes through RiskEngine risk_components.dividend and factor exposure, while effect-ledger effect IDs do not appear as explicit runtime calls in that calculation path.",
+      "action_in_r1_2": "Recorded the distinction in the audit; full runtime lineage instrumentation remains open.",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "files": [
+        "engines_part2.py",
+        "effect_ledger.py",
+        "factor_registry.py",
+        "score_attribution.py"
+      ]
+    },
+    {
+      "id": "FS-P1-01",
+      "priority": "P1",
+      "issue": "Dividend reward requires source, period, cash coverage, stability and industry/regime evidence before assigning positive score.",
+      "evidence": "56/56 out_A rows contain payout_quality and nominal/real dividend yield; annual_inflation is 0.88 in all 56 and provenance_missing=false, but this flag alone does not prove field-level source identity and period alignment.",
+      "action_in_r1_2": "Added DividendRewardEvidence shadow engine and per-symbol evidence audit; no arbitrary reward weights or universal thresholds were invented.",
+      "status": "EVIDENCE_ENGINE_IMPLEMENTED_CALIBRATION_OPEN",
+      "files": [
+        "dividend_reward_engine.py",
+        "FIS_DIVIDEND_REWARD_AUDIT.json"
+      ]
+    },
+    {
+      "id": "FS-P1-02",
+      "priority": "P1",
+      "issue": "Threshold calibration and industry/regime awareness are incomplete.",
+      "evidence": "170/170 registered thresholds are marked uncalibrated in the current registry; 147 have industry_awareness=false and 148 have regime_awareness=false. This is a review queue, not proof that every threshold requires industry-specific calibration.",
+      "action_in_r1_2": "Inventory added. Calibration is deferred until historical point-in-time samples and outcome labels are validated.",
+      "status": "AUDITED_OPEN",
+      "files": [
+        "threshold_registry.py",
+        "FIS_FAIR_SCORING_FORENSIC_AUDIT.json"
+      ]
+    },
+    {
+      "id": "FS-P1-03",
+      "priority": "P1",
+      "issue": "Dilution, counterfactual and factor-level attribution tests are not yet integrated into production scoring.",
+      "evidence": "Existing R1.1 validates module/stage reconstruction but explicitly leaves full factor-to-score-to-decision causal linkage open.",
+      "action_in_r1_2": "Contract and audit scaffolding added; factor-level runtime instrumentation and out-of-sample tests remain next implementation milestone.",
+      "status": "OPEN",
+      "files": [
+        "score_engine.py",
+        "decision_attribution.py",
+        "score_attribution.py",
+        "effect_ledger.py"
+      ]
+    },
+    {
+      "id": "FS-P0-06",
+      "priority": "P0",
+      "issue": "Inflation provenance status in Trend AI conflicts with the approved manual-input trust policy and lacks as-of/period source trace fields.",
+      "evidence": "Across 668 Trend AI period records, annual_inflation_source=user_input_from_gui, annual_inflation_provenance_status=UNVERIFIED_USER_INPUT, annual_inflation_as_of=null and annual_inflation_source_series_id=null. The manual-input trust policy allows owner-attested manual inputs, but these artifacts do not record the source reference and reference period needed to reconcile the status.",
+      "action_in_r1_2": "Added strict Shadow gate: real dividend yield is only accepted when inflation has an owner-attested/verified status, recorded source and aligned canonical M period. Current Trend AI records remain evidence-partial for this purpose; no claim is made that the inflation value is source-less.",
+      "status": "CONFIRMED_PROVENANCE_METADATA_GAP",
+      "files": [
+        "FIS_MANUAL_INPUT_TRUST_POLICY.json",
+        "dividend_reward_engine.py",
+        "FIS_DIVIDEND_REWARD_AUDIT.json"
+      ]
+    }
+  ]
+}

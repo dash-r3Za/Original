@@ -1,0 +1,1511 @@
+{
+  "schema_version": "1.0.0",
+  "backlog_id": "FIS_B2_9_MASTER_BACKLOG_20261212",
+  "created_at": "2026-12-12",
+  "authority": "Planning and traceability addendum; does not supersede source debt statuses or release authority.",
+  "parent_release": "FIS_R1_4B2_8_SHADOW_20261212",
+  "target_release": "FIS_R1_4B2_9_SHADOW_CANDIDATE",
+  "release_constraints": {
+    "SHADOW_ONLY": true,
+    "TRADING_VALIDATED": false,
+    "config_version": 54,
+    "fh_weight": 0.2,
+    "lambda": 0.25,
+    "trend_ai_final_score_influence": false,
+    "business_trend_final_score_influence": false,
+    "unknown_is_pass": false,
+    "missing_is_zero": false
+  },
+  "source_manifest_open_items": {
+    "open_p0": [
+      "Producer-side raw formula and percentage denominator for revenue_growth_1m/3m/5m/9m still require source-level verification; owner meaning is now codified but data producer formula is not independently proven.",
+      "Shadow scoring changes for missing-horizon negative-growth penalty and real 1m/5m blending require controlled multi-symbol counterfactual, walk-forward and OOS economic validation before operational adoption."
+    ],
+    "open_p1": [
+      "Comprehensive GUI unit guard and explicit confirmation for percent/ratio and monetary scale remain incomplete.",
+      "One Run ID is not yet proven across all independent Mode A, Trend AI and Summary workflows.",
+      "A canonical calculation_hash field is not defined; current artifacts expose calculation_id and output_hash.",
+      "Comparison Gate axes that remain UNKNOWN are not promoted to PASS.",
+      "Android/Pydroid3 independent runtime validation remains NOT_RUN."
+    ]
+  },
+  "roadmap_items": [
+    {
+      "id": "B29-01",
+      "title": "Run identity across Mode A, Trend AI and Summary",
+      "priority_initial": "P1",
+      "scope": "Prove a common parent Run ID across independently executed workflows; retain child run IDs.",
+      "status": "PARTIALLY_IMPLEMENTED_MODE_A_RUNTIME_AND_PROJECTION_TESTED_FULL_GUI_TREND_SUMMARY_E2E_OPEN",
+      "last_update": "2026-12-13"
+    },
+    {
+      "id": "B29-02",
+      "title": "Canonical calculation hash",
+      "priority_initial": "P1",
+      "scope": "Define deterministic calculation_hash from canonical inputs, config, formulas and relevant versions; keep calculation_id/output_hash distinct.",
+      "status": "IMPLEMENTED_MODE_A_RUNTIME_AND_PROOF_CHAIN_TESTED_PENDING_FULL_ARTIFACT_SET",
+      "last_update": "2026-12-13"
+    },
+    {
+      "id": "B29-03",
+      "title": "Release/build provenance",
+      "priority_initial": "P1",
+      "scope": "Reconcile release ID, runtime build ID, file versions and manifest hashes without rejecting legacy outputs solely by timestamp.",
+      "status": "PARTIALLY_IMPLEMENTED_CANDIDATE_BUILD_ID_RECONCILED_RELEASE_MANIFEST_ADDED",
+      "last_update": "2026-12-13"
+    },
+    {
+      "id": "B29-04",
+      "title": "Recover missing governance source documents",
+      "priority_initial": "P1",
+      "scope": "Recover the three absent upstream decision/stage documents from authoritative source; do not reconstruct by guess.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-05",
+      "title": "End-to-end factor-to-decision lineage",
+      "priority_initial": "P1",
+      "scope": "Trace raw input through normalization, effects, score, confidence, decision and star caps; identify double counting.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-06",
+      "title": "rev_growth_1..5 semantics and use",
+      "priority_initial": "P1",
+      "scope": "Verify source, unit, period and nominal/real meaning; preserve manual provenance and consume valid observations.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-07",
+      "title": "Sample-size-aware growth confidence",
+      "priority_initial": "P1",
+      "scope": "Confidence must reflect number and quality of observations, not merely presence of a family.",
+      "status": "IMPLEMENTED_SAMPLE_COUNT_AWARE_CONFIDENCE_SHADOW_ONLY_ECONOMIC_VALIDATION_OPEN",
+      "last_update": "2026-12-13"
+    },
+    {
+      "id": "B29-08",
+      "title": "Growth persistence with short series",
+      "priority_initial": "P1",
+      "scope": "Do not infer persistent growth from one observation; distinguish persistence from a single sign.",
+      "status": "IMPLEMENTED_SINGLE_OBSERVATION_PERSISTENCE_NEUTRAL_SHADOW_ONLY",
+      "last_update": "2026-12-13"
+    },
+    {
+      "id": "B29-09",
+      "title": "Growth stability methodology",
+      "priority_initial": "P1",
+      "scope": "Do not use CV across overlapping horizons as a chronological time series; adopt a statistically valid method.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-10",
+      "title": "Producer formulas for revenue_growth horizons",
+      "priority_initial": "P0",
+      "scope": "Verify producer-side numerator, denominator, unit, period mapping and zero/negative denominator behavior for 1m/3m/5m/9m.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-11",
+      "title": "Inflation source and provenance",
+      "priority_initial": "P1",
+      "scope": "Record source, as-of date, reference period and series ID; distinguish estimated from verified real growth.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-12",
+      "title": "Real-growth blend and transformation audit",
+      "priority_initial": "P1",
+      "scope": "Trace RealGrowthEngine/GrowthAnalyzer transformations and quantify whether configured real-growth weight changes output.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-13",
+      "title": "Shadow growth counterfactual and OOS validation",
+      "priority_initial": "P0",
+      "scope": "Validate missing-horizon negative-growth penalty and real 1m/5m blend with controlled multi-symbol counterfactual, walk-forward and OOS.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-14",
+      "title": "CFO/revenue period alignment",
+      "priority_initial": "P1",
+      "scope": "Ensure CFO and revenue inputs refer to aligned financial periods.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-15",
+      "title": "Quarterly versus TTM cash conversion",
+      "priority_initial": "P1",
+      "scope": "Separate period-consistent quarterly and TTM ratios; prohibit mixed-period ratios.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-16",
+      "title": "Dividend risk for EPS <= 0",
+      "priority_initial": "P1",
+      "scope": "Explicitly identify positive DPS with zero/negative EPS rather than dropping the risk ratio as missing.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-17",
+      "title": "Cash coverage of dividends",
+      "priority_initial": "P1",
+      "scope": "Distinguish DPS/EPS payout from CFO/FCF cash coverage of dividends.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-18",
+      "title": "Payout thresholds consumption",
+      "priority_initial": "P1",
+      "scope": "Verify whether loaded payout thresholds are actually consumed; prevent duplicate penalties.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-19",
+      "title": "Dividend reward scoring authority",
+      "priority_initial": "P1",
+      "scope": "Keep dividend reward diagnostic/Shadow until cash coverage, persistence and economic calibration are proven.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-20",
+      "title": "Nominal versus real ROE/ROA",
+      "priority_initial": "P1",
+      "scope": "Expose assumptions and estimates separately; do not alter scoring weights without independent validation.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-21",
+      "title": "Extreme-value anomaly classification",
+      "priority_initial": "P1",
+      "scope": "Distinguish valid extremes, review-required values and invalid data using units, denominator and source checks.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-22",
+      "title": "ROE/PE and PEG definitions",
+      "priority_initial": "P1",
+      "scope": "Revisit roe_to_pe and reject unreliable peg_relative until growth and PE/EPS definitions are coherent.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-23",
+      "title": "Canonical factor/flag registry reconciliation",
+      "priority_initial": "P1",
+      "scope": "Reconcile factor, threshold, effect, metric and dedup registries with code and runtime.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-24",
+      "title": "Flag-to-score impact semantics",
+      "priority_initial": "P1",
+      "scope": "Separate diagnostic flags from numeric effects; prove actual Runtime effect and prevent duplicate penalties.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-25",
+      "title": "Causal component attribution",
+      "priority_initial": "P0",
+      "scope": "Link individual factor to effect and effect to score; add counterfactual attribution at component level.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-26",
+      "title": "DBT-035 score attribution architecture",
+      "priority_initial": "P0",
+      "scope": "Resolve or explicitly retain accepted history_store dependency; define single-run attribution alternative.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-27",
+      "title": "Threshold calibration",
+      "priority_initial": "P1",
+      "scope": "Calibrate only with reliable historical labels and regime/industry evidence; retain uncalibrated status otherwise.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-28",
+      "title": "Factor dilution and double-counting tests",
+      "priority_initial": "P1",
+      "scope": "Test correlated factors and remove duplicated reward/penalty for one economic event.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-29",
+      "title": "Fair Scoring negative/boundary tests",
+      "priority_initial": "P1",
+      "scope": "Expand boundary, negative, counterfactual and score/decision regression coverage.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-30",
+      "title": "Comparison Gate UNKNOWN axes",
+      "priority_initial": "P1",
+      "scope": "Resolve UNKNOWN sources; never coerce UNKNOWN/INSUFFICIENT to PASS.",
+      "status": "FAIL_CLOSED_BEHAVIOR_CONFIRMED_BY_REGRESSION_TESTS_UNKNOWN_AXES_REMAIN_UNKNOWN_WHEN_EVIDENCE_ABSENT",
+      "last_update": "2026-12-13"
+    },
+    {
+      "id": "B29-31",
+      "title": "Index comparison validation",
+      "priority_initial": "P1",
+      "scope": "Verify common periods, price/return data, provenance and alpha eligibility.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-32",
+      "title": "Gold comparison validation",
+      "priority_initial": "P1",
+      "scope": "Audit price jumps, adjustments and evidence; prevent invalid relative-return ranking.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-33",
+      "title": "Rank eligibility and short histories",
+      "priority_initial": "P1",
+      "scope": "Allow 2-4 observed periods where metric suffices; block official rank when universe/window is not comparable.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-34",
+      "title": "Independent trend credibility in multi-stock comparison",
+      "priority_initial": "P1",
+      "scope": "Expose trend credibility independently from direction and index alpha; diagnostic only.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-35",
+      "title": "Peer/industry comparison debt",
+      "priority_initial": "P1",
+      "scope": "Resolve PEER-07 and incomplete peer/industry comparisons without manufacturing peer groups.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-36",
+      "title": "Historical snapshot schema",
+      "priority_initial": "P1",
+      "scope": "Record financial_period_key, period_end, analysis_run_id and source/publication/retrieval/revision identifiers for new snapshots.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-37",
+      "title": "Point-in-Time eligibility",
+      "priority_initial": "P1",
+      "scope": "Prove information availability at analysis time; keep unverified legacy snapshots ineligible for PIT backtests.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-38",
+      "title": "Walk-forward and OOS readiness",
+      "priority_initial": "P1",
+      "scope": "Build valid labelled history and test stability across market regimes; no trading-validation claim before evidence.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-39",
+      "title": "history_store debt",
+      "priority_initial": "P1",
+      "scope": "Define history_store scope and migration; distinguish attribution needs from historical trend needs.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-40",
+      "title": "Unrecoverable historical debt",
+      "priority_initial": "P1",
+      "scope": "Preserve DBT-060 37 unrecoverable records as explicit unknown; do not fabricate or silently close.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-41",
+      "title": "GUI unit guard",
+      "priority_initial": "P1",
+      "scope": "Add explicit percent/ratio and monetary-scale validation and confirmation.",
+      "status": "PARTIALLY_IMPLEMENTED_GUI_UNIT_LABELS_AND_EXPLICIT_CONFIRMATION_MANUAL_GUI_VALIDATION_OPEN",
+      "last_update": "2026-12-13"
+    },
+    {
+      "id": "B29-42",
+      "title": "Five-observation GUI semantics",
+      "priority_initial": "P1",
+      "scope": "Explain _1 oldest to _5 newest in latest five observed periods; preserve original M labels.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-43",
+      "title": "Android/Pydroid3 runtime validation",
+      "priority_initial": "P1",
+      "scope": "Run independent device tests for Tcl/Tk lifecycle, windows, file dialogs, long runs and resource release.",
+      "status": "OPEN_ANDROID_PYROID3_DEVICE_VALIDATION_NOT_RUN",
+      "last_update": "2026-12-13"
+    },
+    {
+      "id": "B29-44",
+      "title": "GUI/runtime accepted debts",
+      "priority_initial": "P1",
+      "scope": "Review DBT-055/063 and environment limitations; do not alter scoring to mask UI/runtime defects.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-45",
+      "title": "Output contract debt",
+      "priority_initial": "P1",
+      "scope": "Review OUT-09/OUT-10 and reconcile Summary required/optional/diagnostic fields with renderer and runtime.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-46",
+      "title": "QA debt closure",
+      "priority_initial": "P1",
+      "scope": "Resolve QA-01/04/05/07/10 with evidence; distinguish scope-limited, runtime-required and deferred.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-47",
+      "title": "Architecture/Governance deferred items",
+      "priority_initial": "P1",
+      "scope": "Recover exact definitions and dependencies for ARCH, CFG-CANON, GOV, DATA and NEG-TEST items.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-48",
+      "title": "Trust/provenance gaps",
+      "priority_initial": "P1",
+      "scope": "Resolve TRUST-01..04 and clarify trust of manual, sourced and derived inputs.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-49",
+      "title": "Debt registry reconciliation",
+      "priority_initial": "P1",
+      "scope": "Preserve DBT and Matrix IDs, statuses and contradictions; never silently overwrite one authority with another.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-50",
+      "title": "Controlled B2.9 release",
+      "priority_initial": "P1",
+      "scope": "Produce source hashes, change log, regression evidence, symbol-level impact report and preserve Shadow-only authority.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-51",
+      "title": "Additional financial/config debts",
+      "priority_initial": "P1",
+      "scope": "Track DBT-054/055/063/071/072; classify by current evidence and do not assume all are P0/P1 defects.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-52",
+      "title": "Star-cap contract",
+      "priority_initial": "P1",
+      "scope": "Recheck DBT-050 design semantics only if Runtime evidence shows contradiction; preserve accepted design meanwhile.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-53",
+      "title": "Registry contradiction reconciliation",
+      "priority_initial": "P1",
+      "scope": "Keep DBT-057 and DBT-064 semantic differences explicit; review DBT-057 closure-with-gaps semantics.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    },
+    {
+      "id": "B29-54",
+      "title": "Phase-15 deferred items",
+      "priority_initial": "P1",
+      "scope": "Retain all 11 deferred matrix records and recover their authoritative definitions before implementation.",
+      "status": "OPEN_NOT_YET_IMPLEMENTED_OR_VALIDATED"
+    }
+  ],
+  "canonical_registry_open_dbt": [
+    {
+      "registry_id": "DBT-035",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_dbt",
+      "status": "ACCEPTED_AS_DEBT",
+      "priority": "P0",
+      "title": "score_attribution غیرفعال در Runtime — به‌دلیل history_store",
+      "source_record": {
+        "id": "DBT-035",
+        "title": "score_attribution غیرفعال در Runtime — به‌دلیل history_store",
+        "status": "ACCEPTED_AS_DEBT",
+        "severity": "medium",
+        "owner_action": "تصمیم معماری: (A) فعال‌سازی history_store برای temporal attribution، (B) ساخت single-run attribution جدید، (C) پذیرش با fallback به module_weights",
+        "evidence": [
+          "runtime_mode_a_audit.json",
+          "score_attribution.py v1.1.2 (ScoreAttributionCalculator، temporal attribution)",
+          "history_store.enabled=False (D-5=A)"
+        ],
+        "priority": "P0",
+        "blocking_phase": "Phase 5",
+        "details": {
+          "not_a_stub": "score_attribution.py 333 خط، کلاس کامل، فقط disabled است به‌دلیل نبود history",
+          "current_fallback": "analysis_summary._build_why_score_changed از module_weights استفاده می‌کند",
+          "decision_required": "تاریخی (A/B) یا single-run (C)"
+        },
+        "closed_at": "2026-11-15T07:54:19.703844+00:00",
+        "closure_scope": "Path C: current fallback (module_weights) accepted as debt",
+        "resolution": {
+          "fallback_capability": "module-level attribution works; weights come from module_weights (deterministic, byte-comparable)",
+          "limitation": "no Component-level attribution; DBT-035 defers this",
+          "cost_benefit": "enabling history_store requires migration + operational cost; single-run Component attribution requires new engine",
+          "reopen_condition": "explicit product need for Component-level attribution OR history_store migration approved"
+        },
+        "matrix_equivalents": [
+          "ATTR-05"
+        ],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        }
+      }
+    },
+    {
+      "registry_id": "DBT-041",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_dbt",
+      "status": "ACCEPTED_AS_DEBT",
+      "priority": null,
+      "title": "history_store.enabled=False",
+      "source_record": {
+        "id": "DBT-041",
+        "title": "history_store.enabled=False",
+        "status": "ACCEPTED_AS_DEBT",
+        "severity": "info",
+        "owner_action": "هیچ — D-5=A",
+        "evidence": [
+          "runtime_mode_a_audit.json",
+          "closure_summary_v1.json"
+        ],
+        "matrix_equivalents": [
+          "HIST-06"
+        ],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        }
+      }
+    },
+    {
+      "registry_id": "DBT-045",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_dbt",
+      "status": "ACCEPTED_AS_DEBT",
+      "priority": null,
+      "title": "history_store disabled — no trend evidence",
+      "source_record": {
+        "id": "DBT-045",
+        "title": "history_store disabled — no trend evidence",
+        "status": "ACCEPTED_AS_DEBT",
+        "severity": "info",
+        "owner_action": "هیچ",
+        "evidence": [
+          "runtime_mode_a_audit.json"
+        ],
+        "matrix_equivalents": [
+          "HIST-06"
+        ],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        }
+      }
+    },
+    {
+      "registry_id": "DBT-054",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_dbt",
+      "status": "ACCEPTED_AS_DEBT",
+      "priority": "P1",
+      "title": "dividend_yield_nominal=1.11 outlier در telise",
+      "source_record": {
+        "id": "DBT-054",
+        "title": "dividend_yield_nominal=1.11 outlier در telise",
+        "status": "ACCEPTED_AS_DEBT",
+        "severity": "medium",
+        "owner_action": "۱۰ نمونه + E1..E4 یا پذیرش به‌عنوان محدودیت",
+        "evidence": [
+          "dbt054_design_proposal.json"
+        ],
+        "priority": "P1",
+        "note": "یک نمونه ۱۱۱٪ برای ساخت Flag عمومی کافی نیست، ولی برای جلوگیری از نمایش بی‌قیدوشرط مقدار غیرعادی، کنترل کیفیت داده لازم است.",
+        "closed_at": "2026-11-15T07:54:19.703859+00:00",
+        "closure_scope": "Diagnostic warning active (no score effect). Full flag deferred pending 10 samples.",
+        "resolution": {
+          "activated": "data_validator.py: 'dividend_yield_unrealistic' rule with base_penalty=0 (no score impact). Triggers on dps/price >= 50%. Emits business_warning.",
+          "deferred": "Full scoring flag deferred — requires 10+ real samples of dividend_yield > 0.5 for empirical calibration",
+          "rationale": "Diagnostic-only resolution prevents showing absurd values (e.g., telise 111%) without warning while avoiding premature scoring activation",
+          "reopen_condition": "≥10 samples collected AND calibration validated"
+        },
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        }
+      }
+    },
+    {
+      "registry_id": "DBT-055",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_dbt",
+      "status": "ACCEPTED_AS_DEBT",
+      "priority": null,
+      "title": "engines_part2 config keys not in DEFAULT_CONFIG",
+      "source_record": {
+        "id": "DBT-055",
+        "title": "engines_part2 config keys not in DEFAULT_CONFIG",
+        "status": "ACCEPTED_AS_DEBT",
+        "severity": "low",
+        "owner_action": "هیچ — B",
+        "evidence": [
+          "runtime_mode_a_audit.json"
+        ],
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        }
+      }
+    },
+    {
+      "registry_id": "DBT-060",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_dbt",
+      "status": "UNKNOWN_NOT_RECOVERABLE",
+      "priority": null,
+      "title": "37 DBTs from session history not recoverable",
+      "source_record": {
+        "id": "DBT-060",
+        "title": "37 DBTs from session history not recoverable",
+        "status": "UNKNOWN_NOT_RECOVERABLE",
+        "severity": "info",
+        "owner_action": "پذیرش شکاف در Closure نهایی",
+        "evidence": [],
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "unknown",
+          "validation_status": "unknown",
+          "residual_risk_status": "historical_gap"
+        }
+      }
+    },
+    {
+      "registry_id": "DBT-061",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_dbt",
+      "status": "REVISE_DEFINITION",
+      "priority": "P2",
+      "title": "roe_to_pe — nominal ROE misleading (88% inflation)",
+      "source_record": {
+        "id": "DBT-061",
+        "title": "roe_to_pe — nominal ROE misleading (88% inflation)",
+        "status": "REVISE_DEFINITION",
+        "severity": "high",
+        "owner_action": "تصمیم: real ROE استفاده شود یا factor حذف",
+        "evidence": [
+          "app25_shadow_candidates_report.json"
+        ],
+        "priority": "P2",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_limitation"
+        }
+      }
+    },
+    {
+      "registry_id": "DBT-062",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_dbt",
+      "status": "REJECT_INPUT_UNRELIABLE",
+      "priority": null,
+      "title": "peg_relative — wrong growth metric + PE/EPS mismatch",
+      "source_record": {
+        "id": "DBT-062",
+        "title": "peg_relative — wrong growth metric + PE/EPS mismatch",
+        "status": "REJECT_INPUT_UNRELIABLE",
+        "severity": "critical",
+        "owner_action": "حذف از First Tier",
+        "evidence": [
+          "app25_shadow_candidates_report.json"
+        ],
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_applicable",
+          "residual_risk_status": "accepted_limitation"
+        }
+      }
+    },
+    {
+      "registry_id": "DBT-063",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_dbt",
+      "status": "ACCEPTED_AS_DEBT",
+      "priority": "P2",
+      "title": "shadow_executor.py schema mismatch",
+      "source_record": {
+        "id": "DBT-063",
+        "title": "shadow_executor.py schema mismatch",
+        "status": "ACCEPTED_AS_DEBT",
+        "severity": "medium",
+        "owner_action": "هیچ — تصمیم نهایی: shadow_executor برای Phase 2.5 قابل استفاده نیست. Shadow ریاضی جایگزین شد.",
+        "evidence": [
+          "app25a_shadow_executor_smoke.py",
+          "app25_shadow_candidates_report.json"
+        ],
+        "priority": "P2",
+        "closure_reasoning": "این tool برای scope خودش (industry weight substitution) هنوز کار می‌کند، ولی برای Phase 2.5 (factor/flag candidates) قابل استفاده نیست. تصمیم: نه بازنویسی، نه حذف. در صورت نیاز به Shadow واقعیِ factor-level در آینده، DBT جدید باز می‌شود.",
+        "reopen_condition": "اگر در فاز آینده نیاز به Shadow واقعی factor-level پیدا شد",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        }
+      }
+    },
+    {
+      "registry_id": "DBT-071",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_dbt",
+      "status": "ACCEPTED_AS_DEBT",
+      "priority": "P2",
+      "title": "Config hash unresolvable from artifact (config_snapshot mismatch)",
+      "source_record": {
+        "id": "DBT-071",
+        "title": "Config hash unresolvable from artifact (config_snapshot mismatch)",
+        "status": "ACCEPTED_AS_DEBT",
+        "severity": "medium",
+        "owner_action": "هیچ — پذیرش به‌عنوان debt. config_hash audit-only است.",
+        "evidence": [
+          "app10c_stage1_diagnostic_report.json",
+          "app10c_stage2_report.json",
+          "app10c_stage3_report.json",
+          "app10c_stage4_v3_report.json"
+        ],
+        "priority": "P2",
+        "details": {
+          "input_hash_resolved": "V1 variant (51 fields, no period_identity, analysis_date=None) — verified 2026-11-15",
+          "config_hash_unresolved": "8 variants + manual computation all produced a57ad961bb2e647b; baseline is db8ee543e05b9cba",
+          "content_identical": "config_snapshot and ConfigManager(config_snapshot).config are byte-identical (48873 chars)",
+          "root_cause_hypothesis": "pipeline.run() computes config_hash before mutating config with runtime_collector/inflation_regime fields. config_snapshot captured after.",
+          "resolution": "Phase 10 semantic certification achieved by using config_snapshot directly (validated by P0 check in orchestrator). config_hash remains audit trail only."
+        },
+        "resolution_note": "Phase 10 closed with CLOSED_WITH_SEMANTIC_PROVEN. config_hash is not a reconstruction target. Byte-level reproducibility accepted as unprovable from artifact alone.",
+        "matrix_equivalents": [
+          "QA-02",
+          "QA-03"
+        ],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        }
+      }
+    },
+    {
+      "registry_id": "DBT-072",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_dbt",
+      "status": "ACCEPTED_AS_DEBT",
+      "priority": "P1",
+      "title": "Period semantics inconsistency across modules",
+      "source_record": {
+        "id": "DBT-072",
+        "title": "Period semantics inconsistency across modules",
+        "status": "ACCEPTED_AS_DEBT",
+        "severity": "medium",
+        "owner_action": "تصمیم: کدام منبع period validity است؟ آیا W-prefix مجاز است یا نه؟",
+        "evidence": [
+          "period_semantics.py::_M_RE — W-prefix rejected (only M/Q/H)",
+          "business_trend_detail.py::_parse_period_index regex ^[MW](\\d+)$ — W-prefix accepted",
+          "business_trend_score_v3_2_experimental.py::_compute_temporal_order — W/O explicitly refused without dates"
+        ],
+        "priority": "P1",
+        "blocking_phase": "Phase 4.rest",
+        "details": {
+          "period_semantics_rejects": [
+            "W1..W999",
+            "O1..O999"
+          ],
+          "business_trend_detail_accepts": [
+            "M1..M999",
+            "W1..W999"
+          ],
+          "business_trend_score_v322_refuses": [
+            "W and O labels without analysis_date"
+          ],
+          "impact": "If W-prefix input is provided, three modules disagree on validity. Currently moot because history_store disabled. Becomes critical when multi-period data is introduced.",
+          "recommended_resolution": "Canonicalize to period_semantics.py: W/O invalid. Update business_trend_detail to match. Document in MONTHLY_ORDINAL_PERIOD_CONTRACT.json."
+        },
+        "created_at": "2026-11-15T07:57:15.180850+00:00",
+        "closed_at": "2026-11-15T07:59:25.028992+00:00",
+        "closure_scope": "Canonical decision: period_semantics.py is authority",
+        "resolution": {
+          "canonical_authority": "period_semantics.py",
+          "canonical_rules": {
+            "M_prefix": "VALID (M1..M999, no padding)",
+            "W_prefix": "INVALID (period_semantics rejects)",
+            "O_prefix": "INVALID (legacy, rejected)",
+            "M00": "SENTINEL only (pipeline fallback)",
+            "market_snapshot": "YYYY-MM-DD only"
+          },
+          "business_trend_detail.py_status": "permissive regex ^[MW](\\d+)$ exists but is UNUSED. business_trend_detail.py is diagnostic-only, NOT_INTEGRATED, called only via json_referenced path. No production impact.",
+          "business_trend_score_v322_status": "CONSISTENT with period_semantics — refuses W/O without analysis_date",
+          "harmonization_action": "When Trend engine integrates (Phase 6 / D-5 reopen): update business_trend_detail.py regex to match period_semantics._M_RE. Until then, moot."
+        },
+        "reopen_condition": "Phase 6 integration OR explicit need for W-prefix support (currently no such requirement)",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        }
+      }
+    }
+  ],
+  "canonical_registry_open_matrix_only": [
+    {
+      "registry_id": "MX-ARCH-01",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "DEFERRED_TO_PHASE_14",
+      "disposition": "DEFERRED_TO_PHASE_15",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-ARCH-01",
+        "matrix_source_id": "ARCH-01",
+        "original_verdict": "DEFERRED_TO_PHASE_14",
+        "current_verdict": "DEFERRED_TO_PHASE_14",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-ARCH-02",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "PARTIAL_DEFERRED",
+      "disposition": "DEFERRED_TO_PHASE_15",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-ARCH-02",
+        "matrix_source_id": "ARCH-02",
+        "original_verdict": "PARTIAL_DEFERRED",
+        "current_verdict": "PARTIAL_DEFERRED",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-ARCH-03",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "PARTIAL_DEFERRED",
+      "disposition": "DEFERRED_TO_PHASE_15",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-ARCH-03",
+        "matrix_source_id": "ARCH-03",
+        "original_verdict": "PARTIAL_DEFERRED",
+        "current_verdict": "PARTIAL_DEFERRED",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p14_141",
+          "p14_142",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-CAL-01",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "BLOCKED_BY_DATA",
+      "disposition": "BLOCKED_BY_DATA",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-CAL-01",
+        "matrix_source_id": "CAL-01",
+        "original_verdict": "BLOCKED_BY_DATA",
+        "current_verdict": "BLOCKED_BY_DATA",
+        "primary_disposition": "BLOCKED_BY_DATA",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p10",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-CAL-02",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "BLOCKED_BY_DATA",
+      "disposition": "BLOCKED_BY_DATA",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-CAL-02",
+        "matrix_source_id": "CAL-02",
+        "original_verdict": "BLOCKED_BY_DATA",
+        "current_verdict": "BLOCKED_BY_DATA",
+        "primary_disposition": "BLOCKED_BY_DATA",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p10",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-CAL-04",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "BLOCKED_BY_DATA",
+      "disposition": "BLOCKED_BY_DATA",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-CAL-04",
+        "matrix_source_id": "CAL-04",
+        "original_verdict": "BLOCKED_BY_DATA",
+        "current_verdict": "BLOCKED_BY_DATA",
+        "primary_disposition": "BLOCKED_BY_DATA",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p10",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-CAL-05",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "BLOCKED_BY_DATA",
+      "disposition": "BLOCKED_BY_DATA",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-CAL-05",
+        "matrix_source_id": "CAL-05",
+        "original_verdict": "BLOCKED_BY_DATA",
+        "current_verdict": "BLOCKED_BY_DATA",
+        "primary_disposition": "BLOCKED_BY_DATA",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p10",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-CAL-07",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "BLOCKED_BY_DATA",
+      "disposition": "BLOCKED_BY_DATA",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-CAL-07",
+        "matrix_source_id": "CAL-07",
+        "original_verdict": "BLOCKED_BY_DATA",
+        "current_verdict": "BLOCKED_BY_DATA",
+        "primary_disposition": "BLOCKED_BY_DATA",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p10",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-CFG-CANON",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "PARTIAL_DEFERRED",
+      "disposition": "DEFERRED_TO_PHASE_15",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-CFG-CANON",
+        "matrix_source_id": "CFG-CANON",
+        "original_verdict": "PARTIAL_DEFERRED",
+        "current_verdict": "PARTIAL_DEFERRED",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-DATA-08",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "DEFERRED_TO_PHASE_14",
+      "disposition": "DEFERRED_TO_PHASE_15",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-DATA-08",
+        "matrix_source_id": "DATA-08",
+        "original_verdict": "DEFERRED_TO_PHASE_14",
+        "current_verdict": "DEFERRED_TO_PHASE_14",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-DEC-08",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "PARTIAL",
+      "disposition": "PARTIAL",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-DEC-08",
+        "matrix_source_id": "DEC-08",
+        "original_verdict": "PARTIAL",
+        "current_verdict": "PARTIAL",
+        "primary_disposition": "PARTIAL",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p14_141",
+          "p14_142",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-GOV-07",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "DEFERRED_TO_PHASE_14",
+      "disposition": "DEFERRED_TO_PHASE_15",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-GOV-07",
+        "matrix_source_id": "GOV-07",
+        "original_verdict": "DEFERRED_TO_PHASE_14",
+        "current_verdict": "DEFERRED_TO_PHASE_14",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-GOV-F7",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "CONFIRMED_GAP",
+      "disposition": "CONFIRMED_REAL",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-GOV-F7",
+        "matrix_source_id": "GOV-F7",
+        "original_verdict": "CONFIRMED_GAP",
+        "current_verdict": "CONFIRMED_GAP",
+        "primary_disposition": "CONFIRMED_REAL",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p14_141",
+          "p14_142",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-HIST-07",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "DEFERRED_TO_PHASE_14",
+      "disposition": "DEFERRED_TO_PHASE_15",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-HIST-07",
+        "matrix_source_id": "HIST-07",
+        "original_verdict": "DEFERRED_TO_PHASE_14",
+        "current_verdict": "DEFERRED_TO_PHASE_14",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-NEG-TEST",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "DEFERRED_TO_PHASE_14",
+      "disposition": "DEFERRED_TO_PHASE_15",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-NEG-TEST",
+        "matrix_source_id": "NEG-TEST",
+        "original_verdict": "DEFERRED_TO_PHASE_14",
+        "current_verdict": "DEFERRED_TO_PHASE_14",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p14_141",
+          "p14_142",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-OUT-09",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "ACCEPTED_AS_DEBT",
+      "disposition": "ACCEPTED_AS_DEBT",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-OUT-09",
+        "matrix_source_id": "OUT-09",
+        "original_verdict": "ACCEPTED_AS_DEBT",
+        "current_verdict": "ACCEPTED_AS_DEBT",
+        "primary_disposition": "ACCEPTED_AS_DEBT",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p11",
+          "p14_143",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-OUT-10",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "DEFERRED_TO_PHASE_14",
+      "disposition": "DEFERRED_TO_PHASE_15",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-OUT-10",
+        "matrix_source_id": "OUT-10",
+        "original_verdict": "DEFERRED_TO_PHASE_14",
+        "current_verdict": "DEFERRED_TO_PHASE_14",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-PEER-07",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "DEFERRED_TO_PHASE_14",
+      "disposition": "DEFERRED_TO_PHASE_15",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-PEER-07",
+        "matrix_source_id": "PEER-07",
+        "original_verdict": "DEFERRED_TO_PHASE_14",
+        "current_verdict": "DEFERRED_TO_PHASE_14",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-QA-01",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "SCOPE_LIMITED",
+      "disposition": "SCOPE_LIMITED",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-QA-01",
+        "matrix_source_id": "QA-01",
+        "original_verdict": "SCOPE_LIMITED",
+        "current_verdict": "SCOPE_LIMITED",
+        "primary_disposition": "SCOPE_LIMITED",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p12_120",
+          "p12_121",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-QA-04",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "OPEN",
+      "disposition": "OPEN",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-QA-04",
+        "matrix_source_id": "QA-04",
+        "original_verdict": "OPEN",
+        "current_verdict": "OPEN",
+        "primary_disposition": "OPEN",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p12_120",
+          "p12_121",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-QA-05",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "REQUIRES_RUNTIME",
+      "disposition": "NEEDS_RUNTIME",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-QA-05",
+        "matrix_source_id": "QA-05",
+        "original_verdict": "REQUIRES_RUNTIME",
+        "current_verdict": "REQUIRES_RUNTIME",
+        "primary_disposition": "NEEDS_RUNTIME",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p12_120",
+          "p12_121",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-QA-07",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "PARTIAL",
+      "disposition": "PARTIAL",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-QA-07",
+        "matrix_source_id": "QA-07",
+        "original_verdict": "PARTIAL",
+        "current_verdict": "PARTIAL",
+        "primary_disposition": "PARTIAL",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p12_120",
+          "p12_121",
+          "p14_141",
+          "p14_142",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-QA-10",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "DEFERRED_TO_PHASE_14",
+      "disposition": "DEFERRED_TO_PHASE_15",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-QA-10",
+        "matrix_source_id": "QA-10",
+        "original_verdict": "DEFERRED_TO_PHASE_14",
+        "current_verdict": "DEFERRED_TO_PHASE_14",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-TRUST-01",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "CONFIRMED_GAP",
+      "disposition": "CONFIRMED_REAL",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-TRUST-01",
+        "matrix_source_id": "TRUST-01",
+        "original_verdict": "CONFIRMED_GAP",
+        "current_verdict": "CONFIRMED_GAP",
+        "primary_disposition": "CONFIRMED_REAL",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p14_141",
+          "p14_142",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-TRUST-02",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "CONFIRMED_GAP",
+      "disposition": "CONFIRMED_REAL",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-TRUST-02",
+        "matrix_source_id": "TRUST-02",
+        "original_verdict": "CONFIRMED_GAP",
+        "current_verdict": "CONFIRMED_GAP",
+        "primary_disposition": "CONFIRMED_REAL",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p14_143",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-TRUST-03",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "CONFIRMED_GAP",
+      "disposition": "CONFIRMED_REAL",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-TRUST-03",
+        "matrix_source_id": "TRUST-03",
+        "original_verdict": "CONFIRMED_GAP",
+        "current_verdict": "CONFIRMED_GAP",
+        "primary_disposition": "CONFIRMED_REAL",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p14_141",
+          "p14_142",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    },
+    {
+      "registry_id": "MX-TRUST-04",
+      "source": "FIS_DEBT_REGISTRY_canonical.json:entries_matrix_only",
+      "status": "ACCEPTED_BY_DESIGN",
+      "disposition": "ACCEPTED_BY_DESIGN",
+      "reconciliation_status": "MISSING_FROM_LATEST",
+      "source_record": {
+        "id": "MX-TRUST-04",
+        "matrix_source_id": "TRUST-04",
+        "original_verdict": "ACCEPTED_BY_DESIGN",
+        "current_verdict": "ACCEPTED_BY_DESIGN",
+        "primary_disposition": "ACCEPTED_BY_DESIGN",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    }
+  ],
+  "registry_statistics": {
+    "dbt_entries": 33,
+    "matrix_only_entries": 66,
+    "matrix_total_v3": 87,
+    "matrix_mapped_to_dbt": 21,
+    "reconciliation_mappings": 9,
+    "contradictions_documented": 3,
+    "historical_gaps": 37,
+    "total_canonical_items": 99
+  },
+  "registry_contradictions": [
+    {
+      "debt_id": "DBT-035",
+      "matrix_ids": [
+        "ATTR-05"
+      ],
+      "dbt_status": "ACCEPTED_AS_DEBT",
+      "matrix_status": "ACCEPTED_BY_DESIGN",
+      "resolution": "Preserve both. Semantic difference: technical debt acknowledged, but behavior is by-design. Not a bug."
+    },
+    {
+      "debt_id": "DBT-057",
+      "matrix_ids": [
+        "CI-01",
+        "CI-03",
+        "CI-04"
+      ],
+      "dbt_status": "CLOSED_RESOLVED",
+      "matrix_status": "UNRESOLVED",
+      "resolution": "DBT-057 has 4 documented coverage gaps. Should be CLOSED_WITH_GAPS not CLOSED_RESOLVED. Preserve both; flag for review."
+    },
+    {
+      "debt_id": "DBT-064",
+      "matrix_ids": [
+        "DATA-02",
+        "DATA-03"
+      ],
+      "dbt_status": "CLOSED_RESOLVED",
+      "matrix_status": "ACCEPTED_AS_DEBT",
+      "resolution": "Semantic gap: period-identity awareness implemented vs full Point-in-Time validation. Preserve both."
+    }
+  ],
+  "historical_gaps": {
+    "DBT-060": {
+      "title": "37 DBTs from session history not recoverable",
+      "count": 37,
+      "status": "UNKNOWN_NOT_RECOVERABLE",
+      "preserved_from": "FIS_DEBT_REGISTRY.json v15",
+      "handling": "Documented gap; no closure claimed. Per Q14, bounded recovery attempt only."
+    }
+  },
+  "source_preservation_rules": [
+    "Source statuses are preserved verbatim; this backlog is an index, not a status rewrite.",
+    "Accepted-as-debt, deferred, blocked-by-data, runtime-required, partial and unrecoverable are distinct states.",
+    "No item may be closed by documentation-only edits; closure requires evidence and explicit acceptance.",
+    "All DBT-* and MX-* IDs remain stable; dual-ID mappings and contradictions are retained.",
+    "The 37 DBT-060 historical gaps remain UNKNOWN_NOT_RECOVERABLE unless authoritative evidence is recovered."
+  ],
+  "validation_policy": {
+    "software_tests_do_not_prove_economic_validity": true,
+    "runtime_required_items_need_runtime_evidence": true,
+    "oos_required_before_operational_adoption": true,
+    "no_weight_or_threshold_changes_without_decision_record": true,
+    "code_tests_do_not_close_economic_or_device_gates": true,
+    "unknown_never_pass": true,
+    "preserve_original_source_manifest_open_items": true
+  },
+  "source_manifest_item_status": {
+    "P0-1": {
+      "status": "OPEN_BLOCKED_ON_PRODUCER_SOURCE_AND_RAW_INPUT_SAMPLES",
+      "implementation": "No producer formula was guessed or substituted."
+    },
+    "P0-2": {
+      "status": "OPEN_BLOCKED_ON_HISTORICAL_PRICE_INFLATION_AND_FORWARD_RETURN_DATA",
+      "implementation": "No economic validation claim; growth confidence/persistence changes remain shadow candidate."
+    },
+    "P1-1": {
+      "status": "PARTIALLY_IMPLEMENTED_NEEDS_GUI_MANUAL_VALIDATION",
+      "implementation": "Added unit suffixes to GUI labels and a pre-run explicit unit-scale confirmation."
+    },
+    "P1-2": {
+      "status": "PARTIALLY_IMPLEMENTED_MODE_A_RUNTIME_AND_PROJECTION_TESTED_FULL_GUI_TREND_SUMMARY_E2E_OPEN",
+      "implementation": "Actual Mode A smoke test emitted a common parent analysis_run_id; comparison provenance projection tests passed. Full GUI Trend AI/Summary workflow still requires end-to-end run."
+    },
+    "P1-3": {
+      "status": "IMPLEMENTED_MODE_A_RUNTIME_AND_PROOF_CHAIN_TESTED_PENDING_FULL_ARTIFACT_SET",
+      "implementation": "Actual Mode A output emitted a deterministic 64-character calculation_hash; all five canonical proof artifacts carried the same hash in regression tests."
+    },
+    "P1-4": {
+      "status": "FAIL_CLOSED_BEHAVIOR_CONFIRMED",
+      "implementation": "Existing Comparison Gate preserves UNKNOWN and does not promote it to PASS; regression tests passed. Missing evidence remains missing."
+    },
+    "P1-5": {
+      "status": "OPEN_NOT_RUN",
+      "implementation": "Requires independent execution on Android/Pydroid3 device."
+    }
+  },
+  "implementation_log": {
+    "candidate_build_id": "FIS-54.0.0-BUILD-20261213-R1.4B2.9-SHADOW-CANDIDATE",
+    "parent_release": "FIS_R1_4B2_8_SHADOW_20261212",
+    "implemented_changes": [
+      {
+        "id": "B29-RUNID-01",
+        "files": [
+          "orchestrator.py",
+          "comparison_session.py"
+        ],
+        "description": "One analysis_run_id is assigned per portfolio analysis and projected to downstream Trend/Summary period artifacts only when source identity is explicit and consistent."
+      },
+      {
+        "id": "B29-CALCHASH-01",
+        "files": [
+          "orchestrator.py",
+          "proof_chain.py"
+        ],
+        "description": "Deterministic full SHA-256 calculation_hash based on build, config, schema, input hash, inflation, module versions and contract-version hash; carried by canonical proof artifacts."
+      },
+      {
+        "id": "B29-GUI-UNIT-01",
+        "files": [
+          "gui_core.py"
+        ],
+        "description": "GUI input labels now expose percent/ratio/price/monetary scale and a pre-run explicit unit confirmation is required when unit-bearing values are entered."
+      },
+      {
+        "id": "B29-GROWTH-01",
+        "files": [
+          "growth_quality_engine.py"
+        ],
+        "description": "Single observation no longer implies 0% or 100% persistence; confidence coverage uses observation counts up to the five-point contract."
+      },
+      {
+        "id": "B29-GATE-01",
+        "files": [
+          "comparison_session.py",
+          "analysis_summary.py"
+        ],
+        "description": "Existing fail-closed UNKNOWN behavior was retained and verified by regression tests; no UNKNOWN-to-PASS shortcut introduced."
+      }
+    ],
+    "not_changed": [
+      "config_version=54",
+      "fh_weight=0.20",
+      "lambda=0.25",
+      "production scoring weights",
+      "production thresholds",
+      "Trend AI and Business Trend final-score authority"
+    ],
+    "validation": {
+      "pytest_total": 340,
+      "pytest_passed": 340,
+      "compileall": "PASS",
+      "proof_chain_self_test": "PASS",
+      "new_b29_tests": 10,
+      "mode_a_runtime_smoke": "PASS",
+      "economic_oos": "NOT_RUN",
+      "android_pydroid3": "NOT_RUN",
+      "gui_manual_runtime": "NOT_RUN"
+    },
+    "closure_rule": "Code-level tests do not close P0 economic validation or device-only validation. Do not mark an item closed without its required evidence."
+  }
+}

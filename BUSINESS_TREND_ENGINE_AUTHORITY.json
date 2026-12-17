@@ -1,0 +1,63 @@
+{
+  "contract_id": "BUSINESS_TREND_ENGINE_AUTHORITY",
+  "version": "v1.2.0-B2.14-UNIT-NORMALIZED-JUMP-AWARE",
+  "status": "APPROVED_ACTIVE_DIAGNOSTIC",
+  "canonical_diagnostic_engine": {
+    "engine_id": "business_trend_score_v3_2",
+    "source_file": "business_trend_score_v3_2.py",
+    "compatibility_module": "business_trend_score_v3_2_experimental.py",
+    "engine_version": "v3.2.4-active-m-ordinal",
+    "integration_status": "ACTIVE_DIAGNOSTIC",
+    "score_authority": "DIAGNOSTIC_ONLY",
+    "final_score_influence": false,
+    "recommendation_influence": false,
+    "trend_adjustment": "ALWAYS_NULL",
+    "temporal_axis": "USER_DEFINED_M; M1..M999 ordinal; bare M standalone non-ordinal",
+    "window_policy": "last_5_clean_periods",
+    "groups": [
+      "operational_growth",
+      "profitability",
+      "cashflow",
+      "financial_strength"
+    ],
+    "missing_period_policy": "preserve_M_gaps_no_compression",
+    "minimum_history": "3 for engine score; 2 preliminary for temporal history",
+    "economic_validation": "NOT_VERIFIED; active diagnostic only"
+  },
+  "non_authoritative_engines": [
+    {
+      "engine_id": "gui_display.inline_bt_analyze",
+      "source_file": "gui_display.py",
+      "integration_status": "ACTIVE_COMPATIBILITY_DIAGNOSTIC",
+      "score_authority": "DIAGNOSTIC_ONLY",
+      "final_score_influence": false,
+      "note": "Legacy compatible display path; its score is not combined with v3.2."
+    },
+    {
+      "engine_id": "business_trend_score.py",
+      "integration_status": "LEGACY_STANDALONE_NOT_USED",
+      "score_authority": "NON_AUTHORITATIVE"
+    },
+    {
+      "engine_id": "business_trend_score_v3_2_experimental",
+      "integration_status": "COMPATIBILITY_SHIM_ONLY",
+      "score_authority": "NON_AUTHORITATIVE",
+      "note": "Implementation moved to business_trend_score_v3_2.py; historical import retained."
+    }
+  ],
+  "governance_decision": "R1 owner-authorized promotion: business_trend_score_v3_2 is the canonical active diagnostic trend engine. It produces trend_score/trend_signal for analysis outputs only; trend_adjustment remains null and final_score, stars, recommendation, risk and ranking remain unchanged. No calendar date, clock time, or fiscal-period-end field is required for M identity. B2.14 adds Field-Rule unit normalization, production and sales-volume latest-period growth members, true M-ordinal spacing, and separate recent-change/jump diagnostics; all remain DIAGNOSTIC_ONLY and do not alter final_score, stars, recommendation, risk, or ranking.",
+  "reopen_conditions": [
+    "Economic validation and walk-forward calibration before any score authority is considered.",
+    "Separate owner approval for any trend_adjustment or final_score influence.",
+    "Retain the M-axis, gap-preservation, duplicate and generic-M isolation tests.",
+    "CFO/revenue source authenticity and field semantics remain governed by their existing contracts."
+  ],
+  "engine_version": "v3.3.0-active-M-axis-unit-normalized-jump-aware",
+  "b214_diagnostics": {
+    "recent_jump_ratio_threshold": 3.0,
+    "materiality_source": "existing FAMILIES materiality registry",
+    "authority": "DIAGNOSTIC_ONLY",
+    "score_effect": false,
+    "m_axis_spacing": "preserve_actual_ordinal_gaps"
+  }
+}

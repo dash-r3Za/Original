@@ -1,0 +1,226 @@
+{
+  "schema_version": "FIS_B2_10_MASTER_BACKLOG/v1",
+  "release": "R1.4B2.10 Shadow Candidate",
+  "generated_at": "2026-12-13",
+  "authority": "SHADOW_ONLY",
+  "trading_validated": false,
+  "user_constraints": {
+    "gui_input_units_previously_approved": true,
+    "input_data_entry_approved": true,
+    "ratio_number_percent_contracts_preserved": true,
+    "do_not_reopen_data_entry_validation": true
+  },
+  "frozen_parameters": {
+    "config_version": 54,
+    "fh_weight": 0.2,
+    "lambda": 0.25,
+    "industry_production_weights_changed": false,
+    "thresholds_changed": false,
+    "trend_ai_direct_final_score_effect": false
+  },
+  "items": [
+    {
+      "id": "B210-01",
+      "title": "GUI input-unit review",
+      "priority": "P1",
+      "status": "ACCEPTED_NOT_REOPENED",
+      "disposition": "User confirmed all GUI input units were previously reviewed and approved. No GUI input-unit logic changed.",
+      "acceptance": "Preserve existing field contracts and display behavior."
+    },
+    {
+      "id": "B210-02",
+      "title": "Input data-entry validation",
+      "priority": "P1",
+      "status": "ACCEPTED_NOT_REOPENED",
+      "disposition": "User confirmed input data are correctly entered. No new data-entry validation layer or re-entry workflow added.",
+      "acceptance": "Do not reopen data-entry correctness unless a concrete contract violation is identified."
+    },
+    {
+      "id": "B210-03",
+      "title": "Ratio / number / percent unit contracts",
+      "priority": "P1",
+      "status": "PRESERVED_NO_CHANGE",
+      "disposition": "Existing unit contracts retained. No conversion or reinterpretation of ratio, number, or percent fields.",
+      "acceptance": "Regression tests preserve current unit semantics."
+    },
+    {
+      "id": "B210-04",
+      "title": "Unknown input-unit blocking guard",
+      "priority": "P1",
+      "status": "NOT_IMPLEMENTED_BY_USER_DIRECTION",
+      "disposition": "Not added because input units and data entry were explicitly accepted by the user.",
+      "acceptance": "Only revisit if a new field or contract is introduced."
+    },
+    {
+      "id": "B210-05",
+      "title": "Parent Run ID propagation",
+      "priority": "P1",
+      "status": "IMPLEMENTED_CODE_TESTED_END_TO_END_PENDING",
+      "disposition": "Parent and child run identity propagation implemented in orchestrator and comparison provenance projection. Replay confirms one parent run across 66 out_A outputs.",
+      "acceptance": "Regenerate B2.10 trend_ai and summary and verify parent IDs across all three artifact families."
+    },
+    {
+      "id": "B210-06",
+      "title": "Calculation Hash propagation",
+      "priority": "P1",
+      "status": "IMPLEMENTED_CODE_TESTED_END_TO_END_PENDING",
+      "disposition": "Calculation Hash is present in all 66 replayed out_A outputs; summary projection and final artifact audit now compare run IDs and hashes.",
+      "acceptance": "New trend_ai and summary must carry matching run ID and calculation hash for the same symbol/period."
+    },
+    {
+      "id": "B210-07",
+      "title": "Stale EXPECTED_BUILD_ID in output audit",
+      "priority": "P1",
+      "status": "IMPLEMENTED",
+      "disposition": "Updated expected build ID in patch23_output_integrity.py and final_artifact_audit.py; tests updated for current candidate build.",
+      "acceptance": "B2.10 outputs must not be classified as legacy solely because an audit constant is stale."
+    },
+    {
+      "id": "B210-08",
+      "title": "Kapshir out_A / Trend AI score mismatch",
+      "priority": "P1",
+      "status": "PARTIALLY_ADDRESSED_PENDING_REGENERATION",
+      "disposition": "Lineage checks now compare period, input hash, run ID and calculation hash. No score was forcibly overwritten. The V25 Trend AI snapshot must be regenerated from the same B2.10 parent run to close the 0.08 discrepancy.",
+      "acceptance": "Same symbol/period/input hash/run lineage must reproduce the same score within 0.01."
+    },
+    {
+      "id": "B210-09",
+      "title": "Nominal vs real growth-stability naming",
+      "priority": "P1",
+      "status": "IMPLEMENTED",
+      "disposition": "Removed the DerivedMetrics alias that mislabeled nominal growth consistency as real growth stability. Real stability now comes from RealGrowthEngine; nominal stability remains separately identified.",
+      "acceptance": "DerivedMetrics.real_growth_stability_score remains null unless an inflation-adjusted real series is supplied; RealGrowthEngine output remains diagnostic."
+    },
+    {
+      "id": "B210-10",
+      "title": "Separate stability from Growth module score",
+      "priority": "P1",
+      "status": "IMPLEMENTED_SHADOW",
+      "disposition": "GrowthQualityEngine score remains visible as a diagnostic but is no longer a weighted Growth module component. Nominal growth stability remains a separate RiskEngine/ConstraintEngine input.",
+      "acceptance": "No growth-quality component contribution in Growth score; trace must show diagnostic-only status."
+    },
+    {
+      "id": "B210-11",
+      "title": "One-layer negative-growth penalty on real monthly growth",
+      "priority": "P1",
+      "status": "IMPLEMENTED_SHADOW_REPLAYED",
+      "disposition": "Penalty reference changed to confirmed inflation-adjusted average-monthly real growth at 3m/5m. Provisional 9m is excluded from penalty and canonical real blend. Replay: 26/66 penalties applied; mean penalty rate 13.36%; 10/66 at or above 50%.",
+      "acceptance": "Penalty must use only eligible horizons, retain missing=null, and expose its reference source."
+    },
+    {
+      "id": "B210-12",
+      "title": "Growth sample-aware logic for 1-5 observations",
+      "priority": "P1",
+      "status": "IMPLEMENTED_TESTED",
+      "disposition": "B2.9 sample-aware engine retained; B2.10 tests cover sample behavior. V25 replay has 64 five-valid-observation series and two four-valid-observation series.",
+      "acceptance": "Unavailable observations are not converted to zero; only calculations requiring missing observations are skipped."
+    },
+    {
+      "id": "B210-13",
+      "title": "Growth outlier exclusion audit",
+      "priority": "P1",
+      "status": "OPEN_DIAGNOSTIC",
+      "disposition": "Outlier exclusions remain visible in growth trace; no unverified threshold or sample deletion policy was changed.",
+      "acceptance": "For each excluded observation, retain reason, source, effect on sample count and score delta."
+    },
+    {
+      "id": "B210-14",
+      "title": "Comparison Gate UNKNOWN axes",
+      "priority": "P1",
+      "status": "OPEN_FAIL_CLOSED",
+      "disposition": "weight_regime, industry_profile and value_integrity remain UNKNOWN in V25. Gate remains RESTRICTED; no UNKNOWN-to-PASS shortcut.",
+      "acceptance": "Each axis must be supported by evidence and independently pass before official ranking is enabled."
+    },
+    {
+      "id": "B210-15",
+      "title": "Industry weight audit and cross-industry comparison",
+      "priority": "P1",
+      "status": "PARTIALLY_IMPLEMENTED_SHADOW",
+      "disposition": "Added a single-source common-weight score and period-grouped global peer/selection ranking. Existing industry-specific production weights were not changed. Sensitivity audit: common weights vs industry final score shifts >=5 ranks for 11/64 M7 names; top-10 overlap 8/10.",
+      "acceptance": "Common-weight ranking remains diagnostic until comparison gate passes; industry priors require OOS validation before production changes."
+    },
+    {
+      "id": "B210-16",
+      "title": "Revalidate user-approved input data",
+      "priority": "P1",
+      "status": "NOT_REOPENED_BY_USER_DIRECTION",
+      "disposition": "No broad revalidation of input data was performed. Existing ratio/number/percent contracts and current range rules remain intact.",
+      "acceptance": "Do not alter input contracts without explicit approval."
+    },
+    {
+      "id": "B210-17",
+      "title": "Index comparison / alpha provenance",
+      "priority": "P0",
+      "status": "OPEN",
+      "disposition": "V25 still has no verified index alpha for 66/66 symbols. Price alignment and corporate-action provenance remain unresolved.",
+      "acceptance": "Matched period, adjusted price series, source IDs, retrieval times and verified alpha for each eligible symbol."
+    },
+    {
+      "id": "B210-18",
+      "title": "Gold comparison / alpha provenance",
+      "priority": "P0",
+      "status": "OPEN",
+      "disposition": "V25 still has no verified gold alpha for 66/66 symbols; 18 suspected price jumps and 48 split-evidence cases remain.",
+      "acceptance": "Verified gold price series, currency/unit, matched period, source provenance and corporate-action alignment."
+    },
+    {
+      "id": "B210-19",
+      "title": "Producer formulas for 1m/3m/5m/9m growth",
+      "priority": "P0",
+      "status": "PARTIALLY_VERIFIED",
+      "disposition": "V25 reconstruction supports 3m/5m as arithmetic average monthly rates. The 9m producer formula remains unconfirmed and is now excluded from decision-grade real-growth blend/penalty/recovery.",
+      "acceptance": "Producer source must confirm numerator, denominator, averaging convention, period sequence and unit for 9m before it is promoted."
+    },
+    {
+      "id": "B210-20",
+      "title": "Out-of-sample economic validation",
+      "priority": "P0",
+      "status": "OPEN",
+      "disposition": "No forward-return labels or independent OOS/WFA validation were present. Growth penalty and selection changes remain SHADOW-only.",
+      "acceptance": "Walk-forward/OOS validation with survivorship, look-ahead, transaction-cost and regime controls."
+    }
+  ],
+  "additional_open_findings": [
+    {
+      "id": "B210-A01",
+      "priority": "P1",
+      "status": "OPEN",
+      "title": "M3 base event vs input artifact",
+      "detail": "Trend direction is M3-sensitive for 26/60 assessable symbols. No evidence yet establishes whether M3 was a real market/reporting event or a source artifact."
+    },
+    {
+      "id": "B210-A02",
+      "priority": "P1",
+      "status": "OPEN",
+      "title": "Rank trajectory history",
+      "detail": "V25 rank_trajectory remains insufficient because persistent raw history is not enabled."
+    },
+    {
+      "id": "B210-A03",
+      "priority": "P1",
+      "status": "OPEN",
+      "title": "Recommendation vs DSM reconciliation",
+      "detail": "The prior CSV reported 13 mismatches; the current archive does not contain the DSM source needed to revalidate these cases."
+    },
+    {
+      "id": "B210-A04",
+      "priority": "P1",
+      "status": "OPEN_CONTRACT_REVIEW",
+      "title": "Extreme ICR values",
+      "detail": "The existing ratio contract has a max/range policy that can invalidate ICR values above 1000. This contract was not changed per user instruction. Bepeivand remains NO_VERDICT because required data sufficiency is not met; if values above 1000 are to be accepted, that requires an explicit contract decision."
+    },
+    {
+      "id": "B210-A05",
+      "priority": "P1",
+      "status": "NOT_PERFORMED",
+      "title": "Android/Pydroid3 acceptance",
+      "detail": "No on-device Android/Pydroid3 GUI lifecycle test was run in this environment."
+    }
+  ],
+  "release_gate": {
+    "shadow_only": true,
+    "trading_validated": false,
+    "official_cross_symbol_rank_enabled": false,
+    "comparison_gate_must_pass_all_axes": true
+  }
+}

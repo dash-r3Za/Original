@@ -1,0 +1,44 @@
+FIS R1.4B2.10 SHADOW CANDIDATE — TEST REPORT
+Date: 2026-12-13
+Build: FIS-54.0.0-BUILD-20261213-R1.4B2.10-SHADOW-CANDIDATE
+
+Automated regression suite:
+  Command: python RUN_FINAL_FULL_TESTS.py
+  Result: PASS
+  Tests: 353 passed
+
+Compilation:
+  Command: python -m compileall -q .
+  Result: PASS
+
+Final smoke and package preflight:
+  Command: python verify_final_device.py
+  FIS_FINAL_SHADOW_SMOKE: PASS
+  SYSTEM_PREFLIGHT: PASS
+  Manifest source-file hashes: PASS (324/324)
+  Manifest module versions: PASS (55/55)
+  M period identity: PASS
+  Frozen production weights/thresholds: unchanged
+  Release authority: SHADOW ONLY
+
+V25 shadow replay:
+  Input: خروجیv25.zip
+  Symbols: 66 out_A + 66 trend_ai
+  Replay results: 66
+  Period grouping: M7=64, M6=2
+  Parent Run ID count: 1
+  Calculation Hash count: 66
+  Selection scores/ranks: 64
+  Official selection-eligible: 0 (Comparison Gate remains restricted)
+
+Not performed / not claimed:
+  - Android/Pydroid3 on-device GUI acceptance
+  - Independent price/index/gold provenance validation
+  - Walk-Forward / out-of-sample economic validation
+  - Producer confirmation of the 9-month growth formula
+
+Release state:
+  SHADOW_ONLY=true
+  TRADING_VALIDATED=false
+  This test report establishes software regression and package consistency only;
+  it does not establish trading readiness or economic predictive validity.

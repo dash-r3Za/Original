@@ -1,0 +1,40 @@
+{
+  "schema": "FIS_FAIR_SCORING_CONTRACT/v1",
+  "release_id": "FIS-FAIR-SCORING-SHADOW-R1.2-20261207",
+  "authority": "SHADOW_ONLY_OWNER_APPROVAL_REQUIRED_FOR_PRODUCTION",
+  "parent_release_id": "FIS-FINAL-SHADOW-R1.1-20261207",
+  "purpose": "Ensure economically material factors have explicit, fair, auditable participation in score and decision without double counting or hiding critical risks.",
+  "invariants": {
+    "factor_owns_score_effect": true,
+    "flag_is_not_automatically_a_score_effect": true,
+    "one_economic_cause_one_governed_application": true,
+    "diagnostic_flag_has_zero_direct_score_effect": true,
+    "every_material_factor_requires_owner_and_path_to_score_or_documented_exclusion": true,
+    "positive_and_negative_evidence_both_supported": true,
+    "critical_risk_cannot_be_hidden_by_positive_factors": true,
+    "data_quality_is_not_company_performance": true,
+    "no_unjustified_effect_loss_through_aggregation": true,
+    "all_effect_changes_require_attribution": true,
+    "industry_and_regime_calibration_required": true,
+    "historical_point_in_time_and_M_axis_integrity_required": true
+  },
+  "required_lineage": ["Input", "DerivedMetric", "EconomicFactor", "FlagOrSignal", "Effect", "Module", "FinalScore", "Decision"],
+  "flag_roles": ["positive_signal", "negative_signal", "diagnostic", "constraint", "data_quality"],
+  "required_factor_fields": ["factor_id", "economic_cause_id", "owner", "direction", "input_dependencies", "formula_id", "threshold_ids", "effect_ids", "module_targets", "score_effect_status", "dedup_group", "calibration_status", "industry_awareness", "regime_awareness", "test_ids"],
+  "dividend_policy": {
+    "separate_reward_evidence_engine": true,
+    "dimensions": ["nominal_yield", "real_yield", "payout_quality", "cash_dividend_coverage", "dividend_stability", "financial_safety"],
+    "high_yield_alone_is_insufficient": true,
+    "payout_over_100_percent_is_not_automatic_failure": true,
+    "positive_score_requires_calibrated_peer_and_historical_evidence": true
+  },
+  "production_freeze": {
+    "scoring_formulas_changed": false,
+    "scoring_weights_changed": false,
+    "decision_thresholds_changed": false,
+    "trend_adjustment_in_final_score": false,
+    "historical_artifacts_overwritten": false,
+    "destructive_history_migration": false
+  },
+  "release_gates": ["complete_factor_flag_threshold_effect_inventory", "causal_path_coverage", "no_double_counting", "factor_sensitivity", "dilution_and_counterfactual_tests", "dividend_reward_validation", "industry_and_regime_validation", "walk_forward_validation", "Android_Pydroid3_acceptance", "owner_production_approval"]
+}
