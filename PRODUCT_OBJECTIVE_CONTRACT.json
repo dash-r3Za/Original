@@ -1,0 +1,281 @@
+{
+  "contract_id": "PRODUCT_OBJECTIVE",
+  "version": "v2.0.0",
+  "status": "ACTIVE_SIGNED",
+  "created_at": "2026-11-16",
+  "created_by": "authorized_representative",
+  "supersedes": "v1.0.0",
+  "authority_chain": {
+    "source": "FIS_OWNER_DECISION_RECORD_2026-11-16",
+    "decisions_referenced": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "B.1",
+      "B.3"
+    ],
+    "product_authority": "This contract defines expected behavior. Runtime evidence is required to prove execution."
+  },
+  "product_name": "FIS — Fundamental Intelligence System",
+  "product_class": "monthly_fundamental_intelligence_and_opportunity_selection",
+  "primary_objective": {
+    "statement": "Produce a monthly, deterministic, auditable, explainable fundamental assessment of stocks within a defined Universe, culminating in ranked investment opportunity evaluation with explicit quality, improvement, attractiveness, risk, and data-confidence signals.",
+    "scope": "multi_stock_monthly_fundamental_analysis",
+    "computational_unit": "single_stock",
+    "analysis_unit": "single_stock_in_industry_and_history_context",
+    "decision_unit": "set_of_stocks_in_common_universe",
+    "monitoring_unit": "fundamental_change_of_each_stock_M1_to_Mn",
+    "final_output_unit": "ranked_opportunity_evaluation",
+    "must_produce": [
+      "per_stock_fundamental_quality_score",
+      "per_stock_fundamental_improvement_score",
+      "per_stock_investment_attractiveness_score",
+      "per_stock_risk_profile",
+      "per_stock_data_confidence",
+      "universe_rank_with_snapshot_id",
+      "audit_trail_per_run",
+      "run_scoped_artifact"
+    ]
+  },
+  "three_core_scores": {
+    "note": "Conceptual definitions only. Implementation, weights, and formulas are NOT authorized under this contract.",
+    "fundamental_quality_score": {
+      "question_answered": "How fundamentally strong is this company in absolute terms?",
+      "conceptual_dimensions": [
+        "profitability",
+        "growth_quality",
+        "financial_health",
+        "business_consistency"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "validation_status": "NOT_VALIDATED",
+      "weight_authority": "FORBIDDEN_UNTIL_DESIGN_APPROVED"
+    },
+    "fundamental_improvement_score": {
+      "question_answered": "Is this company's fundamental quality improving or deteriorating over time?",
+      "conceptual_dimensions": [
+        "direction_of_change",
+        "magnitude_of_change",
+        "persistence_of_change",
+        "breadth_of_change"
+      ],
+      "requires_temporal_axis": "M1..Mn",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "validation_status": "NOT_VALIDATED",
+      "weight_authority": "FORBIDDEN_UNTIL_DESIGN_APPROVED"
+    },
+    "investment_attractiveness_score": {
+      "question_answered": "How attractive is this stock given quality, valuation, risk, and peer position?",
+      "conceptual_dimensions": [
+        "fundamental_quality",
+        "fundamental_improvement",
+        "valuation_relative_to_peers",
+        "valuation_relative_to_intrinsic",
+        "risk_adjusted_position",
+        "data_confidence"
+      ],
+      "distinction_from_quality": "A high-quality company can be unattractive if expensive. A medium-quality company can be attractive if improving fast and cheap.",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "validation_status": "NOT_VALIDATED",
+      "weight_authority": "FORBIDDEN_UNTIL_DESIGN_APPROVED"
+    },
+    "aggregation_policy": {
+      "merged_into_single_final_score": false,
+      "rationale": "Merging destroys decision information. Three scores remain distinct in output.",
+      "when_combined": "Only with explicit documented formula and separate validation."
+    }
+  },
+  "temporal_axis": {
+    "canonical_source": "MONTHLY_ORDINAL_PERIOD_CONTRACT.json",
+    "canonical_form": "M1..M999",
+    "period_identity": "actual_analysis_period",
+    "trend_window": "separate_from_period_identity",
+    "trend_significance": "analytical_property_NOT_period_identity",
+    "constraint": "No synthetic period identities from trend_significance."
+  },
+  "analysis_scope": {
+    "modules": [
+      "profitability",
+      "growth",
+      "valuation",
+      "financial_health",
+      "momentum"
+    ],
+    "primary_horizon": "monthly_fundamental",
+    "secondary_horizon": "fundamental_12m_forward",
+    "frequency": "monthly",
+    "input_type": "reported_financials_and_market_data"
+  },
+  "secondary_objectives": [
+    "Cross-symbol comparability within defined peer universe",
+    "Narrative explanation for human consumption",
+    "Runtime evidence for post-hoc audit",
+    "Historical reproducibility of every run"
+  ],
+  "non_goals": [
+    "NOT a trading system (no order generation)",
+    "NOT a portfolio constructor (no allocation optimization)",
+    "NOT a price predictor (no forecast of future returns)",
+    "NOT a real-time streaming system",
+    "NOT a machine learning model (deterministic rule-based scoring)",
+    "NOT a replacement for fundamental analyst judgment",
+    "NOT a guarantee of investment performance"
+  ],
+  "decision_scope": {
+    "output_type": "discrete_recommendation_with_grade_and_trust_level",
+    "recommendation_values": [
+      "strong_buy",
+      "buy",
+      "hold_cautious",
+      "hold",
+      "reduce",
+      "sell"
+    ],
+    "stars_range": [
+      0,
+      5
+    ],
+    "risk_levels": [
+      "low",
+      "medium",
+      "high",
+      "critical"
+    ],
+    "trust_levels": [
+      "full",
+      "provisional",
+      "blocked",
+      "unknown"
+    ],
+    "disclaimer_required": "Every output must carry data_confidence and trust_level alongside recommendation."
+  },
+  "data_integrity_requirements": {
+    "point_in_time_required": true,
+    "publication_date_required": true,
+    "revision_tracking_required": true,
+    "analysis_as_of_required": true,
+    "lookahead_prevention_required": true,
+    "period_identity_required": "per A-01b resolution",
+    "status": "SPECIFIED_NOT_YET_ENFORCED",
+    "enforcement_stage": "Stage 3 (Point-in-Time)"
+  },
+  "artifact_model": {
+    "type": "run_scoped_immutable",
+    "architecture": "pipeline_run_produces_artifact_with_run_id",
+    "consumers": [
+      "render",
+      "export",
+      "analysis_summary",
+      "trend_ai",
+      "comparison"
+    ],
+    "constraint": "Render and Export consume the SAME artifact. No silent divergence.",
+    "status": "SPECIFIED_NOT_YET_IMPLEMENTED",
+    "enforcement_stage": "Stage 2A (F-55 resolution)"
+  },
+  "governance": {
+    "product_authority": "FIS_OWNER_DECISION_RECORD_2026-11-16",
+    "contract_authority": "contract_registry.py + FIS_CANONICAL_FILE_REGISTRY.json",
+    "source_authority": "actual implementation (source code)",
+    "runtime_evidence": "runtime artifacts + run_id linkage",
+    "reference_types_note": "Per B.1: four reference types are distinct.",
+    "existing_files": {
+      "contract_registry": "contract_registry.py",
+      "proof_chain": "proof_chain.py",
+      "data_sufficiency_gate": "data_sufficiency.py",
+      "canonical_file_registry": "FIS_CANONICAL_FILE_REGISTRY.json"
+    },
+    "files_no_longer_referenced": {
+      "AUTHORITY_MATRIX.json": "was referenced in v1.0.0; not found in workspace; replaced by FIS_CANONICAL_FILE_REGISTRY.json",
+      "system_state.py": "was referenced in v1.0.0; not found in workspace; removed until verified"
+    }
+  },
+  "anti_goals_enforcement": {
+    "rule": "Any module implying trading, allocation, prediction, or guaranteed performance MUST be flagged as scope creep.",
+    "review_gate": "system_preflight.py",
+    "additional_rule_per_B3": "Recording a fix in any document does NOT constitute proof the fix was executed."
+  },
+  "honest_freeze_policy": {
+    "documentation_level": "ACTIVE",
+    "analysis_level": "ACTIVE",
+    "maintenance_level": "CASE_BY_CASE",
+    "behavioral_change": "FORBIDDEN_WITHOUT_OWNER_AUTHORIZATION",
+    "reference": "D-EXTRA-4 in FIS_OWNER_DECISION_RECORD_2026-11-16"
+  },
+  "compatibility": {
+    "backward_compatible_with": "v1.0.0 (concepts preserved; scope expanded)",
+    "breaking_changes_from_v1": [
+      "primary_scope changed from single_symbol to multi_stock",
+      "product_name normalized to Fundamental Intelligence System",
+      "must_produce expanded to include three scores",
+      "governance references updated to actual files"
+    ]
+  },
+  "implementation_gates": {
+    "score_weights": "FORBIDDEN_UNTIL_SEPARATE_DESIGN",
+    "score_engine_change": "FORBIDDEN_UNTIL_ROOT_CAUSE_AND_REGRESSION",
+    "recommendation_behavior_change": "FORBIDDEN_UNTIL_OWNER_AUTHORIZATION",
+    "history_store_activation": "REQUIRES_POINT_IN_TIME_AND_REPRODUCIBILITY_PASS",
+    "production_behavior_change": "REQUIRES_OWNER_AUTHORIZATION_PER_CHANGE"
+  },
+  "open_questions_deferred": {
+    "note": "Acknowledged but not resolved by this contract.",
+    "items": [
+      "Exact formula for each of the three scores",
+      "Whether scores combine into Investment_Attractiveness or remain orthogonal",
+      "Weight values (fh_weight, lambda) — currently frozen",
+      "Peer universe construction rules (deferred to MULTI_STOCK finalization)",
+      "Ranking methodology (deferred to Stage 8)"
+    ]
+  },
+  "contract_changelog": {
+    "v2.0.0": {
+      "date": "2026-11-16",
+      "authority": "FIS_OWNER_DECISION_RECORD_2026-11-16",
+      "changes": [
+        "primary_objective: multi_stock_monthly_fundamental_analysis",
+        "computational_unit clarified: single_stock (preserved)",
+        "must_produce: added three scores, universe_rank, audit_trail, run_scoped_artifact",
+        "product_name normalized: Fundamental Intelligence System",
+        "governance: replaced phantom references with actual files",
+        "temporal_axis: reference to MONTHLY_ORDINAL_PERIOD",
+        "data_integrity_requirements: added",
+        "artifact_model: added (run-scoped immutable)",
+        "honest_freeze_policy: three-level definition",
+        "implementation_gates: explicit forbidden actions",
+        "open_questions_deferred: added"
+      ],
+      "decisions_implemented": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "B.1",
+        "B.3",
+        "D-EXTRA-4"
+      ],
+      "signature_status": "SIGNED",
+      "signed_at": "2026-11-16T05:46:05.627148+00:00"
+    },
+    "v1.0.0": {
+      "date": "unknown",
+      "note": "Original version. Primary scope was single_symbol_deep_analysis."
+    }
+  },
+  "validation_status": {
+    "contract_syntax_valid": true,
+    "references_resolvable": true,
+    "owner_signature": "SIGNED",
+    "activation_gate": "SIGNED — v2.0.0 is now binding",
+    "interim_policy": "v2.0.0 is authoritative; v1.0.0 preserved in backup",
+    "signed_at": "2026-11-16T05:46:05.627148+00:00"
+  },
+  "signature": {
+    "signed_at": "2026-11-16T05:46:05.627148+00:00",
+    "signed_by": "authorized_representative",
+    "signed_authority": "FIS_OWNER_DECISION_RECORD_2026-11-16",
+    "signed_content_sha256_before_signature": "cc65d4dda6aeaf6c5777bee34b48d62eb00a7c1bce8fac5ca4f1561015dc6e17",
+    "signed_content_sha16_before_signature": "cc65d4dda6aeaf6c",
+    "signature_note": "Signature activates v2.0.0. Recorded SHA is of the content BEFORE this signature block was added.",
+    "veto_window_ends_at": "2026-11-23T00:00:00+00:00"
+  }
+}

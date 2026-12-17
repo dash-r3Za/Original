@@ -1,0 +1,87 @@
+{
+  "contract_id": "MONTHLY_ORDINAL_PERIOD",
+  "version": "v1.1.0",
+  "status": "APPROVED",
+  "created_at": "2026-12-12",
+  "created_by": "FIS_OWNER_APPROVED_REVISION",
+  "supersedes": "v1.0.0",
+  "revision_reason": "Owner decision: available M-labelled reports form the consecutive observed sequence for analysis; unexpected label jumps must not create artificial missing-period penalties.",
+  "purpose": "Define the canonical identity, ordering, and computational treatment of monthly M periods across FIS.",
+  "authority": "OWNER_APPROVED",
+  "temporal_axis": {
+    "identity": "M1..M999 are user-defined ordered reporting-period labels.",
+    "ordering": "Numeric order of M labels; never lexical order and never derived from analysis_date or report_generated_at.",
+    "computational_sequence": "After sorting by original M label, each available report is one consecutive observation. The computational x-axis is 0..n-1 for the available reports.",
+    "calendar_time": "M ordinal labels do not encode elapsed calendar-day duration. Calendar dates are metadata only.",
+    "definition": "M1..M999 are ordered user-defined reporting-period identities. Available reports are analyzed as a consecutive observed sequence after numeric ordering.",
+    "not_based_on": [
+      "analysis_execution_date",
+      "calendar_interval_between_recorded_dates",
+      "calendar_date_or_fiscal_period_end_as_a_prerequisite"
+    ],
+    "analysis_date_role": "metadata only; MUST NOT drive trend order or slope"
+  },
+  "missing_period_policy": {
+    "owner_expectation": "A whole M reporting period is not expected to be missing in normal inputs.",
+    "unexpected_label_jump": "If observed labels jump (for example M6,M7,M9,M10), keep all available reports, order by M, and treat them as consecutive observations (x=0,1,2,3). Do not insert synthetic rows, zeros, or missing slots.",
+    "penalty": "A label jump alone must not reduce trend continuity, coverage, trend slope, acceleration, business-trend temporal coverage, or relative-rank slope.",
+    "audit": "Preserve original M labels and expose any skipped labels as audit metadata only; do not describe them as missing data records or penalize them.",
+    "metric_missing": "A missing/invalid metric inside an available report remains missing for that metric. Do not replace it with zero and do not infer its value from adjacent periods.",
+    "actual_report_missing": "If an entire report is unexpectedly absent, apply the observed-sequence rule to available reports and preserve the original labels. Data sufficiency still depends on the number of available observations."
+  },
+  "five_period_input_window": {
+    "rule": "Fields with suffix _1.._5 represent the five latest available observations in chronological order, not the first five observations in the full history.",
+    "mapping": "_1 is the oldest observation within the latest-five window; _5 is the newest available observation.",
+    "example_9_periods": {
+      "_1": "M5",
+      "_2": "M6",
+      "_3": "M7",
+      "_4": "M8",
+      "_5": "M9"
+    },
+    "applies_to": [
+      "rev_growth_1..5",
+      "prod_growth_1..5",
+      "sales_vol_growth_1..5"
+    ],
+    "source": "Input fields supplied by the user/data source unless a separate producer contract explicitly defines a derived field."
+  },
+  "growth_horizon_fields": {
+    "fields": [
+      "revenue_growth_1m",
+      "revenue_growth_3m",
+      "revenue_growth_5m",
+      "revenue_growth_9m"
+    ],
+    "meaning": "Each field compares its recent N-month window with the immediately preceding N-month window, where N is 1,3,5,9 respectively.",
+    "not_equivalent_to": "A simple average of monthly growth rates or four consecutive monthly observations.",
+    "usage": "Use each valid field in its appropriate horizon-specific analyses. Do not treat the four overlapping horizons as a chronological series or infer temporal sign changes from their list order.",
+    "formula_status": "The exact aggregation and percentage denominator must be verified against the input producer/source contract before changing calculation formulas."
+  },
+  "period_integrity": {
+    "duplicates": "At most one active canonical record per (symbol, period_label). Duplicate labels remain invalid and must not be silently deduplicated in analysis.",
+    "order": "Input series must be strictly increasing by numeric M label; out-of-order input must be rejected or explicitly sorted by the canonical ingestion layer, never silently reinterpreted.",
+    "analysis_date": "Metadata only; MUST NOT drive period order, slope, acceleration, or trend windows."
+  },
+  "acceptance_criteria": [
+    "M6,M7,M9,M10 maps to computational x=[0,1,2,3] while preserving original labels.",
+    "An unexpected M label jump does not reduce continuity or create missing_periods.",
+    "Missing metric values remain null and do not become zero.",
+    "Five-period input fields map to the five latest available observations.",
+    "1m/3m/5m/9m horizons are used as independent horizon features, not a sequential time series.",
+    "Analysis date and report generation time do not affect calculations.",
+    "Duplicate or non-monotonic M identities remain invalid."
+  ],
+  "revision_policy": {
+    "previous_version_preserved": true,
+    "previous_version_file": "MONTHLY_ORDINAL_PERIOD_CONTRACT_v1.0.0_SUPERSEDED.json",
+    "new_version_hashed": true,
+    "revision_reason_required": true,
+    "historical_reproducibility_required": true
+  },
+  "generic_M_identity": {
+    "accepted": true,
+    "meaning": "valid standalone user-defined period identity with no ordinal position",
+    "may_mix_with_M1_M999": false
+  }
+}

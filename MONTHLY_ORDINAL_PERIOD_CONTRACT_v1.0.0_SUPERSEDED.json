@@ -1,0 +1,155 @@
+{
+  "contract_id": "MONTHLY_ORDINAL_PERIOD",
+  "version": "v1.0.0",
+  "status": "APPROVED",
+  "created_at": "2026-11-07",
+  "created_by": "app63_stage_0c",
+  "protocol": "PROJECT_PATCH_PROTOCOL_v3.6.md",
+  "roadmap_stage": "Stage 0 - reference and contract consolidation",
+  "purpose": "Codify the canonical temporal axis for all trend engines",
+  "related_findings_closed": [
+    "TR-21"
+  ],
+  "related_findings_addressed": [
+    "TR-22",
+    "TR-23",
+    "TR-24",
+    "TR-26",
+    "TR-27",
+    "TR-28"
+  ],
+  "temporal_axis": {
+    "definition": "User-defined M period identity. M1..M999 form the shared ordered monthly ordinal axis; bare M is a valid standalone non-ordinal identity.",
+    "not_based_on": [
+      "analysis_execution_date",
+      "calendar_interval_between_recorded_dates",
+      "calendar_date_or_fiscal_period_end_as_a_prerequisite"
+    ],
+    "analysis_date_role": "metadata only; MUST NOT drive trend order or slope"
+  },
+  "period_labels": {
+    "canonical_form": "Mn: letter M followed by decimal digits, no zero-padding",
+    "range": "1 to 999",
+    "numeric_sort_required": true,
+    "lexical_sort_forbidden": true,
+    "forbidden_prefixes": [
+      "W",
+      "O",
+      "H",
+      "Q",
+      "Y"
+    ],
+    "numeric_sort_examples": "M2 < M10 < M100 (not lexical order)"
+  },
+  "temporal_position": {
+    "formula": "x(Mn) = n - 1",
+    "examples": {
+      "M1": 0,
+      "M2": 1,
+      "M3": 2,
+      "M10": 9,
+      "M100": 99
+    }
+  },
+  "missing_periods": {
+    "rule": "Slot of missing period is preserved; later periods do NOT shift back",
+    "example": {
+      "available": [
+        "M1",
+        "M3",
+        "M4"
+      ],
+      "x_values_correct": [
+        0,
+        2,
+        3
+      ],
+      "x_values_wrong": [
+        0,
+        1,
+        2
+      ],
+      "why_wrong": "Compression artificially changes slope"
+    },
+    "compression_forbidden": true
+  },
+  "three_states_defined": {
+    "period_present_complete": "Report exists and all required metrics present",
+    "period_present_partial": "Report exists but one or more metrics missing",
+    "period_absent": "Whole report for that month is missing"
+  },
+  "three_states_must_differ": {
+    "rule": "Missing metric in a present report is NOT the same as missing report",
+    "consequence": "Coverage signals must differ between present_partial and absent",
+    "forbidden": "Collapsing present_partial and absent into one state"
+  },
+  "revision_policy": {
+    "previous_version_preserved": true,
+    "new_version_hashed": true,
+    "revision_reason_required": true,
+    "revision_date_required": true,
+    "only_approved_version_in_current_analysis": true,
+    "historical_reproducibility_required": true,
+    "note": "Superseded versions are never deleted; both remain reproducible"
+  },
+  "duplicate_handling": {
+    "rule": "Each (symbol, period_label) pair has at most one active canonical version",
+    "duplicate_detection_required": true,
+    "on_duplicate": "REFUSE analysis until resolved"
+  },
+  "analysis_date_role": {
+    "purpose": "not required for period identity; if present, metadata only and never used to define M order",
+    "allowed_uses": [
+      "audit trail",
+      "provenance",
+      "reproduction",
+      "freshness check"
+    ],
+    "forbidden_uses": [
+      "temporal axis",
+      "slope calculation",
+      "trend order",
+      "period deduplication"
+    ]
+  },
+  "applies_to": {
+    "trend_engine.py": true,
+    "business_trend_score.py": true,
+    "business_trend_score_v3_2_experimental.py": true,
+    "relative_trend_engine.py": true,
+    "history_store.py": true,
+    "period_semantics.py": true,
+    "gui_display.py::_bt_parse_period_index": true,
+    "gui_display.py::_period_sort_key": true,
+    "business_trend_score_v3_2.py": true
+  },
+  "acceptance_criteria": {
+    "all_engines_use_ordinal_axis": true,
+    "missing_slots_preserved": true,
+    "numeric_sort": true,
+    "three_states_distinguished": true,
+    "no_analysis_date_in_trend_calc": true,
+    "no_lexical_sort": true,
+    "bare_M_standalone_accepted": true,
+    "bare_M_not_mixed_with_M1_M999": true
+  },
+  "verification_status": {
+    "verified_by": "app97_stage6_integration (corrected by app100)",
+    "verified_at": "2026-11-07",
+    "note": "4/4 engines COMPLIANT with this contract. Verified engines: trend_engine.py (v1.5.8), relative_trend_engine.py (v1.5.2), history_store.py (v1.3.3), period_semantics.py (v1.0.0). business_trend_score.py is audited separately under BUSINESS_TREND_SCORING_CONTRACT.json per ADR-012. See _stage6_integration_report.json §contract_compliance.",
+    "verification_evidence": "_stage6_integration_report.json"
+  },
+  "reopen_conditions": [
+    "A new period prefix (beyond M) is added by owner decision",
+    "A new state (beyond the three) is defined by owner decision",
+    "A consumer requires a non-ordinal axis (requires owner approval)"
+  ],
+  "generic_M_identity": {
+    "accepted": true,
+    "meaning": "valid standalone user-defined period identity",
+    "ordinal": false,
+    "may_mix_with_M1_M999": false,
+    "trend_eligibility": "identity accepted; no ordinal slope/trend from generic M alone",
+    "forbidden_inference": "must not infer M= M0 or place it before M1"
+  }
+}

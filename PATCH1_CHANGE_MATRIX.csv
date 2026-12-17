@@ -1,0 +1,13 @@
+work_item,status,evidence,production_change
+R1.4-A1 version/provenance crosswalk,COMPLETED,FIS_R1_4A_FORENSIC_AUDIT_REPORT_FA.md + FORENSIC_AUDIT_EVIDENCE,NO
+R1.4-A2 FactorEvent applied_to_score telemetry,COMPLETED,contracts.py + pipeline.py + factor_event_telemetry_56.csv,NO
+R1.4-A2 RiskComponent Effect/Threshold lineage,COMPLETED,engines_part2.py + risk_components_56x7.csv,NO
+R1.4-A2 Policy rule/threshold trace,COMPLETED,engines_part1.py + pipeline.py,NO
+R1.4-A2 verifier structured/scalar normalization,COMPLETED,runtime_evidence_collector.py + test_r14a_score_lineage.py,NO
+R1.4-A3 56-symbol baseline/Patch1 equivalence,COMPLETED,score_equivalence_56.csv,NO
+R1.4-B1 negative-growth scenario comparison,COMPLETED,growth_penalty_scenarios_56.csv + growth_penalty_scenarios_summary.json,NO
+R1.4-B2 full threshold calibration,OPEN,Requires forward outcome labels and industry/regime walk-forward,NO
+R1.4-C dividend cash coverage and history,OPEN,Requires aligned cash-flow and M-history evidence,NO
+R1.4-D cross-module group ablation,OPEN,Requires full pipeline counterfactual suite,NO
+R1.4-E OOS walk-forward and industry fairness,OPEN,Requires future outcome dataset,NO
+Android/Pydroid3 device validation,OPEN,Device test not performed,NO

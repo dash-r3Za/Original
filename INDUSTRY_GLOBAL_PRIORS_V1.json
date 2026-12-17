@@ -1,0 +1,603 @@
+{
+  "schema_version": "industry_global_priors/v1",
+  "generated_at_utc": "2026-10-19T19:30:28.833323+00:00",
+  "status": "PROPOSED_NOT_VALIDATED",
+  "current_baseline": {
+    "profitability": 0.22,
+    "growth": 0.29,
+    "valuation": 0.21,
+    "financial_health": 0.2,
+    "momentum": 0.08
+  },
+  "proposed_weights": {
+    "CEMENT": {
+      "profitability": 0.22,
+      "growth": 0.15,
+      "valuation": 0.28,
+      "financial_health": 0.27,
+      "momentum": 0.08,
+      "evidence": {
+        "confidence": "MEDIUM",
+        "confidence_rationale": "Cement economics (cyclical, regional, CAPEX-heavy) are well-documented globally. Iran's cement exports to neighbors add FX sensitivity not typical of domestic peers.",
+        "global_mapping": "GICS 151020 (Construction Materials)",
+        "source_references": [
+          "Fama-French (1993, 2015): value/quality/size factor foundations",
+          "Asness-Frazzini-Pedersen (2013): Quality Minus Junk factor",
+          "MSCI Barra: general sector methodology (proprietary — used as direction only, not weights)",
+          "Damodaran industry datasets: profitability/leverage benchmarks",
+          "Standard industry economics: sector textbooks and case studies",
+          "Cement: construction cycle, regional pricing, energy-intensive"
+        ],
+        "economic_rationale": {
+          "profitability (0.22)": "Moderate — commodity margins",
+          "growth (0.15)": "Construction cycle drives growth; less stable than valuation",
+          "valuation (0.28)": "P/B and EV/EBITDA dominate; cyclical valuation matters most",
+          "financial_health (0.27)": "Debt coverage critical (CAPEX-heavy)",
+          "momentum (0.08)": "Cyclical but momentum secondary"
+        },
+        "limitations": [
+          "Iran cement exports to Iraq/Afghanistan add FX exposure",
+          "Energy subsidies affect cost base differently than global peers",
+          "0.28 valuation weight is expert opinion"
+        ]
+      },
+      "validation_status": "RESEARCH_DOCUMENTED"
+    },
+    "PHARMA": {
+      "profitability": 0.28,
+      "growth": 0.28,
+      "valuation": 0.18,
+      "financial_health": 0.21,
+      "momentum": 0.05,
+      "evidence": {
+        "confidence": "MEDIUM",
+        "confidence_rationale": "Developed-market pharma literature is rich (R&D, patents, quality-of-earnings). BUT Iran's pharma is generic-heavy with price controls — factor magnitudes differ substantially.",
+        "global_mapping": "GICS 3520 (Pharmaceuticals) — partial analogy",
+        "source_references": [
+          "Fama-French (1993, 2015): value/quality/size factor foundations",
+          "Asness-Frazzini-Pedersen (2013): Quality Minus Junk factor",
+          "MSCI Barra: general sector methodology (proprietary — used as direction only, not weights)",
+          "Damodaran industry datasets: profitability/leverage benchmarks",
+          "Standard industry economics: sector textbooks and case studies",
+          "Pharma economics: R&D intensity, patent cliffs, regulatory risk"
+        ],
+        "economic_rationale": {
+          "profitability (0.28)": "High R&D and margin quality central to developed pharma; less so for Iran generics",
+          "growth (0.28)": "Growth via new products; but Iran pricing controls cap upside",
+          "valuation (0.18)": "Lower weight — pharma valuations driven by R&D pipeline, not P/E",
+          "financial_health (0.21)": "Moderate — less debt-intensive than utilities",
+          "momentum (0.05)": "Long-cycle; momentum least informative"
+        },
+        "limitations": [
+          "Iran pharma is predominantly generics (low R&D)",
+          "Price controls cap growth and margin upside",
+          "International pharma weights don't transfer cleanly"
+        ]
+      },
+      "validation_status": "RESEARCH_DOCUMENTED"
+    },
+    "AGRICULTURE": {
+      "profitability": 0.25,
+      "growth": 0.22,
+      "valuation": 0.2,
+      "financial_health": 0.25,
+      "momentum": 0.08,
+      "evidence": {
+        "confidence": "LOW",
+        "confidence_rationale": "Iran agriculture is weather-exposed, water-constrained, and price-regulated. No clean international analog. Factor choice is educated guess.",
+        "global_mapping": "None clean — closer to GICS 3020 but poor fit",
+        "source_references": [
+          "Fama-French (1993, 2015): value/quality/size factor foundations",
+          "Asness-Frazzini-Pedersen (2013): Quality Minus Junk factor",
+          "MSCI Barra: general sector methodology (proprietary — used as direction only, not weights)",
+          "Damodaran industry datasets: profitability/leverage benchmarks",
+          "Standard industry economics: sector textbooks and case studies",
+          "Agriculture: seasonal, weather-exposed, subsidy-dependent"
+        ],
+        "economic_rationale": {
+          "profitability (0.25)": "Seasonal profits, high variance",
+          "growth (0.22)": "Weather/water-driven; low predictability",
+          "valuation (0.20)": "Less relevant than cashflow stability",
+          "financial_health (0.25)": "Subsidy-dependent; balance sheet matters",
+          "momentum (0.08)": "Secondary"
+        },
+        "limitations": [
+          "Water scarcity creates structural risk not modeled",
+          "Government subsidies and pricing distort economics",
+          "No clean international benchmark"
+        ]
+      },
+      "validation_status": "RESEARCH_DOCUMENTED"
+    },
+    "FOOD": {
+      "profitability": 0.28,
+      "growth": 0.18,
+      "valuation": 0.22,
+      "financial_health": 0.25,
+      "momentum": 0.07,
+      "evidence": {
+        "confidence": "MEDIUM",
+        "confidence_rationale": "Consumer staples literature applies. Iran's food sector has tariff protection and FX exposure on raw materials — distortion exists but factor direction still credible.",
+        "global_mapping": "GICS 3020 (Food, Beverage & Tobacco)",
+        "source_references": [
+          "Fama-French (1993, 2015): value/quality/size factor foundations",
+          "Asness-Frazzini-Pedersen (2013): Quality Minus Junk factor",
+          "MSCI Barra: general sector methodology (proprietary — used as direction only, not weights)",
+          "Damodaran industry datasets: profitability/leverage benchmarks",
+          "Standard industry economics: sector textbooks and case studies",
+          "Food: defensive, stable margins, consumer staples"
+        ],
+        "economic_rationale": {
+          "profitability (0.28)": "Margins stable across cycle; key differentiator",
+          "growth (0.18)": "Consumer demand stable, growth moderate",
+          "valuation (0.22)": "P/E primary for consumer staples",
+          "financial_health (0.25)": "Moderate-high — inventory/working capital",
+          "momentum (0.07)": "Low — defensive sector"
+        },
+        "limitations": [
+          "Iran food tariffs and FX affect raw material costs",
+          "Regulated pricing on some staples"
+        ]
+      },
+      "validation_status": "RESEARCH_DOCUMENTED"
+    },
+    "CHEMICALS": {
+      "profitability": 0.22,
+      "growth": 0.18,
+      "valuation": 0.3,
+      "financial_health": 0.22,
+      "momentum": 0.08,
+      "evidence": {
+        "confidence": "MEDIUM",
+        "confidence_rationale": "Similar to PETROCHEM but with more varied products (agrochemicals, detergents, etc.). Analogy is more diffuse.",
+        "global_mapping": "GICS 151010 (Chemicals)",
+        "source_references": [
+          "Fama-French (1993, 2015): value/quality/size factor foundations",
+          "Asness-Frazzini-Pedersen (2013): Quality Minus Junk factor",
+          "MSCI Barra: general sector methodology (proprietary — used as direction only, not weights)",
+          "Damodaran industry datasets: profitability/leverage benchmarks",
+          "Standard industry economics: sector textbooks and case studies",
+          "Chemicals: value-driven, cyclical, diversified products"
+        ],
+        "economic_rationale": {
+          "profitability (0.22)": "Moderate",
+          "growth (0.18)": "Moderate",
+          "valuation (0.30)": "Valuation dominated by commodity cycle",
+          "financial_health (0.22)": "Moderate",
+          "momentum (0.08)": "Secondary"
+        },
+        "limitations": [
+          "Iran chemicals sector heterogeneous; single weight may not fit all"
+        ]
+      },
+      "validation_status": "RESEARCH_DOCUMENTED"
+    },
+    "METALS": {
+      "profitability": 0.18,
+      "growth": 0.15,
+      "valuation": 0.35,
+      "financial_health": 0.22,
+      "momentum": 0.1,
+      "evidence": {
+        "confidence": "HIGH",
+        "confidence_rationale": "Global commodity pricing (LME/Shanghai) directly determines Iran metals economics. Factor direction is well-corroborated across multiple studies.",
+        "global_mapping": "GICS 151040 (Metals & Mining)",
+        "source_references": [
+          "Fama-French (1993, 2015): value/quality/size factor foundations",
+          "Asness-Frazzini-Pedersen (2013): Quality Minus Junk factor",
+          "MSCI Barra: general sector methodology (proprietary — used as direction only, not weights)",
+          "Damodaran industry datasets: profitability/leverage benchmarks",
+          "Standard industry economics: sector textbooks and case studies",
+          "Metals: commodity cycles, price-taker dynamics, LME pricing"
+        ],
+        "economic_rationale": {
+          "profitability (0.18)": "Commodity margins mean-revert; less differentiating",
+          "growth (0.15)": "Growth is FX/commodity driven; low persistence",
+          "valuation (0.35)": "Deep-cyclical; valuation across the cycle is primary",
+          "financial_health (0.22)": "Debt coverage matters for cyclical survival",
+          "momentum (0.10)": "Commodity momentum moderately informative"
+        },
+        "limitations": [
+          "Iran metals pricing partly determined by domestic controls",
+          "Sanctions affect export logistics and pricing",
+          "0.35 valuation weight reflects cyclical literature but not Iran-specific calibration"
+        ]
+      },
+      "validation_status": "RESEARCH_DOCUMENTED"
+    },
+    "OIL": {
+      "profitability": 0.22,
+      "growth": 0.12,
+      "valuation": 0.33,
+      "financial_health": 0.25,
+      "momentum": 0.08,
+      "evidence": {
+        "confidence": "HIGH",
+        "confidence_rationale": "Petroleum economics extensively documented. Iran's oil sector has sanctions constraints but factor structure matches global peers.",
+        "global_mapping": "GICS 101020 (Oil & Gas) — general analogy",
+        "source_references": [
+          "Fama-French (1993, 2015): value/quality/size factor foundations",
+          "Asness-Frazzini-Pedersen (2013): Quality Minus Junk factor",
+          "MSCI Barra: general sector methodology (proprietary — used as direction only, not weights)",
+          "Damodaran industry datasets: profitability/leverage benchmarks",
+          "Standard industry economics: sector textbooks and case studies",
+          "Oil & Gas: mature, dividend-heavy, CAPEX intensive"
+        ],
+        "economic_rationale": {
+          "profitability (0.22)": "Moderate — mature assets, dividend capacity",
+          "growth (0.12)": "Low — mature fields, limited growth",
+          "valuation (0.33)": "Dividend yield and EV/EBITDA dominate",
+          "financial_health (0.25)": "Moderate — balance sheet matters for CAPEX",
+          "momentum (0.08)": "Commodity momentum secondary to valuation"
+        },
+        "limitations": [
+          "Sanctions affect production, exports, and access to capital",
+          "Iran's refineries have lower complexity than global majors"
+        ]
+      },
+      "validation_status": "RESEARCH_DOCUMENTED"
+    },
+    "POWER": {
+      "profitability": 0.2,
+      "growth": 0.1,
+      "valuation": 0.22,
+      "financial_health": 0.38,
+      "momentum": 0.1,
+      "evidence": {
+        "confidence": "MEDIUM",
+        "confidence_rationale": "International utility literature is extensive, but Iran's subsidized energy pricing and CAPEX constraints differ structurally. Factor DIRECTION credible; MAGNITUDE not externally validated for Iran.",
+        "global_mapping": "GICS 5510 (Utilities) — general analogy only",
+        "source_references": [
+          "Fama-French (1993, 2015): value/quality/size factor foundations",
+          "Asness-Frazzini-Pedersen (2013): Quality Minus Junk factor",
+          "MSCI Barra: general sector methodology (proprietary — used as direction only, not weights)",
+          "Damodaran industry datasets: profitability/leverage benchmarks",
+          "Standard industry economics: sector textbooks and case studies",
+          "Utility sector: high leverage (60-80% debt/asset), stable margins, regulated returns"
+        ],
+        "economic_rationale": {
+          "financial_health (0.38)": "CAPEX-heavy; debt coverage is dominant risk factor",
+          "profitability (0.20)": "Margins stable and less differentiating across utilities",
+          "valuation (0.22)": "P/B is primary valuation for utilities (asset base matters)",
+          "growth (0.10)": "Regulated tariffs limit growth upside; low relevance",
+          "momentum (0.10)": "Lower-beta sector; momentum less informative"
+        },
+        "limitations": [
+          "Iran regulated tariffs distort profitability signals",
+          "Energy subsidies create CAPEX dynamics not seen in developed utilities",
+          "0.38 weight is expert opinion, not empirically calibrated for Iran"
+        ]
+      },
+      "validation_status": "RESEARCH_DOCUMENTED"
+    },
+    "IRON_ORE": {
+      "profitability": 0.18,
+      "growth": 0.15,
+      "valuation": 0.35,
+      "financial_health": 0.22,
+      "momentum": 0.1,
+      "evidence": {
+        "confidence": "HIGH",
+        "confidence_rationale": "Same as METALS — commodity pricing, cyclical economics, well-documented globally.",
+        "global_mapping": "GICS 151040 (Metals & Mining) — sub-sector",
+        "source_references": [
+          "Fama-French (1993, 2015): value/quality/size factor foundations",
+          "Asness-Frazzini-Pedersen (2013): Quality Minus Junk factor",
+          "MSCI Barra: general sector methodology (proprietary — used as direction only, not weights)",
+          "Damodaran industry datasets: profitability/leverage benchmarks",
+          "Standard industry economics: sector textbooks and case studies",
+          "Iron ore: commodity cycle, price-taker, global benchmarks"
+        ],
+        "economic_rationale": {
+          "profitability (0.18)": "Cyclical margins",
+          "growth (0.15)": "Low — commodity-driven",
+          "valuation (0.35)": "Valuation primary",
+          "financial_health (0.22)": "Moderate debt",
+          "momentum (0.10)": "Moderate"
+        },
+        "limitations": [
+          "Iran iron ore exports constrained by sanctions",
+          "Domestic steel industry demand affects pricing"
+        ]
+      },
+      "validation_status": "RESEARCH_DOCUMENTED"
+    },
+    "TILE": {
+      "profitability": 0.22,
+      "growth": 0.22,
+      "valuation": 0.23,
+      "financial_health": 0.25,
+      "momentum": 0.08,
+      "evidence": {
+        "confidence": "LOW",
+        "confidence_rationale": "Tile is construction-linked but Iran-specific (no direct international analog). Factor choice speculative.",
+        "global_mapping": "None clean — closest GICS 151020 but poor fit",
+        "source_references": [
+          "Fama-French (1993, 2015): value/quality/size factor foundations",
+          "Asness-Frazzini-Pedersen (2013): Quality Minus Junk factor",
+          "MSCI Barra: general sector methodology (proprietary — used as direction only, not weights)",
+          "Damodaran industry datasets: profitability/leverage benchmarks",
+          "Standard industry economics: sector textbooks and case studies",
+          "Construction materials: cycle-driven, regional pricing"
+        ],
+        "economic_rationale": {
+          "profitability (0.22)": "Construction cycle margins",
+          "growth (0.22)": "Construction cycle primary growth driver",
+          "valuation (0.23)": "P/B relevant",
+          "financial_health (0.25)": "Moderate debt",
+          "momentum (0.08)": "Secondary"
+        },
+        "limitations": [
+          "Highly fragmented sector",
+          "Construction cycle in Iran poorly measured",
+          "No clean international peer"
+        ]
+      },
+      "validation_status": "RESEARCH_DOCUMENTED"
+    },
+    "NONMETAL_PRODUCTS": {
+      "profitability": 0.22,
+      "growth": 0.2,
+      "valuation": 0.23,
+      "financial_health": 0.27,
+      "momentum": 0.08,
+      "evidence": {
+        "confidence": "LOW",
+        "confidence_rationale": "Heterogeneous bucket (plastics, rubber, cellulose). No single rationale captures all.",
+        "global_mapping": "None — heterogeneous",
+        "source_references": [
+          "Fama-French (1993, 2015): value/quality/size factor foundations",
+          "Asness-Frazzini-Pedersen (2013): Quality Minus Junk factor",
+          "MSCI Barra: general sector methodology (proprietary — used as direction only, not weights)",
+          "Damodaran industry datasets: profitability/leverage benchmarks",
+          "Standard industry economics: sector textbooks and case studies",
+          "Diversified building materials: CAPEX, working capital"
+        ],
+        "economic_rationale": {
+          "profitability (0.22)": "Moderate",
+          "growth (0.20)": "Mixed",
+          "valuation (0.23)": "Moderate",
+          "financial_health (0.27)": "Debt coverage important (CAPEX)",
+          "momentum (0.08)": "Secondary"
+        },
+        "limitations": [
+          "Too heterogeneous for a single weight vector",
+          "Consider splitting into sub-sectors in future"
+        ]
+      },
+      "validation_status": "RESEARCH_DOCUMENTED"
+    },
+    "SUGAR": {
+      "profitability": 0.25,
+      "growth": 0.15,
+      "valuation": 0.25,
+      "financial_health": 0.28,
+      "momentum": 0.07,
+      "evidence": {
+        "confidence": "LOW",
+        "confidence_rationale": "Sugar in Iran is price-regulated and subsidy-affected. No clean international analog applies.",
+        "global_mapping": "None clean — GICS 3020 food but poor fit",
+        "source_references": [
+          "Fama-French (1993, 2015): value/quality/size factor foundations",
+          "Asness-Frazzini-Pedersen (2013): Quality Minus Junk factor",
+          "MSCI Barra: general sector methodology (proprietary — used as direction only, not weights)",
+          "Damodaran industry datasets: profitability/leverage benchmarks",
+          "Standard industry economics: sector textbooks and case studies",
+          "Regulated commodity: stability, subsidy dependence"
+        ],
+        "economic_rationale": {
+          "profitability (0.25)": "Subsidy-driven margins",
+          "growth (0.15)": "Regulated pricing limits growth",
+          "valuation (0.25)": "Moderate",
+          "financial_health (0.28)": "High — stable but subsidy-dependent",
+          "momentum (0.07)": "Low — regulated"
+        },
+        "limitations": [
+          "Regulated pricing removes free-market dynamics",
+          "Subsidy dependence creates policy risk",
+          "No clean international benchmark"
+        ]
+      },
+      "validation_status": "RESEARCH_DOCUMENTED"
+    },
+    "PETROCHEM": {
+      "profitability": 0.22,
+      "growth": 0.18,
+      "valuation": 0.3,
+      "financial_health": 0.22,
+      "momentum": 0.08,
+      "evidence": {
+        "confidence": "MEDIUM",
+        "confidence_rationale": "Global commodity chemicals literature is rich. Iran's feedstock advantage (gas) creates lower cost base — factor magnitudes differ.",
+        "global_mapping": "GICS 151010 (Chemicals) — partial analogy",
+        "source_references": [
+          "Fama-French (1993, 2015): value/quality/size factor foundations",
+          "Asness-Frazzini-Pedersen (2013): Quality Minus Junk factor",
+          "MSCI Barra: general sector methodology (proprietary — used as direction only, not weights)",
+          "Damodaran industry datasets: profitability/leverage benchmarks",
+          "Standard industry economics: sector textbooks and case studies",
+          "Chemicals: commodity cycles, feedstock economics, export-oriented"
+        ],
+        "economic_rationale": {
+          "profitability (0.22)": "Moderate — feedstock advantage compresses margin differences",
+          "growth (0.18)": "Export volume growth possible but constrained by sanctions",
+          "valuation (0.30)": "Cyclical valuation primary",
+          "financial_health (0.22)": "Moderate debt",
+          "momentum (0.08)": "Secondary"
+        },
+        "limitations": [
+          "Iran feedstock subsidies alter cost base",
+          "Sanctions constrain exports and finance"
+        ]
+      },
+      "validation_status": "RESEARCH_DOCUMENTED"
+    },
+    "METAL_PRODUCTS": {
+      "profitability": 0.22,
+      "growth": 0.22,
+      "valuation": 0.22,
+      "financial_health": 0.26,
+      "momentum": 0.08,
+      "evidence": {
+        "confidence": "LOW",
+        "confidence_rationale": "Downstream metal manufacturing; margins depend on both raw material and end-market pricing. No clean analog.",
+        "global_mapping": "GICS 201060 (Industrial Machinery) — poor fit",
+        "source_references": [
+          "Fama-French (1993, 2015): value/quality/size factor foundations",
+          "Asness-Frazzini-Pedersen (2013): Quality Minus Junk factor",
+          "MSCI Barra: general sector methodology (proprietary — used as direction only, not weights)",
+          "Damodaran industry datasets: profitability/leverage benchmarks",
+          "Standard industry economics: sector textbooks and case studies",
+          "Manufacturing: margin-compression when input prices rise"
+        ],
+        "economic_rationale": {
+          "profitability (0.22)": "Margin compression risk",
+          "growth (0.22)": "End-market driven",
+          "valuation (0.22)": "Balanced",
+          "financial_health (0.26)": "Working capital matters",
+          "momentum (0.08)": "Secondary"
+        },
+        "limitations": [
+          "Iran manufacturing faces energy shortages and import barriers",
+          "No clean sector grouping"
+        ]
+      },
+      "validation_status": "RESEARCH_DOCUMENTED"
+    }
+  },
+  "rationale": {
+    "CEMENT": "Cyclical, regional, CAPEX-heavy. Valuation + debt coverage (capital-intensive).",
+    "PHARMA": "R&D, patent-protected, quality-of-earnings. Growth + profitability; momentum low (long cycles).",
+    "AGRICULTURE": "Seasonal, weather-exposed. Moderate on all axes; stability.",
+    "FOOD": "Consumer staples, defensive. Profitability + stability over growth.",
+    "CHEMICALS": "Commodity chemicals, value-driven, cyclical. Valuation + profitability.",
+    "METALS": "Deep cyclical, price-taker. Valuation dominates; growth FX/commodity-driven.",
+    "OIL": "Mature, dividend-heavy, CAPEX. Valuation + profitability; low growth.",
+    "POWER": "Utility, debt-heavy, regulated. Financial_health (debt, dividend) dominates. Lowest growth (regulated tariffs).",
+    "IRON_ORE": "Same as METALS — deep cyclical, commodity.",
+    "TILE": "Construction cycle, domestic. Balanced.",
+    "NONMETAL_PRODUCTS": "Diversified building materials. Debt coverage (CAPEX).",
+    "SUGAR": "Protected market, regulated. Stability + financial_health.",
+    "PETROCHEM": "Commodity chemicals, cyclical. Same profile family as CHEMICALS.",
+    "METAL_PRODUCTS": "Manufacturing, moderate cyclical. Balanced; slight profitability."
+  },
+  "sources_note": "EXPERT_INFORMED_PRIOR. NOT BARRA/MSCI exact weights (proprietary). Informed by factor literature: Fama-French (1993, 2015), AQR Quality Investing (Asness/Frazzini/Pedersen 2013), MSCI Barra general methodology, standard industry economics. Iran-specific adjustments: high inflation (nominal vs real), FX/sanctions, pricing controls on regulated industries. These literatures justify FACTOR CHOICE, not specific weights. Specific numbers are hypothesis, not calibration.",
+  "limitations": [
+    "Not backtested against realized returns",
+    "No per-industry IC computation",
+    "Assumes fh=+0.20 (current); if fh sign changes, weights need re-examination",
+    "Weights are EXPERT OPINION, not derived from data",
+    "Sensitivity shown is RAW_EVIDENCE, not final_score",
+    "final_score = raw_evidence + policy + risk_penalty + growth_recovery + booster",
+    "Effect on final_score likely LARGER than shown (raw_evidence is lower bound)",
+    "Applying weights requires IC/OOS validation, not just Spearman"
+  ],
+  "apply_via": "shrinkage",
+  "apply_mode": "shrinkage_blending",
+  "apply_mode_note": "PATCH-07: priors are blended with baseline via shrinkage (w_final = (1-lambda)*w_baseline + lambda*w_prior). At default lambda=0.25, final weights are 75% baseline + 25% prior. Final weights != proposed weights.",
+  "shrinkage_lambdas_tested": [
+    0.15,
+    0.25,
+    0.3,
+    0.5
+  ],
+  "apply_status": "APPLIED_UNVALIDATED",
+  "apply_note": "PATCH-07: status corrected from NOT_APPLIED to APPLIED_UNVALIDATED. Rationale: pipeline.py applies shrinkage by default (industry_shrinkage.enabled=true, lambda=0.25) via resolve_effective_weights(). Direct application as final weights is NOT done - blending is. IC/OOS validation still required for promotion to VALIDATED.",
+  "lambda_config": {
+    "allowed_values": [
+      0.0,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "description": "Three-level shrinkage ceiling for evidence-weighted industry weights.",
+    "derivation_schema": {
+      "source_quality": {
+        "weight": 0.4,
+        "scale": "ratio_0_1",
+        "note": "Quality of the global source (Damodaran / GICS match quality)."
+      },
+      "translation_to_iran": {
+        "weight": 0.3,
+        "scale": "ratio_0_1",
+        "note": "How reliably the global evidence transfers to Iran."
+      },
+      "coefficient_uncertainty": {
+        "weight": 0.2,
+        "scale": "ratio_0_1",
+        "note": "Inverse of coefficient uncertainty in the sourced estimates."
+      },
+      "independent_evidence": {
+        "weight": 0.1,
+        "scale": "ratio_0_1",
+        "note": "Presence of independent corroborating studies."
+      }
+    },
+    "ceiling_rationale": "Three discrete levels chosen to reduce search space and prevent over-fitting per-industry. 0.0 = pure baseline fallback.",
+    "lambda_derivation_required": true,
+    "lambda_test_coverage": {
+      "tested": [0.15, 0.25, 0.3, 0.5],
+      "allowed": [0.0, 0.25, 0.5, 1.0],
+      "intersection": [0.25, 0.5],
+      "tested_but_not_allowed": [0.15, 0.3],
+      "allowed_but_not_tested": [0.0, 1.0],
+      "note": "PATCH-07: tested is the historical research list (what was evaluated); allowed is the runtime contract (what config can accept). 0.15 and 0.3 were research experiments not usable via config. 0.0 and 1.0 are valid config values but not empirically tested. 0.25 is the default and is both tested and allowed."
+    }
+  },
+  "industry_coverage": {
+    "in_data": [
+      "AGRICULTURE",
+      "CEMENT",
+      "CHEMICALS",
+      "FOOD",
+      "IRON_ORE",
+      "METALS",
+      "METAL_PRODUCTS",
+      "NONMETAL_PRODUCTS",
+      "OIL",
+      "PETROCHEM",
+      "PHARMA",
+      "POWER",
+      "SUGAR",
+      "TILE"
+    ],
+    "in_proposal": [
+      "AGRICULTURE",
+      "CEMENT",
+      "CHEMICALS",
+      "FOOD",
+      "IRON_ORE",
+      "METALS",
+      "METAL_PRODUCTS",
+      "NONMETAL_PRODUCTS",
+      "OIL",
+      "PETROCHEM",
+      "PHARMA",
+      "POWER",
+      "SUGAR",
+      "TILE"
+    ],
+    "covered": [
+      "AGRICULTURE",
+      "CEMENT",
+      "CHEMICALS",
+      "FOOD",
+      "IRON_ORE",
+      "METALS",
+      "METAL_PRODUCTS",
+      "NONMETAL_PRODUCTS",
+      "OIL",
+      "PETROCHEM",
+      "PHARMA",
+      "POWER",
+      "SUGAR",
+      "TILE"
+    ],
+    "missing_in_proposal": [],
+    "unused_in_proposal": []
+  },
+  "research_documentation_version": "v1",
+  "research_documentation_date": "2026-10-23",
+  "research_documentation_scope": "All 14 industries in proposed_weights",
+  "research_documentation_note": "Confidence rubric: HIGH=commodity/global price benchmark applies, MEDIUM=analog with Iran distortions, LOW=Iran-specific no clean analog. Sources are literature categories (Fama-French, AQR, Damodaran, etc.) that justify FACTOR CHOICE, not specific weight values. Specific numbers remain expert opinion and are UNVALIDATED."
+}

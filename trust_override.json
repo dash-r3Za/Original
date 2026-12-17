@@ -1,0 +1,38 @@
+{
+  "_schema": "trust_override/v1",
+  "_purpose": "Manual override for price-integrity trust_status. Symbols listed in `verified_symbols` bypass automatic detection and are treated as VERIFIED for ranking.",
+  "_reference": "ADR-026 / price_integrity_trust_model.eligible_for_ranking_override / FIS_RETURN_COMPARISON_CONTRACT.json v1.4.0",
+  "_how_to_use": [
+    "Add symbol name (uppercase) to `verified_symbols` list.",
+    "Add reason in `reason_per_symbol` (required for audit).",
+    "Restart GUI for changes to take effect.",
+    "Run 'بازسازی آلفا' button to regenerate index file.",
+    "Verify with 'کپی تک' that trust_status_v2 becomes VERIFIED."
+  ],
+  "_current_suspected_symbols_pending_review": [
+    "TELISE",
+    "KEPARS",
+    "SESHARGH"
+  ],
+  "_note_for_current_pending": "These three symbols are SUSPECTED due to price jumps that may be real splits. Owner should verify via codal.ir before adding them to `verified_symbols`.",
+  "verified_symbols": [],
+  "reason_per_symbol": {},
+  "_example_entries": [
+    {
+      "symbol": "EXAMPLE1",
+      "reason": "Codal reviewed 2026-11-10: 10:1 split confirmed; adjusted prices verified",
+      "evidence_url": "https://codal.ir/...",
+      "reviewed_at": "2026-11-10T12:00:00Z",
+      "reviewer": "owner",
+      "original_trust_status": "SUSPECTED"
+    },
+    {
+      "symbol": "EXAMPLE2",
+      "reason": "Bourse24 news 2026-11-10 confirms real 3x move after contract win",
+      "evidence_url": "https://...",
+      "reviewed_at": "2026-11-10T13:00:00Z",
+      "reviewer": "owner",
+      "original_trust_status": "SUSPECTED"
+    }
+  ]
+}

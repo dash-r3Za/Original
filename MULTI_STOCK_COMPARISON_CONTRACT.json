@@ -1,0 +1,367 @@
+{
+  "contract_id": "MULTI_STOCK_COMPARISON",
+  "version": "v0.1-DRAFT",
+  "status": "DRAFT_PENDING_OWNER_APPROVAL",
+  "created_at": "2026-11-07",
+  "created_by": "app1_stage0_contract.py v1.0.0",
+  "protocol": "PROJECT_PATCH_PROTOCOL_v3.6.md",
+  "roadmap_ref": "FIS Multi-Stock Comparison Audit & Remediation v1.0",
+  "scope": "Multi-Stock Comparison subsystem: peer_engine, comparison_session, score_selection_engine, trajectory, benchmark, decision integration, GUI",
+  "not_in_scope": [
+    "single-stock scoring pipeline internals",
+    "TRADING_VALIDATED flag",
+    "fh_weight and lambda values",
+    "FIS_RETURN_COMPARISON_CONTRACT.json content (v1.3.0 APPROVED, independent)"
+  ],
+  "sections": {
+    "frozen_constraints": {
+      "fh_weight": {
+        "value": "+0.20",
+        "status": "FROZEN_DECIDED_BY_OWNER",
+        "note": "freeze applies to weight VALUE only; rank policy with incomplete data (D1) is separate"
+      },
+      "lambda": {
+        "value": 0.25,
+        "status": "APPLIED_UNVALIDATED"
+      },
+      "TRADING_VALIDATED": {
+        "value": false
+      },
+      "HONEST_FREEZE": {
+        "value": "active"
+      }
+    },
+    "reference_contracts": {
+      "FIS_RETURN_COMPARISON_CONTRACT.json": {
+        "version": "1.3.0",
+        "status": "APPROVED",
+        "relationship": "independent, NOT modified by this contract"
+      },
+      "ADR-001": {
+        "topic": "Analytical decision support",
+        "status": "active"
+      },
+      "ADR-002": {
+        "topic": "Period label Mnn canonical",
+        "status": "active",
+        "verified": "TEST_MNN_RESULTS 20/20"
+      }
+    },
+    "mc_axes_mapping": {
+      "MC-00-01": {
+        "topic_fa": "تعریف مقایسه",
+        "status": "MAPPED",
+        "evidence": [
+          "ADR-001",
+          "F-127a",
+          "F-127b",
+          "F-127l"
+        ]
+      },
+      "MC-00-02": {
+        "topic_fa": "هویت نماد",
+        "status": "PARTIAL",
+        "evidence": [
+          "F-181",
+          "F-176"
+        ]
+      },
+      "MC-00-03": {
+        "topic_fa": "محور زمانی",
+        "status": "CLOSED",
+        "evidence": [
+          "ADR-002",
+          "F-176",
+          "F-179"
+        ]
+      },
+      "MC-00-04": {
+        "topic_fa": "نسخه داده",
+        "status": "CLOSED",
+        "evidence": [
+          "F-140",
+          "F-141"
+        ]
+      },
+      "MC-00-05": {
+        "topic_fa": "Split",
+        "status": "CLOSED",
+        "evidence": [
+          "D-04",
+          "D-05",
+          "F-160",
+          "F-173"
+        ]
+      },
+      "MC-00-06": {
+        "topic_fa": "صنعت",
+        "status": "CLOSED",
+        "evidence": [
+          "P1-FIND-011",
+          "O-63",
+          "F-151"
+        ]
+      },
+      "MC-00-07": {
+        "topic_fa": "جامعه آماری",
+        "status": "PARTIAL",
+        "evidence": [
+          "F-127a"
+        ]
+      },
+      "MC-00-08": {
+        "topic_fa": "وزن‌دهی",
+        "status": "FROZEN",
+        "evidence": [
+          "fh=+0.20",
+          "lambda=0.25",
+          "U-01"
+        ]
+      },
+      "MC-00-09": {
+        "topic_fa": "واحدها",
+        "status": "CLOSED",
+        "evidence": [
+          "D-07",
+          "SS-01"
+        ]
+      },
+      "MC-01": {
+        "topic_fa": "ورودی و کیفیت داده",
+        "axis_count": 12,
+        "status": "PARTIAL",
+        "prior_findings": [
+          "F-160..F-166",
+          "F-124",
+          "N-3",
+          "N-4"
+        ],
+        "stage_1_required": true
+      },
+      "MC-02": {
+        "topic_fa": "Comparison Session",
+        "axis_count": 12,
+        "status": "PARTIAL",
+        "prior_findings": [
+          "F-140",
+          "F-176",
+          "F-179",
+          "N-1",
+          "N-2",
+          "N-5"
+        ],
+        "stage_1_required": true
+      },
+      "MC-03": {
+        "topic_fa": "Peer Engine",
+        "axis_count": 12,
+        "status": "PARTIAL",
+        "prior_findings": [
+          "F-127a",
+          "N-1",
+          "N-2",
+          "N-3",
+          "N-4",
+          "N-5",
+          "N-6"
+        ],
+        "stage_1_required": true
+      },
+      "MC-04": {
+        "topic_fa": "Selection Engine",
+        "axis_count": 10,
+        "status": "PARTIAL",
+        "prior_findings": [
+          "SS-01"
+        ],
+        "stage_1_required": true
+      },
+      "MC-05": {
+        "topic_fa": "روند رتبه تاریخی",
+        "axis_count": 12,
+        "status": "PARTIAL",
+        "prior_findings": [
+          "relative_trend_engine (multiple impls)"
+        ],
+        "stage_1_required": true
+      },
+      "MC-06": {
+        "topic_fa": "شاخص و طلا",
+        "axis_count": 12,
+        "status": "PARTIAL",
+        "prior_findings": [
+          "D-04",
+          "D-05",
+          "D-06",
+          "F-126a",
+          "F-126b"
+        ],
+        "stage_1_required": true
+      },
+      "MC-07": {
+        "topic_fa": "Decision integration",
+        "axis_count": 12,
+        "status": "PARTIAL",
+        "prior_findings": [
+          "A-09",
+          "F-127l",
+          "F-155"
+        ],
+        "stage_1_required": true
+      },
+      "MC-08": {
+        "topic_fa": "GUI display",
+        "axis_count": 14,
+        "status": "PARTIAL",
+        "prior_findings": [
+          "F-127b",
+          "F-127l"
+        ],
+        "stage_1_required": true
+      },
+      "MC-09": {
+        "topic_fa": "End-to-End",
+        "axis_count": 18,
+        "status": "NOT_YET_RUN",
+        "stage_1_required": true
+      }
+    },
+    "d1_to_d12_decisions": {
+      "note": "D1-D12 are Multi-Stock design decisions. Owner corrections applied (2026-11-07).",
+      "D1": {
+        "topic_fa": "رتبه رسمی با داده ناقص",
+        "status": "OPEN_DECISION",
+        "owner_correction": "fh_weight FROZEN != rank policy FROZEN"
+      },
+      "D2": {
+        "topic_fa": "نماد تکراری",
+        "status": "OPEN_DECISION",
+        "evidence": "X-03 registered in LOG, no final decision"
+      },
+      "D3": {
+        "topic_fa": "NaN/Infinity",
+        "status": "OPEN_DECISION",
+        "owner_correction": "SS-01 covers SelectionEngine WEIGHTS only; PeerEngine extraction values (N-3/N-4) are separate"
+      },
+      "D4": {
+        "topic_fa": "رتبه با دوره متفاوت",
+        "status": "FROZEN_AS_P2",
+        "evidence": "F-127a STRUCTURAL_CONCERN, deferred",
+        "reopen_if": "symbol count > 8 OR score gap > 5"
+      },
+      "D5": {
+        "topic_fa": "Selection با ابعاد ناقص",
+        "status": "OPEN_DECISION",
+        "owner_correction": "SS-01 does not solve dimension completeness"
+      },
+      "D6": {
+        "topic_fa": "تغییر جامعه",
+        "status": "PARTIAL_FROZEN",
+        "owner_correction": "F-127a does not cover full universe churn"
+      },
+      "D7": {
+        "topic_fa": "تغییر وزن",
+        "status": "FROZEN_WEIGHTS",
+        "owner_correction": "fh and lambda FROZEN; weight-regime DETECTION not covered"
+      },
+      "D8": {
+        "topic_fa": "تغییر صنعت",
+        "status": "PARTIAL",
+        "owner_correction": "F-151 covers RUBBER fallback only; general industry change is separate"
+      },
+      "D9": {
+        "topic_fa": "Split مشکوک",
+        "status": "CLOSED_AS_D04_POLICY",
+        "owner_correction": "D-04 = FLAGGED_AND_INCLUDED, not full exclusion"
+      },
+      "D10": {
+        "topic_fa": "رتبه Peer در تصمیم",
+        "status": "CLOSED_AS_F127l",
+        "owner_correction": "F-127l FIXED; new paths require new evidence"
+      },
+      "D11": {
+        "topic_fa": "صنعت با Shrinkage",
+        "status": "PARTIAL",
+        "owner_correction": "F-173 PARTIAL; threshold unification is separate owner decision"
+      },
+      "D12": {
+        "topic_fa": "طلا و شاخص",
+        "status": "PARTIALLY_CLOSED",
+        "owner_correction": "F-126a/b, D-04, D-05, D-06 have independent scopes; full validity not yet proven"
+      }
+    },
+    "n1_to_n6_candidates": {
+      "status_legend": {
+        "UNVERIFIED_CANDIDATE": "static observation, no runtime evidence",
+        "STRUCTURAL_CONCERN": "runtime possible but not manifested",
+        "CONFIRMED": "runtime manifested with evidence"
+      },
+      "N-1": {
+        "title": "CRITICAL_AXES only semantic_schema",
+        "file": "comparison_session.py",
+        "status": "UNVERIFIED_CANDIDATE",
+        "severity_candidate": "P1",
+        "action": "register only"
+      },
+      "N-2": {
+        "title": "extract_industry source divergence (3 vs 1)",
+        "file": [
+          "peer_engine.py",
+          "comparison_session.py"
+        ],
+        "status": "UNVERIFIED_CANDIDATE",
+        "severity_candidate": "P1"
+      },
+      "N-3": {
+        "title": "peer_engine._extract_modules accepts NaN/Inf/Bool",
+        "file": "peer_engine.py",
+        "status": "UNVERIFIED_CANDIDATE",
+        "severity_candidate": "P1"
+      },
+      "N-4": {
+        "title": "peer_engine._extract_risk accepts NaN/Inf/Bool",
+        "file": "peer_engine.py",
+        "status": "UNVERIFIED_CANDIDATE",
+        "severity_candidate": "P2"
+      },
+      "N-5": {
+        "title": "extract_industry scan order divergence",
+        "file": [
+          "peer_engine.py",
+          "comparison_session.py"
+        ],
+        "status": "UNVERIFIED_CANDIDATE",
+        "severity_candidate": "P2"
+      },
+      "N-6": {
+        "title": "industry_source not distinguished in peer grouping",
+        "file": "peer_engine.py",
+        "status": "UNVERIFIED_CANDIDATE",
+        "severity_candidate": "P1_CANDIDATE",
+        "owner_correction": "NOT P0; must be runtime-tested first (L-AE)",
+        "diagnostic_script": "app2_verify.py",
+        "not_yet_registered_in_LOG": true
+      }
+    },
+    "blocked_by": {
+      "PHASE_REGISTRY.md": "not in current ZIP; needed for official phase numbering",
+      "PHASE_REGISTRY.json": "same",
+      "FIS_MEMORY.md": "content not visible in session; L-BA update deferred to owner"
+    },
+    "stage_0_deliverables_checklist": {
+      "contract_draft": "COMPLETE (this file)",
+      "mc_mapping_table": "COMPLETE (sections.mc_axes_mapping)",
+      "d12_table": "COMPLETE (sections.d1_to_d12_decisions)",
+      "n6_table": "COMPLETE (sections.n1_to_n6_candidates)",
+      "n6_diagnostic_script": "app2_verify.py (separate delivery)",
+      "n6_test_report": "PENDING (after app2_verify.py runs)",
+      "blocked_by_list": "COMPLETE (sections.blocked_by)"
+    },
+    "self_validation": {
+      "no_product_file_modified": true,
+      "no_weight_modified": true,
+      "no_threshold_modified": true,
+      "sha_guard": "app1.py captures SHA before/after"
+    }
+  }
+}
