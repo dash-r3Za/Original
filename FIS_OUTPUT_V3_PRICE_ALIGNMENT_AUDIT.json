@@ -1,0 +1,421 @@
+{
+  "schema_version": "comparison_price_alignment_audit/v1",
+  "generated_at_utc": "2026-11-26T10:51:42.610859+00:00",
+  "generator": "comparison_price_alignment.build_price_alignment_audit",
+  "tolerance_ratio": 0.005,
+  "trend_ai_files_considered": 13,
+  "summary": {
+    "ALIGNED": 10,
+    "MISMATCH": 2,
+    "PARTIAL": 0,
+    "AMBIGUOUS": 0,
+    "NO_OVERLAP": 1
+  },
+  "per_symbol": [
+    {
+      "symbol": "CHODAN",
+      "status": "ALIGNED",
+      "source_file": "/mnt/data/work_fis/outv3_final/chodan_trend_ai.json",
+      "trend_generated_at": "2026-11-26T13:12:47.876355",
+      "matched_periods": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "mismatches": [],
+      "mismatch_periods": [],
+      "trend_only_periods": [],
+      "panel_only_periods": [],
+      "cross_period_price_matches": [],
+      "duplicate_trend_periods": [],
+      "duplicate_panel_periods": [],
+      "tolerance_ratio": 0.005
+    },
+    {
+      "symbol": "FAMA",
+      "status": "ALIGNED",
+      "source_file": "/mnt/data/work_fis/outv3_final/fama_trend_ai.json",
+      "trend_generated_at": "2026-11-26T13:32:21.888133",
+      "matched_periods": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "mismatches": [],
+      "mismatch_periods": [],
+      "trend_only_periods": [],
+      "panel_only_periods": [],
+      "cross_period_price_matches": [],
+      "duplicate_trend_periods": [],
+      "duplicate_panel_periods": [],
+      "tolerance_ratio": 0.005
+    },
+    {
+      "symbol": "GAZVIN",
+      "status": "MISMATCH",
+      "source_file": "/mnt/data/work_fis/outv3_final/gazvin_trend_ai.json",
+      "trend_generated_at": "2026-11-26T13:33:01.631315",
+      "matched_periods": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "mismatches": [
+        {
+          "period": "M2",
+          "trend_price": 10310.0,
+          "panel_price": 9890.0,
+          "relative_difference": 0.04246714
+        },
+        {
+          "period": "M3",
+          "trend_price": 13530.0,
+          "panel_price": 10310.0,
+          "relative_difference": 0.31231814
+        },
+        {
+          "period": "M4",
+          "trend_price": 12600.0,
+          "panel_price": 13530.0,
+          "relative_difference": 0.06873614
+        },
+        {
+          "period": "M5",
+          "trend_price": 12810.0,
+          "panel_price": 12600.0,
+          "relative_difference": 0.01666667
+        }
+      ],
+      "mismatch_periods": [
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "trend_only_periods": [],
+      "panel_only_periods": [],
+      "cross_period_price_matches": [
+        {
+          "trend_period": "M1",
+          "panel_period": "M2",
+          "price": 9890.0,
+          "relative_difference": 0.0
+        },
+        {
+          "trend_period": "M2",
+          "panel_period": "M3",
+          "price": 10310.0,
+          "relative_difference": 0.0
+        },
+        {
+          "trend_period": "M3",
+          "panel_period": "M4",
+          "price": 13530.0,
+          "relative_difference": 0.0
+        },
+        {
+          "trend_period": "M4",
+          "panel_period": "M5",
+          "price": 12600.0,
+          "relative_difference": 0.0
+        }
+      ],
+      "duplicate_trend_periods": [],
+      "duplicate_panel_periods": [],
+      "tolerance_ratio": 0.005
+    },
+    {
+      "symbol": "GESFAHA",
+      "status": "NO_OVERLAP",
+      "source_file": "/mnt/data/work_fis/outv3_final/gesfaha_trend_ai.json",
+      "trend_generated_at": "2026-11-26T13:32:45.605283",
+      "matched_periods": [],
+      "mismatches": [],
+      "mismatch_periods": [],
+      "trend_only_periods": [
+        "M1"
+      ],
+      "panel_only_periods": [
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "cross_period_price_matches": [
+        {
+          "trend_period": "M1",
+          "panel_period": "M5",
+          "price": 2389.0,
+          "relative_difference": 0.0
+        }
+      ],
+      "duplicate_trend_periods": [],
+      "duplicate_panel_periods": [],
+      "tolerance_ratio": 0.005
+    },
+    {
+      "symbol": "GOLREST",
+      "status": "ALIGNED",
+      "source_file": "/mnt/data/work_fis/outv3_final/golrest_trend_ai.json",
+      "trend_generated_at": "2026-11-26T13:33:56.831589",
+      "matched_periods": [
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "mismatches": [],
+      "mismatch_periods": [],
+      "trend_only_periods": [],
+      "panel_only_periods": [],
+      "cross_period_price_matches": [],
+      "duplicate_trend_periods": [],
+      "duplicate_panel_periods": [],
+      "tolerance_ratio": 0.005
+    },
+    {
+      "symbol": "KALVAND",
+      "status": "MISMATCH",
+      "source_file": "/mnt/data/work_fis/outv3_final/kalvand_trend_ai.json",
+      "trend_generated_at": "2026-11-26T13:34:05.477524",
+      "matched_periods": [
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "mismatches": [
+        {
+          "period": "M3",
+          "trend_price": 5300.0,
+          "panel_price": 5150.0,
+          "relative_difference": 0.02912621
+        },
+        {
+          "period": "M4",
+          "trend_price": 5150.0,
+          "panel_price": 6970.0,
+          "relative_difference": 0.26111908
+        },
+        {
+          "period": "M5",
+          "trend_price": 6970.0,
+          "panel_price": 8760.0,
+          "relative_difference": 0.2043379
+        }
+      ],
+      "mismatch_periods": [
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "trend_only_periods": [
+        "M6"
+      ],
+      "panel_only_periods": [
+        "M1",
+        "M2"
+      ],
+      "cross_period_price_matches": [
+        {
+          "trend_period": "M3",
+          "panel_period": "M1",
+          "price": 5300.0,
+          "relative_difference": 0.0
+        },
+        {
+          "trend_period": "M3",
+          "panel_period": "M2",
+          "price": 5300.0,
+          "relative_difference": 0.0
+        },
+        {
+          "trend_period": "M4",
+          "panel_period": "M3",
+          "price": 5150.0,
+          "relative_difference": 0.0
+        },
+        {
+          "trend_period": "M5",
+          "panel_period": "M4",
+          "price": 6970.0,
+          "relative_difference": 0.0
+        },
+        {
+          "trend_period": "M6",
+          "panel_period": "M5",
+          "price": 8760.0,
+          "relative_difference": 0.0
+        }
+      ],
+      "duplicate_trend_periods": [],
+      "duplicate_panel_periods": [],
+      "tolerance_ratio": 0.005
+    },
+    {
+      "symbol": "KAPSHIR",
+      "status": "ALIGNED",
+      "source_file": "/mnt/data/work_fis/outv3_final/kapshir_trend_ai.json",
+      "trend_generated_at": "2026-11-26T13:34:15.722390",
+      "matched_periods": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "mismatches": [],
+      "mismatch_periods": [],
+      "trend_only_periods": [],
+      "panel_only_periods": [],
+      "cross_period_price_matches": [],
+      "duplicate_trend_periods": [],
+      "duplicate_panel_periods": [],
+      "tolerance_ratio": 0.005
+    },
+    {
+      "symbol": "KEHAFEZ",
+      "status": "ALIGNED",
+      "source_file": "/mnt/data/work_fis/outv3_final/kehafez_trend_ai.json",
+      "trend_generated_at": "2026-11-26T13:34:25.115353",
+      "matched_periods": [
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "mismatches": [],
+      "mismatch_periods": [],
+      "trend_only_periods": [],
+      "panel_only_periods": [],
+      "cross_period_price_matches": [],
+      "duplicate_trend_periods": [],
+      "duplicate_panel_periods": [],
+      "tolerance_ratio": 0.005
+    },
+    {
+      "symbol": "KEHAMEDA",
+      "status": "ALIGNED",
+      "source_file": "/mnt/data/work_fis/outv3_final/kehameda_trend_ai.json",
+      "trend_generated_at": "2026-11-26T13:34:33.917854",
+      "matched_periods": [
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "mismatches": [],
+      "mismatch_periods": [],
+      "trend_only_periods": [],
+      "panel_only_periods": [],
+      "cross_period_price_matches": [],
+      "duplicate_trend_periods": [],
+      "duplicate_panel_periods": [],
+      "tolerance_ratio": 0.005
+    },
+    {
+      "symbol": "KEKHAK",
+      "status": "ALIGNED",
+      "source_file": "/mnt/data/work_fis/outv3_final/kekhak_trend_ai.json",
+      "trend_generated_at": "2026-11-26T13:35:53.164223",
+      "matched_periods": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "mismatches": [],
+      "mismatch_periods": [],
+      "trend_only_periods": [],
+      "panel_only_periods": [],
+      "cross_period_price_matches": [],
+      "duplicate_trend_periods": [],
+      "duplicate_panel_periods": [],
+      "tolerance_ratio": 0.005
+    },
+    {
+      "symbol": "KEPARS",
+      "status": "ALIGNED",
+      "source_file": "/mnt/data/work_fis/outv3_final/kepars_trend_ai.json",
+      "trend_generated_at": "2026-11-26T13:36:07.521779",
+      "matched_periods": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "mismatches": [],
+      "mismatch_periods": [],
+      "trend_only_periods": [],
+      "panel_only_periods": [],
+      "cross_period_price_matches": [],
+      "duplicate_trend_periods": [],
+      "duplicate_panel_periods": [],
+      "tolerance_ratio": 0.005
+    },
+    {
+      "symbol": "KERAZI",
+      "status": "ALIGNED",
+      "source_file": "/mnt/data/work_fis/outv3_final/kerazi_trend_ai.json",
+      "trend_generated_at": "2026-11-26T13:35:37.540803",
+      "matched_periods": [
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "mismatches": [],
+      "mismatch_periods": [],
+      "trend_only_periods": [],
+      "panel_only_periods": [
+        "M1"
+      ],
+      "cross_period_price_matches": [
+        {
+          "trend_period": "M5",
+          "panel_period": "M1",
+          "price": 2089.0,
+          "relative_difference": 0.0
+        }
+      ],
+      "duplicate_trend_periods": [],
+      "duplicate_panel_periods": [],
+      "tolerance_ratio": 0.005
+    },
+    {
+      "symbol": "KESAVE",
+      "status": "ALIGNED",
+      "source_file": "/mnt/data/work_fis/outv3_final/kesave_trend_ai.json",
+      "trend_generated_at": "2026-11-26T13:35:26.795061",
+      "matched_periods": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "mismatches": [],
+      "mismatch_periods": [],
+      "trend_only_periods": [],
+      "panel_only_periods": [],
+      "cross_period_price_matches": [],
+      "duplicate_trend_periods": [],
+      "duplicate_panel_periods": [],
+      "tolerance_ratio": 0.005
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "FIS_MANUAL_INPUT_TRUST_POLICY/v1",
+  "status": "OWNER_APPROVED_FOR_MANUAL_INPUT_WORKFLOW",
+  "scope": "All FIS financial inputs are manually entered; automatic source collection and provider attestation are cancelled.",
+  "owner_assertion": "User confirms manually entered financial values are valid.",
+  "cfo_revenue_rule": {
+    "inputs": [
+      "operating_cash_flow",
+      "revenue_quarterly"
+    ],
+    "formula": "operating_cash_to_revenue = operating_cash_flow / revenue_quarterly",
+    "requirements": [
+      "both values finite",
+      "revenue_quarterly > 0",
+      "both values belong to the same input record and canonical M1..M999 period",
+      "explicit field-level period/unit conflicts are rejected"
+    ],
+    "eligible_status": "MANUAL_VERIFIED",
+    "authenticity_label": "MANUAL_OWNER_ATTESTED",
+    "meaning": "Owner-confirmed manual input; not independent cryptographic/source-provider verification"
+  },
+  "missing_or_invalid": "Keep missing/invalid; never estimate CFO or fabricate a ratio.",
+  "production_policy": "No production weight, threshold, or formula calibration changes are authorized by this patch; Shadow integration only."
+}

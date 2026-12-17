@@ -1,0 +1,36 @@
+{
+  "schema": "FIS_FINAL_R1_OUTPUT_REAUDIT/v1",
+  "source": "خروجیv16.zip",
+  "source_build": "FIS-54.0.0-BUILD-20261205-FINAL-SHADOW",
+  "target_build": "FIS-54.0.0-BUILD-20261206-FINAL-SHADOW-R1",
+  "trend_ai_count": 12,
+  "summary_count": 12,
+  "summary_trend_score_match_at_M7": 12,
+  "r1_read_only_score_trend_projection": {
+    "STRUCTURAL_ONLY": 12,
+    "CONFIRMED": 0,
+    "UNKNOWN": 0
+  },
+  "score_history_coverage": {
+    "CONTIGUOUS": 11,
+    "GAPPED": 1
+  },
+  "gapped_symbol": "kapshir",
+  "missing_periods": [
+    "M6"
+  ],
+  "fundamental_trend_kapshir_after_fix": {
+    "status": "computed",
+    "score": 60.9,
+    "evidence_sufficiency": "partial",
+    "fiscal_period_identity_verified": false
+  },
+  "rank_trajectory": {
+    "insufficient_data": 10,
+    "computed": 2
+  },
+  "trend_v32_authority": "PARKED_EXPERIMENTAL_DIAGNOSTIC_ONLY",
+  "output16_is_not_R1_build": true,
+  "output15_available": false,
+  "release_authority": "SHADOW_ONLY"
+}

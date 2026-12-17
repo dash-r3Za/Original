@@ -1,0 +1,533 @@
+{
+  "audit_id": "FIS_OUTPUT_V3_FORENSIC_AUDIT_2026-11-26",
+  "source": "خروجیv3.zip",
+  "baseline_runtime": "FIS_FINAL_RUNTIME_PATCH4_OWNER_APPROVED_CLEAN_2026-11-25.zip",
+  "baseline_runtime_sha256": "c8c91ae80a49ac10de7fdbdd0464d8facc2d7b6910fe0298e7ed7a70485a38fa",
+  "archive_counts": {
+    "v3_total_files": 35,
+    "out_A": 9,
+    "trend_ai": 13,
+    "analysis_summary": 13
+  },
+  "refresh_stock_input_audit": {
+    "files": 34,
+    "missing_period_key_count": 34,
+    "missing_period_key_files": [
+      "ardstan.json",
+      "chodan.json",
+      "fama.json",
+      "gazvin.json",
+      "gesfaha.json",
+      "golrest.json",
+      "kalvand.json",
+      "kapshir.json",
+      "kehafez.json",
+      "kehameda.json",
+      "kekhak.json",
+      "kepars.json",
+      "kerazi.json",
+      "kesave.json",
+      "sabic.json",
+      "sarbil.json",
+      "sarom.json",
+      "sebagher.json",
+      "sebojno.json",
+      "seghaen.json",
+      "segharb.json",
+      "seheghmat.json",
+      "sehormoz.json",
+      "sejam.json",
+      "sekerma.json",
+      "sekhash.json",
+      "sekhzar.json",
+      "senir.json",
+      "sepaha.json",
+      "serod.json",
+      "seshargh.json",
+      "seshomal.json",
+      "sesophi.json",
+      "setran.json"
+    ]
+  },
+  "out_A_period_gate": {
+    "files": 9,
+    "missing_period_key_count": 9,
+    "provisional_or_missing_period_details": [
+      {
+        "symbol": "fama",
+        "data_sufficiency_status": "PROVISIONAL",
+        "decision_grade": false,
+        "blockers": [
+          "m_period_key_absent"
+        ],
+        "period_identity_status": "ABSENT"
+      },
+      {
+        "symbol": "gazvin",
+        "data_sufficiency_status": "PROVISIONAL",
+        "decision_grade": false,
+        "blockers": [
+          "m_period_key_absent"
+        ],
+        "period_identity_status": "ABSENT"
+      },
+      {
+        "symbol": "kalvand",
+        "data_sufficiency_status": "PROVISIONAL",
+        "decision_grade": false,
+        "blockers": [
+          "m_period_key_absent"
+        ],
+        "period_identity_status": "ABSENT"
+      },
+      {
+        "symbol": "kapshir",
+        "data_sufficiency_status": "PROVISIONAL",
+        "decision_grade": false,
+        "blockers": [
+          "m_period_key_absent"
+        ],
+        "period_identity_status": "ABSENT"
+      },
+      {
+        "symbol": "kehameda",
+        "data_sufficiency_status": "PROVISIONAL",
+        "decision_grade": false,
+        "blockers": [
+          "m_period_key_absent"
+        ],
+        "period_identity_status": "ABSENT"
+      },
+      {
+        "symbol": "kekhak",
+        "data_sufficiency_status": "PROVISIONAL",
+        "decision_grade": false,
+        "blockers": [
+          "m_period_key_absent"
+        ],
+        "period_identity_status": "ABSENT"
+      },
+      {
+        "symbol": "kepars",
+        "data_sufficiency_status": "PROVISIONAL",
+        "decision_grade": false,
+        "blockers": [
+          "m_period_key_absent"
+        ],
+        "period_identity_status": "ABSENT"
+      },
+      {
+        "symbol": "kerazi",
+        "data_sufficiency_status": "PROVISIONAL",
+        "decision_grade": false,
+        "blockers": [
+          "m_period_key_absent"
+        ],
+        "period_identity_status": "ABSENT"
+      },
+      {
+        "symbol": "kesave",
+        "data_sufficiency_status": "PROVISIONAL",
+        "decision_grade": false,
+        "blockers": [
+          "m_period_key_absent"
+        ],
+        "period_identity_status": "ABSENT"
+      }
+    ]
+  },
+  "trend_coverage": [
+    {
+      "symbol": "chodan",
+      "period_count": 6,
+      "period_keys": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "alpha_trust": "suspected",
+      "bpt_status": "computed",
+      "bpt32_status": "computed"
+    },
+    {
+      "symbol": "fama",
+      "period_count": 6,
+      "period_keys": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "alpha_trust": "suspected",
+      "bpt_status": "computed",
+      "bpt32_status": "computed"
+    },
+    {
+      "symbol": "gazvin",
+      "period_count": 6,
+      "period_keys": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "alpha_trust": "verified",
+      "bpt_status": "computed",
+      "bpt32_status": "computed"
+    },
+    {
+      "symbol": "gesfaha",
+      "period_count": 1,
+      "period_keys": [
+        "M1"
+      ],
+      "alpha_trust": null,
+      "bpt_status": null,
+      "bpt32_status": null
+    },
+    {
+      "symbol": "golrest",
+      "period_count": 5,
+      "period_keys": [
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "alpha_trust": "verified",
+      "bpt_status": "computed",
+      "bpt32_status": "computed"
+    },
+    {
+      "symbol": "kalvand",
+      "period_count": 4,
+      "period_keys": [
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "alpha_trust": "verified",
+      "bpt_status": "computed",
+      "bpt32_status": "computed"
+    },
+    {
+      "symbol": "kapshir",
+      "period_count": 5,
+      "period_keys": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "alpha_trust": "suspected",
+      "bpt_status": "computed",
+      "bpt32_status": "computed"
+    },
+    {
+      "symbol": "kehafez",
+      "period_count": 5,
+      "period_keys": [
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "alpha_trust": "verified",
+      "bpt_status": "computed",
+      "bpt32_status": "computed"
+    },
+    {
+      "symbol": "kehameda",
+      "period_count": 5,
+      "period_keys": [
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "alpha_trust": "verified",
+      "bpt_status": "computed",
+      "bpt32_status": "computed"
+    },
+    {
+      "symbol": "kekhak",
+      "period_count": 6,
+      "period_keys": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "alpha_trust": "verified",
+      "bpt_status": "computed",
+      "bpt32_status": "computed"
+    },
+    {
+      "symbol": "kepars",
+      "period_count": 6,
+      "period_keys": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "alpha_trust": "suspected",
+      "bpt_status": "computed",
+      "bpt32_status": "computed"
+    },
+    {
+      "symbol": "kerazi",
+      "period_count": 3,
+      "period_keys": [
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "alpha_trust": null,
+      "bpt_status": "computed",
+      "bpt32_status": "computed"
+    },
+    {
+      "symbol": "kesave",
+      "period_count": 6,
+      "period_keys": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "alpha_trust": "verified",
+      "bpt_status": "computed",
+      "bpt32_status": "computed"
+    }
+  ],
+  "trend_alpha_trust_counts": {
+    "suspected": 4,
+    "verified": 7,
+    "null": 2
+  },
+  "summary_vs_trend_consistency": [
+    {
+      "symbol": "chodan",
+      "summary_current_score": 49.2,
+      "trend_latest_score": 49.2,
+      "match": true
+    },
+    {
+      "symbol": "fama",
+      "summary_current_score": 61.9,
+      "trend_latest_score": 61.9,
+      "match": true
+    },
+    {
+      "symbol": "gazvin",
+      "summary_current_score": 57.54,
+      "trend_latest_score": 57.54,
+      "match": true
+    },
+    {
+      "symbol": "gesfaha",
+      "summary_current_score": 50.35,
+      "trend_latest_score": 50.35,
+      "match": true
+    },
+    {
+      "symbol": "golrest",
+      "summary_current_score": 53.88,
+      "trend_latest_score": 53.88,
+      "match": true
+    },
+    {
+      "symbol": "kalvand",
+      "summary_current_score": 52.6,
+      "trend_latest_score": 52.6,
+      "match": true
+    },
+    {
+      "symbol": "kapshir",
+      "summary_current_score": 44.87,
+      "trend_latest_score": 44.87,
+      "match": true
+    },
+    {
+      "symbol": "kehafez",
+      "summary_current_score": 53.37,
+      "trend_latest_score": 53.37,
+      "match": true
+    },
+    {
+      "symbol": "kehameda",
+      "summary_current_score": 59.45,
+      "trend_latest_score": 59.45,
+      "match": true
+    },
+    {
+      "symbol": "kekhak",
+      "summary_current_score": 52.31,
+      "trend_latest_score": 52.31,
+      "match": true
+    },
+    {
+      "symbol": "kepars",
+      "summary_current_score": 55.19,
+      "trend_latest_score": 55.19,
+      "match": true
+    },
+    {
+      "symbol": "kerazi",
+      "summary_current_score": 51.17,
+      "trend_latest_score": 51.17,
+      "match": true
+    },
+    {
+      "symbol": "kesave",
+      "summary_current_score": 60.42,
+      "trend_latest_score": 60.42,
+      "match": true
+    }
+  ],
+  "out_A_vs_trend_latest": [
+    {
+      "symbol": "fama",
+      "out_A_analysis_date": "2026-11-26T09:37:27.447553+00:00",
+      "out_A_score": 60.14,
+      "trend_latest_analysis_date": "2026-11-26T10:02:21.693115+00:00",
+      "trend_latest_score": 61.9,
+      "score_delta_outA_minus_trend": -1.76,
+      "interpretation": "separate run/input artifacts; not a valid same-run mismatch without shared input hash/session identity"
+    },
+    {
+      "symbol": "gazvin",
+      "out_A_analysis_date": "2026-11-26T09:37:27.695384+00:00",
+      "out_A_score": 47.54,
+      "trend_latest_analysis_date": "2026-11-26T10:03:01.461240+00:00",
+      "trend_latest_score": 57.54,
+      "score_delta_outA_minus_trend": -10.0,
+      "interpretation": "separate run/input artifacts; not a valid same-run mismatch without shared input hash/session identity"
+    },
+    {
+      "symbol": "kalvand",
+      "out_A_analysis_date": "2026-11-26T09:37:28.339473+00:00",
+      "out_A_score": 52.6,
+      "trend_latest_analysis_date": "2026-11-26T10:04:05.310420+00:00",
+      "trend_latest_score": 52.6,
+      "score_delta_outA_minus_trend": 0.0,
+      "interpretation": "separate run/input artifacts; not a valid same-run mismatch without shared input hash/session identity"
+    },
+    {
+      "symbol": "kapshir",
+      "out_A_analysis_date": "2026-11-26T09:37:28.568625+00:00",
+      "out_A_score": 44.87,
+      "trend_latest_analysis_date": "2026-11-26T10:04:15.454582+00:00",
+      "trend_latest_score": 44.87,
+      "score_delta_outA_minus_trend": 0.0,
+      "interpretation": "separate run/input artifacts; not a valid same-run mismatch without shared input hash/session identity"
+    },
+    {
+      "symbol": "kehameda",
+      "out_A_analysis_date": "2026-11-26T09:37:29.011808+00:00",
+      "out_A_score": 59.45,
+      "trend_latest_analysis_date": "2026-11-26T10:04:33.718774+00:00",
+      "trend_latest_score": 59.45,
+      "score_delta_outA_minus_trend": 0.0,
+      "interpretation": "separate run/input artifacts; not a valid same-run mismatch without shared input hash/session identity"
+    },
+    {
+      "symbol": "kekhak",
+      "out_A_analysis_date": "2026-11-26T09:37:29.248405+00:00",
+      "out_A_score": 55.14,
+      "trend_latest_analysis_date": "2026-11-26T10:05:52.849220+00:00",
+      "trend_latest_score": 52.31,
+      "score_delta_outA_minus_trend": 2.83,
+      "interpretation": "separate run/input artifacts; not a valid same-run mismatch without shared input hash/session identity"
+    },
+    {
+      "symbol": "kepars",
+      "out_A_analysis_date": "2026-11-26T09:37:29.485688+00:00",
+      "out_A_score": 59.63,
+      "trend_latest_analysis_date": "2026-11-26T10:06:07.196468+00:00",
+      "trend_latest_score": 55.19,
+      "score_delta_outA_minus_trend": 4.44,
+      "interpretation": "separate run/input artifacts; not a valid same-run mismatch without shared input hash/session identity"
+    },
+    {
+      "symbol": "kerazi",
+      "out_A_analysis_date": "2026-11-26T09:37:29.724647+00:00",
+      "out_A_score": 56.53,
+      "trend_latest_analysis_date": "2026-11-26T10:05:37.155580+00:00",
+      "trend_latest_score": 51.17,
+      "score_delta_outA_minus_trend": 5.36,
+      "interpretation": "separate run/input artifacts; not a valid same-run mismatch without shared input hash/session identity"
+    },
+    {
+      "symbol": "kesave",
+      "out_A_analysis_date": "2026-11-26T09:37:30.075451+00:00",
+      "out_A_score": 61.12,
+      "trend_latest_analysis_date": "2026-11-26T10:05:26.543410+00:00",
+      "trend_latest_score": 60.42,
+      "score_delta_outA_minus_trend": 0.7,
+      "interpretation": "separate run/input artifacts; not a valid same-run mismatch without shared input hash/session identity"
+    }
+  ],
+  "interpretation": [
+    "All 9 out_A artifacts lack an explicit period_key and carry m_period_key_absent / PROVISIONAL data sufficiency. This is a data identity gap, not evidence that the period guard is malfunctioning.",
+    "All 34 stock_inputs files in the Patch4 refresh-data folder lack period_key. The current GUI did not expose a dedicated period_key field in single/portfolio mode; Patch5 adds it.",
+    "All 13 analysis_summary current scores match the last score in their paired trend_ai file.",
+    "out_A artifacts and trend_ai/analysis_summary artifacts are generated at different times and have different input payloads for several symbols. They must not be treated as a single same-run snapshot.",
+    "Three trend files have fewer than five periods (gesfaha=1, kerazi=3, kalvand=4); their trend interpretation should retain limited-evidence caveats.",
+    "Four symbols have suspected alpha price-jump trust status (chodan, fama, kapshir, kepars); alpha-derived temporal comparisons must remain restricted as already expressed by the trust model.",
+    "business_performance_trend_v32 remains explicitly experimental/parked and diagnostic; this patch does not activate it or alter final_score."
+  ],
+  "patch5_action": {
+    "change": "Add explicit optional period_key input to single/portfolio GUI, validate and normalize M1..M999, keep trend-tab label authoritative, clarify analysis_date is metadata only.",
+    "scoring_logic_changed": false,
+    "weights_thresholds_fh_lambda_changed": false,
+    "history_store_activated": false,
+    "data_values_fabricated": false,
+    "additional_changes": "Correct diagnostic roe_to_pe to use real ROE; disable invalid PEG-like metric derived from revenue growth.",
+    "attribution": "Keep current attribution; do not enable History Store or build another engine at this stage."
+  },
+  "attribution_review": {
+    "summaries_with_stage_contribution_reconstruction_passed": 12,
+    "summary_count": 13,
+    "missing_or_unavailable_symbol": "gesfaha",
+    "decision": "retain current module/stage attribution; do not activate History Store and do not add a separate attribution engine in Patch5",
+    "reason": "the existing stage decomposition reconstructs final-score changes when evidence is sufficient; component-level decomposition remains a bounded accepted limitation"
+  },
+  "derived_metric_review": {
+    "roe_to_pe": {
+      "previous_formula": "nominal_roe / pe",
+      "patch5_formula": "roe_real / pe",
+      "decision": "correct diagnostic metric to inflation-adjusted real ROE",
+      "score_pipeline_usage": "not referenced by scoring engines; diagnostic/display only"
+    },
+    "peg_relative": {
+      "previous_formula": "pe / (revenue_growth_3m * 100)",
+      "problem": "revenue growth is not EPS growth; this is not a valid PEG ratio",
+      "patch5_action": "numeric calculation disabled; legacy field remains null with rejected_definition trace",
+      "score_pipeline_usage": "not referenced by scoring engines; diagnostic/display only"
+    }
+  },
+  "dividend_yield_review": {
+    "decision": "retain existing dividend_yield_unrealistic warning with base_penalty=0",
+    "reason": "diagnostic-only protection already exists; no scoring calibration without broader empirical sample"
+  }
+}

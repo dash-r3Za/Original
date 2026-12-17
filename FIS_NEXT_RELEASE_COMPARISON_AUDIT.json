@@ -1,0 +1,39 @@
+{
+  "schema": "FIS_NEXT_RELEASE_COMPARISON_AUDIT/v1",
+  "source": "خروجیv23.zip",
+  "counts": {
+    "trend": 59,
+    "trend_ai": 59,
+    "out_A": 59,
+    "summary": 59,
+    "membership_equal": true
+  },
+  "summary_gate": {
+    "RESTRICTED": 59,
+    "UNKNOWN_axes": {
+      "weight_regime": 59,
+      "industry_profile": 59,
+      "value_integrity": 59
+    },
+    "sample_axes": {
+      "schema_version": "PASS",
+      "config_hash": "PASS",
+      "system_build_id": "PASS",
+      "module_versions": "PASS",
+      "threshold_registry": "PASS",
+      "effect_ledger": "PASS",
+      "semantic_schema": "PASS",
+      "period_axis_integrity": "PASS",
+      "data_evidence": "PASS",
+      "period_compatibility": "PASS",
+      "weight_regime": "UNKNOWN",
+      "industry_profile": "UNKNOWN",
+      "value_integrity": "UNKNOWN"
+    }
+  },
+  "out_A": {
+    "unit_contract_empty": 59,
+    "universe_run_id_missing_in_sample_metadata": true
+  },
+  "interpretation": "V23 predates B2.6 and is not evidence of B2.6 output behavior. Do not backfill unit/run identity or convert UNKNOWN to PASS."
+}

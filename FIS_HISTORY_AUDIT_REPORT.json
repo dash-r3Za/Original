@@ -1,0 +1,326 @@
+{
+  "audit_version": "v1.0.0",
+  "generated_at": "2026-11-29T15:27:34.427591+00:00",
+  "database": "fis_history.db",
+  "read_only": true,
+  "rows_scanned": 1976,
+  "tables": [
+    "batches",
+    "decision_hysteresis",
+    "snapshots"
+  ],
+  "table_counts": {
+    "snapshots": 1976,
+    "batches": 0,
+    "decision_hysteresis": 261
+  },
+  "audit_status_counts": {
+    "UNVERIFIED": 1976
+  },
+  "period_key_class_counts": {
+    "legacy_timestamp": 1878,
+    "legacy_calendar_date": 6,
+    "unassigned_M00": 92
+  },
+  "period_key_examples": {
+    "2026-10-03_182841_607430": 1,
+    "2026-10-03_182842_105636": 1,
+    "2026-10-03_182842_819291": 1,
+    "2026-10-03_182843_558596": 1,
+    "2026-10-03_182844_238283": 1,
+    "2026-10-03_195927_695992": 1,
+    "2026-10-03_195928_126148": 1,
+    "2026-10-03_195928_463320": 1,
+    "2026-10-03_195929_133458": 1,
+    "2026-10-03_195929_814160": 1,
+    "2026-10-03_195930_731014": 1,
+    "2026-10-03_195931_382388": 1,
+    "2026-10-03_195932_037022": 1,
+    "2026-10-03_195932_692654": 1,
+    "2026-10-03_195933_103409": 1,
+    "2026-10-03_195933_817684": 1,
+    "2026-10-03_195934_396723": 1,
+    "2026-10-03_195935_147758": 1,
+    "2026-10-03_195935_948490": 1,
+    "2026-10-03_195936_740544": 1
+  },
+  "industry_source_counts": {
+    "user_input": 1263,
+    "missing": 713
+  },
+  "finding_counts": {
+    "legacy_or_noncanonical_period_key": 1884,
+    "missing_or_invalid_period_end": 1976,
+    "missing_financial_period_key": 1976,
+    "missing_analysis_run_id": 1976,
+    "not_verified_audit_status": 1976,
+    "unassigned_period_M00": 92
+  },
+  "rows_with_findings": 1976,
+  "sample_findings": [
+    {
+      "snapshot_id": "16e537b4-6abe-483d-81b2-994aedf7d17c",
+      "symbol": "BESOIGH",
+      "period_key": "2026-10-03_182841_607430",
+      "created_at": "2026-10-03T18:28:41.607673+00:00",
+      "findings": [
+        "legacy_or_noncanonical_period_key",
+        "missing_or_invalid_period_end",
+        "missing_financial_period_key",
+        "missing_analysis_run_id",
+        "not_verified_audit_status"
+      ]
+    },
+    {
+      "snapshot_id": "fbfc9e2b-20a2-4e5a-9829-05e840fa73de",
+      "symbol": "BESOIGH",
+      "period_key": "2026-10-03_182842_105636",
+      "created_at": "2026-10-03T18:28:42.105891+00:00",
+      "findings": [
+        "legacy_or_noncanonical_period_key",
+        "missing_or_invalid_period_end",
+        "missing_financial_period_key",
+        "missing_analysis_run_id",
+        "not_verified_audit_status"
+      ]
+    },
+    {
+      "snapshot_id": "09c855a3-6afb-4400-8267-d534618bc204",
+      "symbol": "BESOIGH",
+      "period_key": "2026-10-03_182842_819291",
+      "created_at": "2026-10-03T18:28:42.819593+00:00",
+      "findings": [
+        "legacy_or_noncanonical_period_key",
+        "missing_or_invalid_period_end",
+        "missing_financial_period_key",
+        "missing_analysis_run_id",
+        "not_verified_audit_status"
+      ]
+    },
+    {
+      "snapshot_id": "3cf9e428-8b5e-45fb-ad75-dbc562b36e84",
+      "symbol": "BESOIGH",
+      "period_key": "2026-10-03_182843_558596",
+      "created_at": "2026-10-03T18:28:43.558810+00:00",
+      "findings": [
+        "legacy_or_noncanonical_period_key",
+        "missing_or_invalid_period_end",
+        "missing_financial_period_key",
+        "missing_analysis_run_id",
+        "not_verified_audit_status"
+      ]
+    },
+    {
+      "snapshot_id": "5d31e9b7-09a8-4b8f-828f-627aa9dccbf9",
+      "symbol": "BESOIGH",
+      "period_key": "2026-10-03_182844_238283",
+      "created_at": "2026-10-03T18:28:44.238530+00:00",
+      "findings": [
+        "legacy_or_noncanonical_period_key",
+        "missing_or_invalid_period_end",
+        "missing_financial_period_key",
+        "missing_analysis_run_id",
+        "not_verified_audit_status"
+      ]
+    },
+    {
+      "snapshot_id": "7da01c42-d2a6-4c0e-99dd-ad762354175b",
+      "symbol": "CHODAN",
+      "period_key": "2026-10-03_195927_695992",
+      "created_at": "2026-10-03T19:59:27.696286+00:00",
+      "findings": [
+        "legacy_or_noncanonical_period_key",
+        "missing_or_invalid_period_end",
+        "missing_financial_period_key",
+        "missing_analysis_run_id",
+        "not_verified_audit_status"
+      ]
+    },
+    {
+      "snapshot_id": "aba7c874-38dd-46c7-8451-efd8fe1df966",
+      "symbol": "FAMA",
+      "period_key": "2026-10-03_195928_126148",
+      "created_at": "2026-10-03T19:59:28.126394+00:00",
+      "findings": [
+        "legacy_or_noncanonical_period_key",
+        "missing_or_invalid_period_end",
+        "missing_financial_period_key",
+        "missing_analysis_run_id",
+        "not_verified_audit_status"
+      ]
+    },
+    {
+      "snapshot_id": "e2cc90dc-0c58-491f-a042-df2274e20659",
+      "symbol": "FANAVARD",
+      "period_key": "2026-10-03_195928_463320",
+      "created_at": "2026-10-03T19:59:28.463550+00:00",
+      "findings": [
+        "legacy_or_noncanonical_period_key",
+        "missing_or_invalid_period_end",
+        "missing_financial_period_key",
+        "missing_analysis_run_id",
+        "not_verified_audit_status"
+      ]
+    },
+    {
+      "snapshot_id": "05e4b169-e8ef-440d-b17c-9e286d07c32b",
+      "symbol": "GAZVIN",
+      "period_key": "2026-10-03_195929_133458",
+      "created_at": "2026-10-03T19:59:29.133951+00:00",
+      "findings": [
+        "legacy_or_noncanonical_period_key",
+        "missing_or_invalid_period_end",
+        "missing_financial_period_key",
+        "missing_analysis_run_id",
+        "not_verified_audit_status"
+      ]
+    },
+    {
+      "snapshot_id": "9f349036-b302-4091-9afa-e9dd44bed956",
+      "symbol": "GESFAHA",
+      "period_key": "2026-10-03_195929_814160",
+      "created_at": "2026-10-03T19:59:29.814689+00:00",
+      "findings": [
+        "legacy_or_noncanonical_period_key",
+        "missing_or_invalid_period_end",
+        "missing_financial_period_key",
+        "missing_analysis_run_id",
+        "not_verified_audit_status"
+      ]
+    },
+    {
+      "snapshot_id": "3e57608e-07f7-477c-9b2c-5c067ea6da46",
+      "symbol": "GOLREST",
+      "period_key": "2026-10-03_195930_731014",
+      "created_at": "2026-10-03T19:59:30.731372+00:00",
+      "findings": [
+        "legacy_or_noncanonical_period_key",
+        "missing_or_invalid_period_end",
+        "missing_financial_period_key",
+        "missing_analysis_run_id",
+        "not_verified_audit_status"
+      ]
+    },
+    {
+      "snapshot_id": "2424f8b8-fcf8-4e15-be3f-bcd391b6ed4c",
+      "symbol": "KALVAND",
+      "period_key": "2026-10-03_195931_382388",
+      "created_at": "2026-10-03T19:59:31.383047+00:00",
+      "findings": [
+        "legacy_or_noncanonical_period_key",
+        "missing_or_invalid_period_end",
+        "missing_financial_period_key",
+        "missing_analysis_run_id",
+        "not_verified_audit_status"
+      ]
+    },
+    {
+      "snapshot_id": "8957a633-6f4c-4833-a1a8-c24b846701e7",
+      "symbol": "KAPSHIR",
+      "period_key": "2026-10-03_195932_037022",
+      "created_at": "2026-10-03T19:59:32.037535+00:00",
+      "findings": [
+        "legacy_or_noncanonical_period_key",
+        "missing_or_invalid_period_end",
+        "missing_financial_period_key",
+        "missing_analysis_run_id",
+        "not_verified_audit_status"
+      ]
+    },
+    {
+      "snapshot_id": "a7d3aa0d-7854-4aee-9901-4dd1ced62007",
+      "symbol": "KEHAFEZ",
+      "period_key": "2026-10-03_195932_692654",
+      "created_at": "2026-10-03T19:59:32.693289+00:00",
+      "findings": [
+        "legacy_or_noncanonical_period_key",
+        "missing_or_invalid_period_end",
+        "missing_financial_period_key",
+        "missing_analysis_run_id",
+        "not_verified_audit_status"
+      ]
+    },
+    {
+      "snapshot_id": "4363de76-9353-4022-a718-0d6aee0683bd",
+      "symbol": "KEHAMEDA",
+      "period_key": "2026-10-03_195933_103409",
+      "created_at": "2026-10-03T19:59:33.103643+00:00",
+      "findings": [
+        "legacy_or_noncanonical_period_key",
+        "missing_or_invalid_period_end",
+        "missing_financial_period_key",
+        "missing_analysis_run_id",
+        "not_verified_audit_status"
+      ]
+    },
+    {
+      "snapshot_id": "844dd982-a5b7-40c8-b396-2c37530b65a8",
+      "symbol": "KEKHAK",
+      "period_key": "2026-10-03_195933_817684",
+      "created_at": "2026-10-03T19:59:33.818104+00:00",
+      "findings": [
+        "legacy_or_noncanonical_period_key",
+        "missing_or_invalid_period_end",
+        "missing_financial_period_key",
+        "missing_analysis_run_id",
+        "not_verified_audit_status"
+      ]
+    },
+    {
+      "snapshot_id": "3be8f8fa-f0a9-4918-86fd-87af33bcd816",
+      "symbol": "KEPARS",
+      "period_key": "2026-10-03_195934_396723",
+      "created_at": "2026-10-03T19:59:34.397128+00:00",
+      "findings": [
+        "legacy_or_noncanonical_period_key",
+        "missing_or_invalid_period_end",
+        "missing_financial_period_key",
+        "missing_analysis_run_id",
+        "not_verified_audit_status"
+      ]
+    },
+    {
+      "snapshot_id": "526478f1-c14a-477d-90ce-3e2050c8e52e",
+      "symbol": "KERAZI",
+      "period_key": "2026-10-03_195935_147758",
+      "created_at": "2026-10-03T19:59:35.148497+00:00",
+      "findings": [
+        "legacy_or_noncanonical_period_key",
+        "missing_or_invalid_period_end",
+        "missing_financial_period_key",
+        "missing_analysis_run_id",
+        "not_verified_audit_status"
+      ]
+    },
+    {
+      "snapshot_id": "087ea8df-6d0a-4f07-80c2-befc38354aeb",
+      "symbol": "KESAVE",
+      "period_key": "2026-10-03_195935_948490",
+      "created_at": "2026-10-03T19:59:35.949143+00:00",
+      "findings": [
+        "legacy_or_noncanonical_period_key",
+        "missing_or_invalid_period_end",
+        "missing_financial_period_key",
+        "missing_analysis_run_id",
+        "not_verified_audit_status"
+      ]
+    },
+    {
+      "snapshot_id": "b36ac15a-ecc9-45e6-b2b7-76f7c0df1561",
+      "symbol": "PEKAVIR",
+      "period_key": "2026-10-03_195936_740544",
+      "created_at": "2026-10-03T19:59:36.741188+00:00",
+      "findings": [
+        "legacy_or_noncanonical_period_key",
+        "missing_or_invalid_period_end",
+        "missing_financial_period_key",
+        "missing_analysis_run_id",
+        "not_verified_audit_status"
+      ]
+    }
+  ],
+  "migration_performed": false,
+  "repair_performed": false,
+  "deletion_performed": false,
+  "warning": "This report is diagnostic only. No historical period, source, or verification status is inferred or changed."
+}

@@ -1,0 +1,114 @@
+{
+  "schema": "FIS_R1_P1_SHA_BEFORE_AFTER/v1",
+  "release_id": "FIS-FINAL-SHADOW-R1-20261206",
+  "patch_revision": "R1-P1",
+  "source_archive": "FIS_FINAL_R1_FINAL_CLEAN(2).zip",
+  "source_archive_sha256": "220be7fee36f321c6d914855f1302ca844962e0e8e3dcb0a6cb72e79ac2026e7",
+  "sha_policy": "SHA-256 of exact source archive members and delivered files; active manifest and this audit record are excluded from self-reference",
+  "rollback_source": "Original source archive above; restore the entire extracted folder from that archive",
+  "backup_files_created": false,
+  "files": [
+    {
+      "file": "gui_display.py",
+      "sha256_before": "55cc3d361b5921906cd4a7f1a96bf2c4605c2e841667433cb976c85a395a5def",
+      "sha256_after": "040f24c00743d769fd462885e75472fc7684c6024d488abad4538d007dda64e6",
+      "change": "CHANGED"
+    },
+    {
+      "file": "analysis_summary.py",
+      "sha256_before": "07959a08a23e51e65714a0e49ab0a4b40d047e2b4b549f6e63155bcf81d89e10",
+      "sha256_after": "087e7f9fc8b9c5b58258908c33eae4317c61a0658cc2c89387d1f4eb85f3b681",
+      "change": "CHANGED"
+    },
+    {
+      "file": "patch24_integrity.py",
+      "sha256_before": "bc20b6c48f768c3ed8ecaef9bf3519319151b0fedb4f03be1cd0b2aaca6b8fd0",
+      "sha256_after": "e96a2039a6915273931a02e230fe5c997c39993d7886bc311686c040f03d5901",
+      "change": "CHANGED"
+    },
+    {
+      "file": "patch23_output_integrity.py",
+      "sha256_before": "3df91050dcdbe5f81d12c029673302bec12bd7910e306a7841ed8921eb41239c",
+      "sha256_after": "cdc4c097d0b0a7d61c9f8347839e6ed0ca838d3f81de18b7792843f0db99e9bd",
+      "change": "CHANGED"
+    },
+    {
+      "file": "final_artifact_audit.py",
+      "sha256_before": "40a998529e1b24329743ef4329db3d0d18788921fa530241e53512ffbf138288",
+      "sha256_after": "b225027f8d3fb5d848db5cc803cdd0358b77282482c8c181945d1b22e90de3b1",
+      "change": "CHANGED"
+    },
+    {
+      "file": "FIS_FINAL_REMEDIATION_MATRIX.json",
+      "sha256_before": "539939d62549853a25871642d091b4c470c01d41bec4a81ca029d8f5f7decba3",
+      "sha256_after": "ed6698e4255a4411cc91ac42b1391846d2ee0af567904b301aef610af0125c24",
+      "change": "CHANGED"
+    },
+    {
+      "file": "FIS_FINAL_START_HERE_FA.md",
+      "sha256_before": "b010d0fd15ecec3ca4ae1093f07e5aa25dac6c80508b554f74eb05a21f700d68",
+      "sha256_after": "7513b4a613f2433e0282c61f79d08e9a5c53fdf4a5b58596df37dc2ca5b0a03f",
+      "change": "CHANGED"
+    },
+    {
+      "file": "FIS_FINAL_R1_TEMPORAL_FIX_REPORT_FA.md",
+      "sha256_before": "7771e665129da983e4d918b496c979f130145d70fcbbaa436dd3c97683b47d9f",
+      "sha256_after": "f01de8d8262e34b9a32e48f952ccad890f9b8b65b6abd978b2e7c2bba3363107",
+      "change": "CHANGED"
+    },
+    {
+      "file": "FIS_FINAL_CHANGELOG_FA.md",
+      "sha256_before": "d7557272ecc0614ec901d2b0dce56decf205e95288e9b9de92d0531b9791b0e9",
+      "sha256_after": "396ba0563b831c71d3d1c837266883c6ef060b45ff0ceba26965cfdbde079ae7",
+      "change": "CHANGED"
+    },
+    {
+      "file": "FIS_FINAL_R1_TEST_REPORT.txt",
+      "sha256_before": "d020d4bd276828e12bedbf31ce6256909dac58f7887cc5786ca51ef81713eedf",
+      "sha256_after": "2019f4d5510890d2ad0f7df5e90640be3c87768b7efbde4fe066e90917b5c123",
+      "change": "CHANGED"
+    },
+    {
+      "file": "FIS_FINAL_ACTIVE_RELEASE_MANIFEST.json",
+      "sha256_before": "14b887a5045e952fb4ae56ded93f5d3276a9c7344ac4449c643fcdaf7174bafc",
+      "sha256_after": "2b023eb31242ff542db97d4d7e4e1c8739ee311d15d46e6bfb6ccaabe9ad5d8e",
+      "change": "CHANGED"
+    },
+    {
+      "file": "tests/test_patch24_policy.py",
+      "sha256_before": "11062c24a4bc4abf42522cdf31383fb00b96f10ca69bf0109e9688e4249b340c",
+      "sha256_after": "b8906514b11fd49305052fbb7559ea9e0fa88142e142ee3b8e9652438b120744",
+      "change": "CHANGED"
+    },
+    {
+      "file": "tests/test_trend_temporal_scope_fix.py",
+      "sha256_before": "dc67fe7decd21d384db797524d9669c492b688235364b61bc302d4941d796910",
+      "sha256_after": "b9b36542d4107a2ae472268b4eeb00ca5d82a4ef233dec8cdf7ba095574fdeb6",
+      "change": "CHANGED"
+    },
+    {
+      "file": "tests/test_final_artifact_audit.py",
+      "sha256_before": "edbc6e5c5aee2665091268d9950ccd9e2555dfa052cdfeb50a439ebc7b9926c6",
+      "sha256_after": "b37b72b5e6e655b5f3e287ab5226502c976e9d01025fdc1e78877dde4612638c",
+      "change": "CHANGED"
+    },
+    {
+      "file": "tests/test_r1_p1_remediation.py",
+      "sha256_before": null,
+      "sha256_after": "1b2a7d79e82ec31d9e1ae68e195fbbc3b1f7746c850bc84d4adae5e0de5910a6",
+      "change": "ADDED"
+    },
+    {
+      "file": "FIS_R1_P1_DECISION_RECORD_FA.md",
+      "sha256_before": null,
+      "sha256_after": "f79c4d1a549dc16ff5dde63810e8afe054b3fc7d75b811b71f2181cbec40f1eb",
+      "change": "ADDED"
+    },
+    {
+      "file": "FIS_FINAL_R1_P1_REMEDIATION_REPORT_FA.md",
+      "sha256_before": null,
+      "sha256_after": "75e128630d545e0c541262783c43391819de8de86a8d29515dded7bf1d78a5d9",
+      "change": "ADDED"
+    }
+  ]
+}

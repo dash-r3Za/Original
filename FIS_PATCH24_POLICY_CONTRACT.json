@@ -1,0 +1,82 @@
+{
+  "schema": "FIS_PATCH24_POLICY_CONTRACT/v1",
+  "release_id": "FIS-PATCH24-SHADOW-20261205",
+  "authority": "SHADOW_ONLY",
+  "parent": "FIS-PATCH23-SHADOW-20261205",
+  "invariants": {
+    "shared_m_axis": "M1..M999 shared across symbols; explicit bare M accepted as an identity label",
+    "cross_symbol_comparison": "intersection of common M labels; never compare based on total history length",
+    "trend_minimum": {
+      "4_or_more": "USABLE",
+      "3": "LIMITED",
+      "less_than_3": "INSUFFICIENT_HISTORY"
+    },
+    "period_integrity": "reject duplicate same-symbol period labels and reject out-of-order ordinal labels; never compress missing periods",
+    "official_rank": "official_rank must be null unless rank authority and comparison gate both authorize it",
+    "rank_types": [
+      "raw_rank",
+      "diagnostic_rank",
+      "official_rank"
+    ],
+    "decision_dimensions": [
+      "decision_classification",
+      "fundamental_classification",
+      "risk_classification",
+      "recommendation"
+    ],
+    "attribution_levels": [
+      "module",
+      "factor",
+      "pipeline_effect"
+    ],
+    "invalid_attribution": "must not be supplied to AI as causal explanation and must never feed scoring",
+    "improvement_confirmation": [
+      "magnitude",
+      "breadth",
+      "persistence",
+      "fundamental_confirmation"
+    ],
+    "pit": "current-computation eligibility is separate from historical point-in-time eligibility",
+    "inflation": "no implicit conversion of annual rate into 3/6/9-month rates without source and approved method",
+    "history": "no destructive migration; legacy snapshots remain preserved and separately classified",
+    "release": "SHADOW_ONLY until device, PIT, economic validation and ranking gates pass"
+  },
+  "production_freeze": {
+    "scoring_formulas": true,
+    "scoring_weights": true,
+    "lambda": 0.25,
+    "fh_weight": 0.2,
+    "config_version": 54,
+    "decision_thresholds": true,
+    "trend_adjustment_in_final_score": false,
+    "experimental_engines": "business_trend_score_v3_2 is ACTIVE_DIAGNOSTIC only; no final_score, recommendation, ranking or trend_adjustment authority",
+    "history_database_destructive_migration": false
+  },
+  "implemented_in_patch24": [
+    "explicit bare M identity accepted by period semantics, comparison identity, pipeline input and history snapshot validation",
+    "duplicate and out-of-order M-axis checks added to output integrity",
+    "four-period trend eligibility and three-period limited status exposed without equating history length with cross-symbol comparability",
+    "explicit raw/diagnostic/official rank contract with official_rank null absent authority",
+    "decision dimension projection",
+    "Attribution AI-consumer eligibility and no-score-feedback policy",
+    "PIT, inflation provenance, improvement confirmation and override completeness diagnostics"
+  ],
+  "not_claimed_as_closed": [
+    "economic model validation and walk-forward out-of-sample evidence",
+    "source authenticity and field-level PIT data for all input fields",
+    "Android/Pydroid3 device acceptance for this build",
+    "benchmark/index/gold source trust and corporate-action alignment",
+    "full module/factor/pipeline causal attribution reconstruction",
+    "recovery or authoritative reclassification of legacy history snapshots"
+  ],
+  "diagnostic_trend_activation_R1": {
+    "engine": "business_trend_score_v3_2.py",
+    "status": "ACTIVE_DIAGNOSTIC",
+    "score_authority": "DIAGNOSTIC_ONLY",
+    "final_score_influence": false,
+    "trend_adjustment": null,
+    "owner_authorized": true,
+    "M_axis": "user-defined M; no separate date/time required",
+    "calibration": "not claimed"
+  }
+}

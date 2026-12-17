@@ -1,0 +1,415 @@
+{
+  "schema_version": "return_comparison_contract/v1",
+  "contract_id": "RETURN_COMPARISON",
+  "contract_version": "1.4.0",
+  "module_version": "v1.0.0",
+  "generated_at_utc": "2026-10-31T20:46:40.091555+00:00",
+  "status": "APPROVED",
+  "owner": "analyzers",
+  "authority": "This contract DEFINES the two comparison concepts. It does NOT change any code path. Any code change to implement this contract requires a separate patch with Before/After per P-14 and owner approval.",
+  "decision": {
+    "choice": "C",
+    "rationale": "Roadmap §3.1 states the two outputs are not equivalent and MUST be registered with different names. Option C preserves both without replacing either, avoids decision flip risk, and matches the current code state (both formulas already exist).",
+    "alternatives_rejected": {
+      "A": "would force _build_vs_gold_block to drop its relative_wealth formula; changes decision output",
+      "B": "would force FIS_INDEX_COMPARISON_MONTHLY to migrate from simple_excess_return; changes index-comparison semantics system-wide"
+    }
+  },
+  "formulas": {
+    "simple_excess_return": {
+      "name": "simple_excess_return",
+      "description": "Arithmetic difference between stock return and benchmark return, in percentage points",
+      "formula": "alpha = R_stock - R_benchmark",
+      "unit": "percentage_points",
+      "range": "unbounded",
+      "canonical_source": "FIS_INDEX_COMPARISON_MONTHLY.json",
+      "produced_by": "gui_core._recompute_alpha_after_benchmark + FIS_BENCHMARK_DATA.json",
+      "consumed_by": [
+        "gui_display._render_vs_index",
+        "analysis_summary._build_vs_index_block",
+        "analysis_summary_renderer._render_vs_index"
+      ],
+      "fields": {
+        "alpha_1m": {
+          "nullable": true,
+          "type": "number",
+          "unit": "percentage_points (fraction form; e.g. 0.10 = 10pp)"
+        },
+        "alpha_3m": {
+          "nullable": true,
+          "type": "number"
+        },
+        "alpha_5m": {
+          "nullable": true,
+          "type": "number"
+        },
+        "alpha_Xm_raw": {
+          "nullable": true,
+          "type": "number",
+          "note": "same as alpha_Xm when not nulled"
+        },
+        "alpha_Xm_usable": {
+          "nullable": true,
+          "type": "number",
+          "note": "null when source trust != verified"
+        },
+        "warning": {
+          "nullable": true,
+          "type": "string",
+          "values": [
+            "null (verified)",
+            "UNVERIFIED_DATA",
+            "SUSPECTED_PRICE_JUMP"
+          ],
+          "note": "Data-quality flag. Null for verified symbols."
+        }
+      },
+      "trust_semantics": {
+        "verified": "alpha_Xm populated; usable",
+        "unverified": "alpha_Xm populated; alpha_Xm_usable = alpha_Xm; warning = 'UNVERIFIED_DATA'",
+        "suspected": "alpha_Xm = alpha_Xm_raw; alpha_Xm_usable = alpha_Xm; warning = 'SUSPECTED_PRICE_JUMP'"
+      }
+    },
+    "relative_wealth_return": {
+      "name": "relative_wealth_return",
+      "description": "Ratio of growth of one unit of capital in stock to one unit in the reference asset",
+      "formula": "R_relative = (1 + R_stock) / (1 + R_benchmark) - 1",
+      "unit": "ratio",
+      "range": "(-1, unbounded)",
+      "canonical_source": "analysis_summary.py",
+      "produced_by": "analysis_summary._build_vs_gold_block + gui_display._get_gold_alpha (both use (1+_stock)/(1+float(g)) - 1)",
+      "consumed_by": [
+        "analysis_summary_renderer._render_vs_gold",
+        "gui_display._render_gold"
+      ],
+      "fields": {
+        "gold_relative_return_1m": {
+          "nullable": true,
+          "type": "number",
+          "unit": "ratio"
+        },
+        "gold_relative_return_3m": {
+          "nullable": true,
+          "type": "number"
+        },
+        "gold_relative_return_5m": {
+          "nullable": true,
+          "type": "number"
+        },
+        "computed_value_Xm": {
+          "nullable": true,
+          "type": "number",
+          "note": "diagnostic value; NOT for ranking"
+        },
+        "eligible_for_ranking_Xm": {
+          "type": "boolean",
+          "note": "calculation_valid AND source_trusted"
+        }
+      },
+      "trust_semantics": {
+        "verified": "value + eligible=True",
+        "unverified": "value=null; computed_value preserved; eligible=False",
+        "suspected": "value=null; computed_value preserved; eligible=False"
+      }
+    }
+  },
+  "conceptual_differences": {
+    "example_20pct_vs_10pct": {
+      "R_stock": 0.2,
+      "R_benchmark": 0.1,
+      "simple_excess_return": 0.1,
+      "relative_wealth_return": 0.0909,
+      "interpretation": "simple_excess_return = 10 percentage points more than benchmark; relative_wealth_return = ~9.09% more capital than benchmark"
+    },
+    "not_interchangeable": true,
+    "reason": "Two different questions: 'how many points ahead?' vs 'how much more capital did I accumulate?'. Both are valid; neither subsumes the other."
+  },
+  "consumer_guidance": {
+    "ranking": "Use 'simple_excess_return' (index) OR 'relative_wealth_return' (gold). Do NOT mix them in one ranking column.",
+    "report_naming": "Never label both as 'alpha'. Index → 'alpha'; gold → 'gold_relative_return'.",
+    "null_handling": "null means 'not eligible for ranking'. Preserve raw/computed value in a separate field. Do NOT coerce to 0.0."
+  },
+  "validation_rules": {
+    "division_by_zero_protection": "If (1 + R_benchmark) == 0, relative_wealth_return is undefined. Emit null with reason='benchmark_-100pct'. DO NOT compute.",
+    "null_source_protection": "If any component of the formula is null, the result MUST be null. Do NOT substitute 0.",
+    "suspected_propagation": "If source trust is 'suspected', eligible_for_ranking MUST be False regardless of calculation.",
+    "window_alignment": "Both R_stock and R_benchmark MUST cover the same calendar window. If from/to labels differ, the result MUST be null with reason='window_mismatch'."
+  },
+  "current_state_mapping": {
+    "note": "This section maps the contract to the CURRENT code state without modifying code.",
+    "simple_excess_return": {
+      "implemented": true,
+      "location": "gui_core._recompute_alpha_after_benchmark",
+      "status": "FIXED_VERIFIED (Phase 0/1, app10/app13)"
+    },
+    "relative_wealth_return": {
+      "implemented": true,
+      "locations": [
+        "analysis_summary._build_vs_gold_block",
+        "gui_display._get_gold_alpha"
+      ],
+      "status": "FIXED_VERIFIED (Phase 2, app14/app15)"
+    },
+    "cross_contract_compatibility": {
+      "analysis_summary_contract": "v1.4.0 declares vs_gold (28 fields) and vs_index (11 fields) with distinct field names — consistent with this contract",
+      "output_contract": "MODE_A_KEYS / MODE_PLUS_KEYS do not gate this contract; it is an internal mathematical definition, not an output schema"
+    }
+  },
+  "not_changed_by_this_contract": [
+    "final_score",
+    "stars",
+    "recommendation",
+    "risk_level",
+    "fh weight = +0.20",
+    "TRADING_VALIDATED = false",
+    "lambda = 0.25"
+  ],
+  "next_phase_gate": {
+    "gate": "G2",
+    "requirement": "Contract approved by owner. Before approval, verify that no consumer currently mixes the two formulas in a single ranking column.",
+    "current_status": "APPROVED_OPTION_C",
+    "approved_at_utc": "2026-10-24T04:57:26.560551+00:00",
+    "approval_evidence": "_app_r07_consumer_scan.json"
+  },
+  "approval_2026_10_24": {
+    "approved_at_utc": "2026-10-24T04:57:26.560585+00:00",
+    "approved_by": "owner",
+    "decision": "Option C (both formulas, distinct names, no replacement)",
+    "decisions": {
+      "q1_comparison_contract": {
+        "choice": "Option C approved",
+        "rationale": "simple_excess_return and relative_wealth_return answer different questions; both preserved"
+      },
+      "q2_legacy_index_file": {
+        "choice": "Option D — full consumer scan first",
+        "rationale": "no archival until dependency proven absent",
+        "scan_result": "ALL_KNOWN_LEGIT",
+        "archival_allowed": false
+      },
+      "q3a_capital_increase_adjustment": {
+        "choice": "Accept PARTIAL (no raw price available)",
+        "rationale": "30 SUSPECTED symbols stay SUSPECTED; not promoted to VERIFIED"
+      },
+      "q3b_gold_exact_dates": {
+        "choice": "Exact dates required; record limitation",
+        "rationale": "M1..M5 labels do not prove same-day alignment"
+      },
+      "q4_r05_scope": {
+        "choice": "Option C — verify label alignment only",
+        "rationale": "no claim of temporal precision until exact dates available"
+      },
+      "q5_r07_r08_scope": {
+        "choice": "Option A — additive fields only",
+        "rationale": "no formula changes; any formula change requires separate approval"
+      }
+    },
+    "execution_conditions": [
+      "Option C means distinct names/units per formula, NOT mixing",
+      "R05 must not guess window lengths; only label consistency",
+      "Legacy file stays intact until consumers audited",
+      "No change to final_score, weights, fh, TRADING_VALIDATED",
+      "R07/R08 add fields only; formula changes need separate approval"
+    ]
+  },
+  "partial_limitations": {
+    "capital_increase_adjustment": {
+      "status": "PARTIAL",
+      "known": "30 SUSPECTED, 87 VERIFIED in split audit",
+      "unknown": "whether adjustment is applied once or twice",
+      "blocker": "raw (unadjusted) price file not available",
+      "accepted_by_owner": true,
+      "policy": "SUSPECTED symbols must NOT be promoted to VERIFIED until raw price is available"
+    },
+    "gold_exact_dates": {
+      "status": "PARTIAL",
+      "known": "M1..M5 labels align between index, gold, benchmark",
+      "unknown": "exact calendar date of each observation",
+      "blocker": "FIS_GOLD_DATA.json has no date fields",
+      "accepted_by_owner": true,
+      "policy": "Do NOT claim same-day alignment; temporal validity remains LABEL_ONLY_NO_CALENDAR"
+    }
+  },
+  "r07_r08_scope_constraint": {
+    "constraint": "ADDITIVE_ONLY",
+    "rationale": "owner Q5 = Option A: add fields, do not change formulas",
+    "allowed": [
+      "add new fields to output",
+      "add new sections to reports",
+      "add documentation"
+    ],
+    "forbidden_without_separate_approval": [
+      "modify any existing formula",
+      "change field names of existing outputs",
+      "change units or semantics of existing fields",
+      "modify final_score, weights, fh, TRADING_VALIDATED"
+    ],
+    "regression_test_required_before_any_formula_change": true
+  },
+  "window_semantics": {
+    "O-86_resolution": {
+      "decision": "3m = O2 -> O5 (3-month span)",
+      "effective_date": "2026-10-24",
+      "registry_id": "O-86",
+      "rationale": "3m = 3 calendar-month span. Code uses O2 -> O5 in gui_core._recompute_alpha_after_benchmark. Prior versions used O3 -> O5 (2-month span) which was semantically incorrect for a 3m label.",
+      "windows": {
+        "1m": {
+          "from": "O4",
+          "to": "O5",
+          "steps": 1
+        },
+        "3m": {
+          "from": "O2",
+          "to": "O5",
+          "steps": 3
+        },
+        "5m": {
+          "from": "O1",
+          "to": "O5",
+          "steps": 4,
+          "note": "requires 6 periods for true 5m; null when insufficient"
+        }
+      },
+      "applies_to": [
+        "FIS_INDEX_COMPARISON_MONTHLY.json",
+        "FIS_INDEX_COMPARISON.json (legacy)"
+      ],
+      "decided_by": "owner (Q4 amended)",
+      "reference": "FIS_INVESTIGATION_LOG.md O-86 / X-21 / D-04"
+    }
+  },
+  "_previous_version": "1.2.0",
+  "approval_2026_10_31": {
+    "decision": "D-04 FLAGGED_AND_INCLUDED",
+    "rationale": "Owner chose warning-flag-and-include over null-and-exclude.",
+    "does_not_affect": [
+      "final_score",
+      "stars",
+      "recommendation",
+      "risk_level",
+      "fh weight",
+      "TRADING_VALIDATED",
+      "lambda"
+    ]
+  },
+  "_supersedes": "1.3.0",
+  "_updated_at_utc": "2026-11-08T19:41:05.904753+00:00",
+  "_updated_by_patch": "app_F15_contract_v14",
+  "_updated_reason": "Price Integrity Trust Model (ADR-026): 3-field classification, config-driven thresholds, bug 3.2 fix, skip-null KEGOL fix",
+  "price_integrity_trust_model": {
+    "schema_version": "price_integrity_trust_model/v1",
+    "applies_to": [
+      "vs_index",
+      "vs_gold"
+    ],
+    "reference_adr": "ADR-026",
+    "reference_patch_list": [
+      "D",
+      "E",
+      "E2",
+      "F",
+      "G",
+      "F07",
+      "F09b",
+      "F11c",
+      "F12",
+      "F13",
+      "F14"
+    ],
+    "trust_status_enum": {
+      "values": [
+        "VERIFIED",
+        "REVIEW_REQUIRED",
+        "SUSPECTED",
+        "INVALID"
+      ],
+      "meaning": {
+        "VERIFIED": "Data source trustworthy; no suspicious jump detected",
+        "REVIEW_REQUIRED": "Suspicious jump 50-100% with continuity; needs manual inspection or Codal verification",
+        "SUSPECTED": "Suspicious jump with isolation_ratio >= 3.0, OR any jump >= 100%, OR extreme without continuity evidence",
+        "INVALID": "Data error confirmed (NaN, missing price, unparseable, or owner-declared invalid)"
+      }
+    },
+    "return_pattern_enum": {
+      "values": [
+        "NORMAL",
+        "LARGE_CONTINUOUS",
+        "LARGE_ISOLATED",
+        "EXTREME"
+      ],
+      "meaning": {
+        "NORMAL": "max_abs_jump < suspect_threshold (0.50)",
+        "LARGE_CONTINUOUS": "0.50 <= max_abs_jump < 1.00 AND isolation_ratio < 3.0",
+        "LARGE_ISOLATED": "0.50 <= max_abs_jump < 1.00 AND isolation_ratio >= 3.0",
+        "EXTREME": "max_abs_jump >= 1.00"
+      },
+      "isolation_ratio_definition": "max_abs_jump / median_abs_jump across transitions; requires >= min_transitions_for_median (default 3)"
+    },
+    "thresholds": {
+      "suspect_threshold": 0.5,
+      "extreme_threshold": 1.0,
+      "isolation_ratio_threshold": 3.0,
+      "min_transitions_for_median": 3,
+      "verified_exempt_from_fresh_jump": false
+    },
+    "eligible_for_ranking_formula": "trust_status == 'VERIFIED'",
+    "eligible_for_ranking_override": "trust_override.json can elevate eligible_for_ranking=True for any symbol in verified_symbols list (owner-approved)",
+    "masking_policy": {
+      "VERIFIED": {
+        "alpha_Xm": "= alpha_Xm_raw",
+        "usable": "= alpha_Xm",
+        "warning": null
+      },
+      "REVIEW_REQUIRED": {
+        "alpha_Xm": "= alpha_Xm_raw",
+        "usable": "null",
+        "warning": "UNVERIFIED_DATA"
+      },
+      "SUSPECTED": {
+        "alpha_Xm": "null",
+        "alpha_Xm_raw": "preserved",
+        "usable": "null",
+        "warning": "SUSPECTED_PRICE_JUMP"
+      },
+      "INVALID": {
+        "alpha_Xm": "null",
+        "alpha_Xm_raw": "null",
+        "usable": "null",
+        "warning": "INVALID_DATA"
+      }
+    },
+    "display_matrix": {
+      "VERIFIED": "show number, no badge",
+      "REVIEW_REQUIRED": "show number + U+26A0 prefix, yellow bg (#fef3c7)",
+      "SUSPECTED": "show 'U+26A0 N/A (suspected split)', red bg (#fadbd8)",
+      "INVALID": "show 'U+2014 [data error]', grey bg (#ecf0f1)"
+    },
+    "source": {
+      "config_key": "core_base.DEFAULT_CONFIG.price_integrity",
+      "data_file": "FIS_INDEX_COMPARISON_MONTHLY.json",
+      "schema_version_of_data": "index_comparison_monthly/v4"
+    },
+    "backward_compatibility": {
+      "v1_3_0_alpha_status_field": {
+        "verified": "-> VERIFIED + NORMAL",
+        "suspected": "-> SUSPECTED + LARGE_ISOLATED (or EXTREME)",
+        "unverified": "-> REVIEW_REQUIRED + LARGE_CONTINUOUS"
+      },
+      "note": "v1.3.0 did not distinguish trust_status from return_pattern. New consumers use new fields; old consumers reading alpha_status still work via legacy mapping in gui_display._TRUST_V2_MAP."
+    },
+    "known_limitations": [
+      "Codal corporate-action data NOT yet integrated",
+      "Gold data M6 not yet available (stale to M5)",
+      "TELISE/KEPARS/SESHARGH remain SUSPECTED pending Codal",
+      "Trust model has no PENDING_REVIEW state (uses REVIEW_REQUIRED instead)"
+    ]
+  },
+  "_history": [
+    {
+      "version": "1.4.0",
+      "from_version": "1.3.0",
+      "date": "2026-11-08T19:41:05.904778+00:00",
+      "patch": "app_F15",
+      "summary": "Added price_integrity_trust_model section; bumped contract_version to 1.4.0"
+    }
+  ]
+}

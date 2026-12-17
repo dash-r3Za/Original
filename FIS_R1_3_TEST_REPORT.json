@@ -1,0 +1,16 @@
+{
+  "schema": "FIS_R1_3_TEST_REPORT/v1",
+  "release_id": "FIS-FAIR-SCORING-SHADOW-R1.3-20261207",
+  "pytest_total": 286,
+  "pytest_passed": 286,
+  "pytest_failed": 0,
+  "new_r1_3_tests": 8,
+  "compileall": "PASS",
+  "final_shadow_smoke": "PASS",
+  "system_preflight": "PASS",
+  "monthly_M_identity": "PASS",
+  "android_pydroid3_acceptance": "PENDING_USER_DEVICE_RUN",
+  "economic_walk_forward_validation": "PENDING",
+  "production_authority": "SHADOW_ONLY_OWNER_APPROVAL_REQUIRED",
+  "production_scoring_changed": false
+}

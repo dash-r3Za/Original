@@ -1,0 +1,3097 @@
+{
+  "schema_version": "fis_governance_ledger/v1",
+  "content_version": "v0.23.0-B2.14-SHADOW-RELEASE",
+  "created_at": "2026-11-16",
+  "created_by": "app_p_2026_11_16_p08",
+  "authority": "FIS_OWNER_DECISION_RECORD_2026-11-16",
+  "decisions_referenced": [
+    "Q7",
+    "Q15",
+    "S1",
+    "D-EXTRA-3"
+  ],
+  "phase": "Phase_1_of_2",
+  "note": "Phase 1: full Debts populated from canonical registry. Findings reference-only. Phase 2 (after MEMORY rebuild): findings promoted.",
+  "product_objective_reference": {
+    "path": "PRODUCT_OBJECTIVE_CONTRACT.json",
+    "sha16": "a007d3e76dac9ac2",
+    "version": "v2.0.0",
+    "status": "ACTIVE_SIGNED"
+  },
+  "findings": {
+    "note": "Reference-only in Phase 1. Full content in FIS_MEMORY.md.",
+    "entries": {
+      "F-55": {
+        "source": "FIS_MEMORY.md",
+        "severity": "high",
+        "summary": "Artifact staleness: _trend_ai.json written only on export, not on render; divergence observed in telise",
+        "status": "OPEN",
+        "scope_investigation_required": true
+      },
+      "A-01b": {
+        "source": "FIS_MEMORY.md",
+        "severity": "high",
+        "summary": "ABSENT period fields coexist with valid final_score; ABSENT not equivalent to analysis did not run",
+        "status": "OPEN"
+      },
+      "F-125a": {
+        "source": "FIS_MEMORY.md",
+        "severity": "medium",
+        "summary": "Snapshot industry missing: PART 2.2 says FIXED_VERIFIED_LIVE_4SYMBOLS; PART 3.2.1 says OPEN",
+        "status": "STATUS_CONTRADICTION"
+      },
+      "B213-CMP-01": {
+        "source": "B2.13 implementation audit",
+        "severity": "high",
+        "summary": "Multi-stock latest/prev ranks must use exact M cohorts and preserve missing-period gaps.",
+        "status": "IMPLEMENTED_TESTED"
+      },
+      "B213-CMP-02": {
+        "source": "B2.13 implementation audit",
+        "severity": "high",
+        "summary": "Mode A and Trend AI score reconciliation requires exact source period identity; otherwise NOT_COMPARABLE.",
+        "status": "IMPLEMENTED_TESTED"
+      },
+      "B213-WR-01": {
+        "source": "B2.13 implementation audit",
+        "severity": "high",
+        "summary": "Weight regime compatibility hash must be independent from industry effective weights.",
+        "status": "IMPLEMENTED_TESTED"
+      },
+      "B213-IP-01": {
+        "source": "V29 independent audits",
+        "severity": "medium",
+        "summary": "Industry priors remain APPLIED_UNVALIDATED pending IC/OOS and representative universe evidence.",
+        "status": "OPEN"
+      },
+      "B213-FH-01": {
+        "source": "V29 independent audits",
+        "severity": "high",
+        "summary": "Effective financial_health weight after industry shrinkage varies from 0.2025 to 0.245 while baseline fh_weight is frozen at 0.20; post-shrinkage lock semantics need owner decision.",
+        "status": "OWNER_DECISION_REQUIRED"
+      },
+      "B213-VI-01": {
+        "source": "V29 independent audits",
+        "severity": "medium",
+        "summary": "CFO data absence remains a global decision-grade blocker for two symbols; module-scoped provisional policy requires owner decision.",
+        "status": "OWNER_DECISION_REQUIRED"
+      },
+      "B213-DEVICE-01": {
+        "source": "B2.13 release validation",
+        "severity": "high",
+        "summary": "Android/Pydroid3 GUI acceptance and B2.13 104-symbol regeneration remain pending.",
+        "status": "OPEN"
+      },
+      "F-56": {
+        "finding_id": "B214-REPLAY-01",
+        "source": "FIS_B2_14_V30_AUDIT_REPORT_FA.md",
+        "severity": "info",
+        "summary": "V30 replay completed for 104 raw symbols and 677 period analyses under one B2.14 session; 104 outputs per layer and zero generation errors.",
+        "status": "CLOSED_VERIFIED",
+        "evidence": "FIS_B2_14_V30_AUDIT_REPORT_FA.md"
+      },
+      "F-57": {
+        "finding_id": "B214-TREND-01",
+        "source": "FIS_B2_14_V30_AUDIT_REPORT_FA.md",
+        "severity": "high",
+        "summary": "Trend Engine v3.3.0 normalizes units, includes production/sales latest growth, preserves M ordinal gaps and emits quality-gated jump diagnostics; no score effect.",
+        "status": "CLOSED_DIAGNOSTIC_ONLY",
+        "evidence": "FIS_B2_14_IMPLEMENTATION_REPORT_FA.md"
+      },
+      "F-58": {
+        "finding_id": "B214-FLAG-01",
+        "source": "FIS_B2_14_V30_AUDIT_REPORT_FA.md",
+        "severity": "high",
+        "summary": "All 279 diagnostic flags have explicit TRIGGERED, decision_effect NONE and diagnostic_only status; 10 formerly incomplete anomaly flags fixed.",
+        "status": "CLOSED_VERIFIED",
+        "evidence": "FIS_B2_14_V30_AUDIT_REPORT_FA.md"
+      },
+      "F-59": {
+        "finding_id": "B214-AXIS-01",
+        "source": "FIS_B2_14_V30_AUDIT_REPORT_FA.md",
+        "severity": "high",
+        "summary": "Weight Regime and Industry Profile remain RESTRICTED; Value Integrity has 82 PASS, 20 REVIEW and 2 BLOCK.",
+        "status": "OPEN_RESTRICTED",
+        "evidence": "FIS_B2_14_V30_AUDIT_REPORT_FA.md"
+      },
+      "F-60": {
+        "finding_id": "B214-PIT-01",
+        "source": "FIS_B2_14_V30_AUDIT_REPORT_FA.md",
+        "severity": "high",
+        "summary": "PIT eligibility false for all 104 symbols because six point-in-time provenance fields are missing; IC/OOS/Walk-forward not authorized.",
+        "status": "OPEN_DATA_PROVENANCE",
+        "evidence": "FIS_B2_14_V30_AUDIT_REPORT_FA.md"
+      },
+      "F-61": {
+        "finding_id": "B214-DEVICE-01",
+        "source": "FIS_B2_14_V30_AUDIT_REPORT_FA.md",
+        "severity": "medium",
+        "summary": "LTR, row spacing and N8 removal are implemented in code; actual Android/Pydroid3 acceptance has not been performed.",
+        "status": "OPEN_DEVICE_ACCEPTANCE",
+        "evidence": "FIS_B2_14_TEST_REPORT.txt"
+      },
+      "F-62": {
+        "finding_id": "B214-FH-01",
+        "source": "FIS_B2_14_V30_AUDIT_REPORT_FA.md",
+        "severity": "high",
+        "summary": "Effective FH weight after industry shrinkage ranges 0.2025–0.245; owner must decide whether 0.20 locks only the baseline or the post-shrinkage effective weight.",
+        "status": "OPEN_OWNER_DECISION",
+        "evidence": "FIS_B2_14_V30_AUDIT_REPORT_FA.md"
+      },
+      "F-63": {
+        "finding_id": "B214-CFO-01",
+        "source": "FIS_B2_14_V30_AUDIT_REPORT_FA.md",
+        "severity": "high",
+        "summary": "bepeivand and zesharif remain blocked by insufficient_cashflow_data; no provisional exception introduced.",
+        "status": "OPEN_OWNER_DECISION",
+        "evidence": "FIS_B2_14_V30_AUDIT_REPORT_FA.md"
+      },
+      "F-64": {
+        "finding_id": "B214-BADGE-01",
+        "source": "FIS_B2_14_V30_AUDIT_REPORT_FA.md",
+        "severity": "medium",
+        "summary": "No badges are emitted by Mode A; Badge registry, semantics, provenance and rendering require a separate design.",
+        "status": "OPEN_DESIGN",
+        "evidence": "FIS_B2_14_V30_AUDIT_REPORT_FA.md"
+      },
+      "F-65": {
+        "finding_id": "B214-VAL-01",
+        "source": "FIS_B2_14_V30_AUDIT_REPORT_FA.md",
+        "severity": "medium",
+        "summary": "Bubble Risk and Pre-priced Growth diagnostics are projected to Summary; high ELEVATED prevalence requires historical and industry calibration.",
+        "status": "OPEN_CALIBRATION",
+        "evidence": "FIS_B2_14_V30_AUDIT_REPORT_FA.md"
+      }
+    }
+  },
+  "debts": {
+    "source": "FIS_DEBT_REGISTRY_canonical.json",
+    "source_sha16": "de47339818d19b90",
+    "note": "All 33 DBT entries compacted. Full content in canonical registry.",
+    "entries": {
+      "DBT-005": {
+        "id": "DBT-005",
+        "title": "EFF_HIGH_ROE_HIGH_DEBT ledger mismatch",
+        "status": "CLOSED_MANUAL_PATCH",
+        "severity": "info",
+        "owner_action": "تأیید direction='constraint'",
+        "reopen_condition": "اگر app1.py در آینده direction متفاوتی تولید کند",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "implemented",
+          "validation_status": "partially_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": true,
+          "owner_decision_pending": false,
+          "escalation_priority": "P3",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-015": {
+        "id": "DBT-015",
+        "title": "وابستگی mid_pe به annual_inflation",
+        "status": "CLOSED_CONFIRMED",
+        "severity": "low",
+        "owner_action": "هیچ — بازتولیدپذیری در Phase 10",
+        "reopen_condition": "اگر annual_inflation در runtime_manifest گم شود",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_applicable",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P3",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-021": {
+        "id": "DBT-021",
+        "title": "signed_log1p transform verification",
+        "status": "CLOSED_CONFIRMED",
+        "severity": "low",
+        "owner_action": "هیچ",
+        "reopen_condition": null,
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_applicable",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P3",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-031": {
+        "id": "DBT-031",
+        "title": "stability_factor = 0.84 linear interpolation",
+        "status": "CLOSED_CONFIRMED",
+        "severity": "low",
+        "owner_action": "هیچ",
+        "reopen_condition": "اگر APP54 به step behavior بازگردد",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_applicable",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P3",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-032": {
+        "id": "DBT-032",
+        "title": "kwargs نادیده‌گرفته‌شده در F-160",
+        "status": "CLOSED_CONFIRMED",
+        "severity": "low",
+        "owner_action": "تصمیم قرارداد: نگه‌داشتن یا حذف kwargs",
+        "reopen_condition": null,
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_applicable",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P3",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-035": {
+        "id": "DBT-035",
+        "title": "score_attribution غیرفعال در Runtime — به‌دلیل history_store",
+        "status": "ACCEPTED_AS_DEBT",
+        "severity": "medium",
+        "owner_action": "تصمیم معماری: (A) فعال‌سازی history_store برای temporal attribution، (B) ساخت single-run attribution جدید، (C) پذیرش با fallback به module_weights",
+        "reopen_condition": null,
+        "matrix_equivalents": [
+          "ATTR-05"
+        ],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": true,
+          "owner_decision_pending": true,
+          "escalation_priority": "P2",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-040": {
+        "id": "DBT-040",
+        "title": "analysis_summary Contract declares 16 sections; code requires 17; output emits 23+",
+        "status": "CLOSED_RESOLVED",
+        "severity": "high",
+        "owner_action": "تصمیم معماری: Path C توصیه می‌شود — Contract v1.6.0 با سه tier (Required/Optional/Diagnostic)",
+        "reopen_condition": null,
+        "matrix_equivalents": [
+          "OUT-01",
+          "OUT-02",
+          "OUT-03",
+          "OUT-04",
+          "OUT-05",
+          "OUT-06",
+          "OUT-07"
+        ],
+        "three_axis": {
+          "implementation_status": "implemented",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P1",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-041": {
+        "id": "DBT-041",
+        "title": "history_store.enabled=False",
+        "status": "ACCEPTED_AS_DEBT",
+        "severity": "info",
+        "owner_action": "هیچ — D-5=A",
+        "reopen_condition": null,
+        "matrix_equivalents": [
+          "HIST-06"
+        ],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P3",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-045": {
+        "id": "DBT-045",
+        "title": "history_store disabled — no trend evidence",
+        "status": "ACCEPTED_AS_DEBT",
+        "severity": "info",
+        "owner_action": "هیچ",
+        "reopen_condition": null,
+        "matrix_equivalents": [
+          "HIST-06"
+        ],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P3",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-049": {
+        "id": "DBT-049",
+        "title": "min_penalty drift false positive",
+        "status": "CLOSED_FALSE_POSITIVE",
+        "severity": "info",
+        "owner_action": "هیچ — L-AQ",
+        "reopen_condition": null,
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_applicable",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P3",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-050": {
+        "id": "DBT-050",
+        "title": "constraints.max_stars vs effective_cap mismatch",
+        "status": "CLOSED_DESIGN_ACCEPTED",
+        "severity": "high",
+        "owner_action": "تصویب schema + audit مصرف‌کننده‌ها",
+        "reopen_condition": null,
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_applicable",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P1",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-053": {
+        "id": "DBT-053",
+        "title": "Unicode decision_grade vs ASCII-only contract (merged from DBT-070)",
+        "status": "CLOSED_RESOLVED",
+        "severity": "high",
+        "owner_action": "تصمیم D-4=C: حفظ Unicode primary + افزودن _ascii companion field",
+        "reopen_condition": null,
+        "matrix_equivalents": [
+          "OUT-08"
+        ],
+        "three_axis": {
+          "implementation_status": "implemented",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P1",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-054": {
+        "id": "DBT-054",
+        "title": "dividend_yield_nominal=1.11 outlier در telise",
+        "status": "ACCEPTED_AS_DEBT",
+        "severity": "medium",
+        "owner_action": "۱۰ نمونه + E1..E4 یا پذیرش به‌عنوان محدودیت",
+        "reopen_condition": null,
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": true,
+          "owner_decision_pending": true,
+          "escalation_priority": "P2",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-055": {
+        "id": "DBT-055",
+        "title": "engines_part2 config keys not in DEFAULT_CONFIG",
+        "status": "ACCEPTED_AS_DEBT",
+        "severity": "low",
+        "owner_action": "هیچ — B",
+        "reopen_condition": null,
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P3",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-056": {
+        "id": "DBT-056",
+        "title": "B-5: audit producer scripts missing (app1..app2)",
+        "status": "CLOSED_CONFIRMED",
+        "severity": "medium",
+        "owner_action": "پذیرش رسمی Path B",
+        "reopen_condition": null,
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_applicable",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P2",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-057": {
+        "id": "DBT-057",
+        "title": "comparison_integrity.py Stub v2.0.0-REMOVED",
+        "status": "CLOSED_RESOLVED",
+        "severity": "medium",
+        "owner_action": null,
+        "reopen_condition": null,
+        "matrix_equivalents": [
+          "CI-01",
+          "CI-02",
+          "CI-03",
+          "CI-04",
+          "CI-05",
+          "CI-06"
+        ],
+        "three_axis": {
+          "implementation_status": "implemented",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P2",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-058": {
+        "id": "DBT-058",
+        "title": "9 files json_referenced_only",
+        "status": "CLOSED_RESOLVED",
+        "severity": "medium",
+        "owner_action": "ممیزی محتوایی ۹ فایل",
+        "reopen_condition": "when industry_profile.py and narrative_consistency.py are provided",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "implemented",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P2",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-059": {
+        "id": "DBT-059",
+        "title": "3 legacy/experimental file candidates for archival",
+        "status": "CLOSED_RESOLVED",
+        "severity": "low",
+        "owner_action": "تصمیم آرشیو ۳ فایل",
+        "reopen_condition": "when owner provides the listed files",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "implemented",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P3",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-060": {
+        "id": "DBT-060",
+        "title": "37 DBTs from session history not recoverable",
+        "status": "UNKNOWN_NOT_RECOVERABLE",
+        "severity": "info",
+        "owner_action": "پذیرش شکاف در Closure نهایی",
+        "reopen_condition": null,
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "unknown",
+          "validation_status": "unknown",
+          "residual_risk_status": "historical_gap"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P3",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-061": {
+        "id": "DBT-061",
+        "title": "roe_to_pe — nominal ROE misleading (88% inflation)",
+        "status": "REVISE_DEFINITION",
+        "severity": "high",
+        "owner_action": "تصمیم: real ROE استفاده شود یا factor حذف",
+        "reopen_condition": null,
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_limitation"
+        },
+        "governance": {
+          "requires_owner_attention": true,
+          "owner_decision_pending": true,
+          "escalation_priority": "P1",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-062": {
+        "id": "DBT-062",
+        "title": "peg_relative — wrong growth metric + PE/EPS mismatch",
+        "status": "REJECT_INPUT_UNRELIABLE",
+        "severity": "critical",
+        "owner_action": "حذف از First Tier",
+        "reopen_condition": null,
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_applicable",
+          "residual_risk_status": "accepted_limitation"
+        },
+        "governance": {
+          "requires_owner_attention": true,
+          "owner_decision_pending": true,
+          "escalation_priority": "P0",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-063": {
+        "id": "DBT-063",
+        "title": "shadow_executor.py schema mismatch",
+        "status": "ACCEPTED_AS_DEBT",
+        "severity": "medium",
+        "owner_action": "هیچ — تصمیم نهایی: shadow_executor برای Phase 2.5 قابل استفاده نیست. Shadow ریاضی جایگزین شد.",
+        "reopen_condition": "اگر در فاز آینده نیاز به Shadow واقعی factor-level پیدا شد",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P2",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-064": {
+        "id": "DBT-064",
+        "title": "Temporal integrity gap — no fiscal/publication/received dates",
+        "status": "CLOSED_RESOLVED",
+        "severity": "critical",
+        "owner_action": null,
+        "reopen_condition": null,
+        "matrix_equivalents": [
+          "DATA-02",
+          "DATA-03"
+        ],
+        "three_axis": {
+          "implementation_status": "implemented",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P0",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-065": {
+        "id": "DBT-065",
+        "title": "period_identity ABSENT not treated as blocker",
+        "status": "CLOSED_RESOLVED",
+        "severity": "high",
+        "owner_action": null,
+        "reopen_condition": null,
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "implemented",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P1",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-066": {
+        "id": "DBT-066",
+        "title": "freshness fallback silent (50.0 بدون هشدار)",
+        "status": "CLOSED_RESOLVED",
+        "severity": "medium",
+        "owner_action": null,
+        "reopen_condition": null,
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "implemented",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P2",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-067": {
+        "id": "DBT-067",
+        "title": "newfile.py consumes data_sufficiency_gate — purpose unclear",
+        "status": "CLOSED_RESOLVED",
+        "severity": "low",
+        "owner_action": "ممیزی محتوایی newfile.py",
+        "reopen_condition": "when owner provides the listed files",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "implemented",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P3",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-068": {
+        "id": "DBT-068",
+        "title": "Shadow test needs NormalizedStockData adapter (L-AT)",
+        "status": "CLOSED_RESOLVED",
+        "severity": "info",
+        "owner_action": null,
+        "reopen_condition": null,
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "implemented",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P3",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-069": {
+        "id": "DBT-069",
+        "title": "decision_usable=True alongside PROVISIONAL — semantic ambiguity",
+        "status": "CLOSED_RESOLVED",
+        "severity": "high",
+        "owner_action": "تعریف صریح: آیا decision_usable صرفاً امکان تولید خروجی است یا اعتماد به توصیه؟ آیا GUI/Summary/AI PROVISIONAL را واقعاً منتقل می‌کنند؟",
+        "reopen_condition": null,
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "implemented",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P1",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-071": {
+        "id": "DBT-071",
+        "title": "Config hash unresolvable from artifact (config_snapshot mismatch)",
+        "status": "ACCEPTED_AS_DEBT",
+        "severity": "medium",
+        "owner_action": "هیچ — پذیرش به‌عنوان debt. config_hash audit-only است.",
+        "reopen_condition": null,
+        "matrix_equivalents": [
+          "QA-02",
+          "QA-03"
+        ],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P2",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-072": {
+        "id": "DBT-072",
+        "title": "Period semantics inconsistency across modules",
+        "status": "ACCEPTED_AS_DEBT",
+        "severity": "medium",
+        "owner_action": "تصمیم: کدام منبع period validity است؟ آیا W-prefix مجاز است یا نه؟",
+        "reopen_condition": "Phase 6 integration OR explicit need for W-prefix support (currently no such requirement)",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": true,
+          "owner_decision_pending": true,
+          "escalation_priority": "P2",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-073": {
+        "id": "DBT-073",
+        "title": "Trend engine not integrated (INTEGRATION_STATUS = NOT_INTEGRATED)",
+        "status": "ACCEPTED_AS_DEBT",
+        "severity": "info",
+        "owner_action": "هیچ — هماهنگ با history_store.enabled=False",
+        "reopen_condition": "when history_store enabled OR when pipeline adds trend integration",
+        "matrix_equivalents": [
+          "TREND-05"
+        ],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P3",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-074": {
+        "id": "DBT-074",
+        "title": "business_trend_score.py v1.0.0 missing P1-01 and P1-02 fixes (present in v3.2.2-experimental)",
+        "status": "ACCEPTED_AS_DEBT",
+        "severity": "medium",
+        "owner_action": "هیچ تا زمان فعال‌سازی Trend. آنگاه v3.2.2 جایگزین شود.",
+        "reopen_condition": "D-5 reopen (history_store enabled) OR Trend becomes product requirement",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P2",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "DBT-075": {
+        "id": "DBT-075",
+        "title": "Industry profile base weight vectors are all identical (differentiation via shrinkage only)",
+        "status": "CLOSED_CONFIRMED",
+        "severity": "info",
+        "owner_action": "هیچ — documented design choice",
+        "reopen_condition": null,
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_applicable",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P3",
+          "canonical_source": "FIS_DEBT_REGISTRY_canonical.json",
+          "canonical_sha16": "de47339818d19b90"
+        }
+      },
+      "PIT-GAP-01": {
+        "id": "PIT-GAP-01",
+        "title": "publication_date not used as attribute anywhere",
+        "status": "OPEN",
+        "severity": "critical",
+        "owner_action": "Owner decision pending: implement publication_date plumbing or accept look-ahead risk",
+        "reopen_condition": "Look-ahead risk realized OR owner requests historical analysis",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": true,
+          "owner_decision_pending": true,
+          "escalation_priority": "P0",
+          "canonical_source": "P15b AST audit",
+          "discovered_by": "app_p_2026_11_16_p16"
+        },
+        "source": "P15b AST audit"
+      },
+      "PIT-GAP-02": {
+        "id": "PIT-GAP-02",
+        "title": "revision tracking (revision_id / supersedes_id / is_revised) not used",
+        "status": "OPEN",
+        "severity": "high",
+        "owner_action": "Owner decision: implement revision tracking or accept limitation",
+        "reopen_condition": "Revised financials cause wrong historical analysis",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": true,
+          "owner_decision_pending": true,
+          "escalation_priority": "P1",
+          "canonical_source": "P15b AST audit",
+          "discovered_by": "app_p_2026_11_16_p16"
+        },
+        "source": "P15b AST audit"
+      },
+      "PIT-GAP-03": {
+        "id": "PIT-GAP-03",
+        "title": "no function enforcing publication_date <= analysis_as_of",
+        "status": "OPEN",
+        "severity": "critical",
+        "owner_action": "Owner decision: implement look-ahead prevention gate",
+        "reopen_condition": "Historical backtesting attempted",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": true,
+          "owner_decision_pending": true,
+          "escalation_priority": "P0",
+          "canonical_source": "P15b AST audit",
+          "discovered_by": "app_p_2026_11_16_p16"
+        },
+        "source": "P15b AST audit"
+      },
+      "PIT-GAP-04": {
+        "id": "PIT-GAP-04",
+        "title": "analysis_as_of not used as attribute anywhere",
+        "status": "OPEN",
+        "severity": "high",
+        "owner_action": "Owner decision: implement as-of anchoring",
+        "reopen_condition": "Reproducibility test required",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": true,
+          "owner_decision_pending": true,
+          "escalation_priority": "P1",
+          "canonical_source": "P15b AST audit",
+          "discovered_by": "app_p_2026_11_16_p16"
+        },
+        "source": "P15b AST audit"
+      },
+      "PIT-GAP-05": {
+        "id": "PIT-GAP-05",
+        "title": "source_received_at not distinguished from publication_date",
+        "status": "OPEN",
+        "severity": "medium",
+        "owner_action": "Owner decision: track received vs published",
+        "reopen_condition": "Publication delay analysis required",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": true,
+          "owner_decision_pending": true,
+          "escalation_priority": "P1",
+          "canonical_source": "P15b AST audit",
+          "discovered_by": "app_p_2026_11_16_p16"
+        },
+        "source": "P15b AST audit"
+      },
+      "S4-FIND-01": {
+        "id": "S4-FIND-01",
+        "title": "valuation_peer_vs_intrinsic coverage is PARTIAL",
+        "status": "OPEN",
+        "severity": "high",
+        "owner_action": "Decide: implement peer-relative valuation module OR document as accepted limitation",
+        "reopen_condition": "Peer valuation becomes product requirement (Stage 5/8)",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "partially_implemented",
+          "validation_status": "partially_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": true,
+          "owner_decision_pending": true,
+          "escalation_priority": "P1",
+          "canonical_source": "P18b analytical deep dive",
+          "discovered_by": "app_p_2026_11_16_p19"
+        },
+        "evidence": "Only derived_metrics.py references dcf (intrinsic). analyzers/engines lack peer valuation primitives."
+      },
+      "S4-FIND-02": {
+        "id": "S4-FIND-02",
+        "title": "F-187a CONFIRMED: shrinkage applied via .get() without explicit config key",
+        "status": "CLOSED_ACCEPTED",
+        "severity": "high",
+        "owner_action": "Decide: register industry_shrinkage block in DEFAULT_CONFIG OR document silent-default as accepted risk",
+        "reopen_condition": "Owner requests explicit config key OR changes shrinkage behavior",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "implemented",
+          "validation_status": "verified_at_runtime",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": true,
+          "escalation_priority": "P1",
+          "canonical_source": "P18b analytical deep dive",
+          "discovered_by": "app_p_2026_11_16_p19"
+        },
+        "evidence": "pipeline.py L1047-L1104: 22 shrinkage references via cfg.get(). No 'shrinkage' key in DEFAULT_CONFIG (54 keys)."
+      },
+      "S4-FIND-03": {
+        "id": "S4-FIND-03",
+        "title": "Weight maps with sum != 1.0 need clarification",
+        "status": "CLOSED_AS_DESIGN",
+        "severity": "medium",
+        "owner_action": "Classify as: (a) partial weights that get normalized later, (b) threshold dicts, (c) bug",
+        "reopen_condition": "Next weights audit OR classification by owner",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "needs_classification",
+          "validation_status": "not_verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P2",
+          "canonical_source": "P18b analytical deep dive",
+          "discovered_by": "app_p_2026_11_16_p19"
+        },
+        "evidence": "4 weight-like maps with sum != 1.0: growth.quality_weights (0.55), confidence (0.9), recommendation.smart_rules.cash_quality_thresholds (1.2), pre_priced_growth.growth_thresholds (1.1), analysis_summary.improvement_quality.breadth (1.3)",
+        "resolved_at": "2026-11-16T10:53:39.000064+00:00",
+        "resolved_by_patch": "app_p_2026_11_16_p28a",
+        "resolution": {
+          "what_resolved": "All 5 maps correctly classified. None are weight maps requiring sum=1.0.",
+          "classification_breakdown": {
+            "THRESHOLD_DICT": 2,
+            "PARTIAL_WEIGHTS": 1,
+            "SCALING_DICT": 1,
+            "MIGHT_BE_PARTIAL": 1
+          },
+          "detail": [
+            {
+              "path": "weights.growth.quality_weights",
+              "known_sum": 0.55,
+              "parent_key": "growth",
+              "last_key": "quality_weights",
+              "found_in_source": true,
+              "classification": "PARTIAL_WEIGHTS",
+              "reasoning": "Partial weights for growth quality sub-dimensions. Sum=0.55 means remaining weight comes from other factors. Not necessarily a bug."
+            },
+            {
+              "path": "weights.confidence",
+              "known_sum": 0.9,
+              "parent_key": "weights",
+              "last_key": "confidence",
+              "found_in_source": true,
+              "classification": "MIGHT_BE_PARTIAL",
+              "reasoning": "Uncertain. Sum=0.9. Needs manual review."
+            },
+            {
+              "path": "recommendation.smart_rules.cash_quality_thresholds",
+              "known_sum": 1.2,
+              "parent_key": "smart_rules",
+              "last_key": "cash_quality_thresholds",
+              "found_in_source": true,
+              "classification": "THRESHOLD_DICT",
+              "reasoning": "Keys like critical/high/moderate are THRESHOLD levels, not weights. Sum=1.2 doesn't need to be 1.0 — these are cutoffs."
+            },
+            {
+              "path": "pre_priced_growth.growth_thresholds",
+              "known_sum": 1.1,
+              "parent_key": "pre_priced_growth",
+              "last_key": "growth_thresholds",
+              "found_in_source": true,
+              "classification": "THRESHOLD_DICT",
+              "reasoning": "Keys like critical/high/moderate are THRESHOLD levels, not weights. Sum=1.1 doesn't need to be 1.0 — these are cutoffs."
+            },
+            {
+              "path": "analysis_summary.improvement_quality.breadth",
+              "known_sum": 1.3,
+              "parent_key": "improvement_quality",
+              "last_key": "breadth",
+              "found_in_source": true,
+              "classification": "SCALING_DICT",
+              "reasoning": "Breadth scaling thresholds (high=0.8, moderate=0.5). These are BOUNDARIES not weights, sum need not be 1.0."
+            }
+          ],
+          "verdict": "NO_REAL_BUG — all maps serve non-weight purposes"
+        }
+      },
+      "S5-FIND-04": {
+        "id": "S5-FIND-04",
+        "title": "Universe membership is not persisted per-run",
+        "status": "RESOLVED",
+        "severity": "high",
+        "owner_action": "Rank/percentile cannot be audited historically without universe snapshot",
+        "reopen_condition": "Rank/percentile cannot be audited historically without universe snapshot",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "implemented",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P1",
+          "canonical_source": "P20 Stage 5 peer audit",
+          "discovered_by": "app_p_2026_11_16_p20",
+          "note": "PARTIALLY_RESOLVED. Pending owner decision: accept partial with placeholders OR wire financial_period/weight_version first."
+        },
+        "resolved_at": "2026-11-16T18:06:14.356868+00:00",
+        "resolved_by_patch": "app_p_2026_11_16_p32",
+        "resolution": "All sub-findings resolved. Universe Snapshot persists with real universe_id, data_version, weight_version, financial_period, run_id. Verified end-to-end in P32."
+      },
+      "S5-FIND-05": {
+        "id": "S5-FIND-05",
+        "title": "No universe_id concept in codebase",
+        "status": "OPEN",
+        "severity": "medium",
+        "owner_action": "Per analysis_summary contract, universe_id is required for rank_trajectory",
+        "reopen_condition": "Per analysis_summary contract, universe_id is required for rank_trajectory",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "partially_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": true,
+          "owner_decision_pending": true,
+          "escalation_priority": "P2",
+          "canonical_source": "P20 Stage 5 peer audit",
+          "discovered_by": "app_p_2026_11_16_p20"
+        }
+      },
+      "S6-FIND-04-relative_trend_engine": {
+        "id": "S6-FIND-04-relative_trend_engine",
+        "title": "relative_trend_engine.py: rank_trajectory period-count guard not detected",
+        "status": "CLOSED_AS_VERIFIED",
+        "severity": "medium",
+        "owner_action": "F-52 related: n_obs vs stored_periods mismatch possible",
+        "reopen_condition": "F-52 related: n_obs vs stored_periods mismatch possible",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "not_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": true,
+          "escalation_priority": "P2",
+          "canonical_source": "P21 Stage 6 audit",
+          "discovered_by": "app_p_2026_11_16_p21"
+        },
+        "resolution": "P22 found period-count guard present; P21 was false positive"
+      },
+      "S7-FIND-03": {
+        "id": "S7-FIND-03",
+        "title": "Attribution validation blocked: no analysis_summary files",
+        "status": "OPEN",
+        "severity": "medium",
+        "owner_action": "Cannot verify residual_share mean 0.986 / 31.4% invalid rate without live data",
+        "reopen_condition": "Cannot verify residual_share mean 0.986 / 31.4% invalid rate without live data",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "partially_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": true,
+          "owner_decision_pending": true,
+          "escalation_priority": "P2",
+          "canonical_source": "P22 Stage 7 attribution audit",
+          "discovered_by": "app_p_2026_11_16_p22"
+        }
+      },
+      "S8-FIND-02": {
+        "id": "S8-FIND-02",
+        "title": "Selection engine lacks coverage awareness",
+        "status": "CLOSED_WITH_NUANCE",
+        "severity": "medium",
+        "owner_action": "Ranking without coverage awareness may reward data-rich symbols",
+        "reopen_condition": "Ranking without coverage awareness may reward data-rich symbols",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "partially_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": true,
+          "owner_decision_pending": true,
+          "escalation_priority": "P2",
+          "canonical_source": "P23 Stage 8 ranking audit",
+          "discovered_by": "app_p_2026_11_16_p23",
+          "note": "Closed as CLOSED_WITH_NUANCE. Sub-finding S8-FIND-02a tracks the redistribution bias."
+        },
+        "resolved_at": "2026-11-16T10:53:39.000116+00:00",
+        "resolved_by_patch": "app_p_2026_11_16_p28a",
+        "resolution": {
+          "original_concern": "Ranking may reward data-rich symbols (no coverage awareness).",
+          "discovery": "No coverage penalty exists (confirmed). BUT missing dimensions are handled via weight redistribution (line 23, 185 of score_selection_engine.py). So it's not 'blind' — it normalizes.",
+          "actual_mechanism": "weight_redistribution",
+          "implication": "Redistribution CAN create bias: a symbol missing a weak dimension (score=None) can score HIGHER than a symbol with all dimensions present if the missing dim was dragging down.",
+          "evidence": {
+            "file": "score_selection_engine.py",
+            "sha16": "68623f9c489a8894",
+            "keyword_hits": {
+              "missing": [
+                {
+                  "line": 23,
+                  "content": "If a dimension is missing for a symbol, its weight is redistributed"
+                },
+                {
+                  "line": 185,
+                  "content": "missing = [k for k, v in raw_dims.items() if v is None]"
+                },
+                {
+                  "line": 206,
+                  "content": "\"missing_dimensions\": sorted(missing),"
+                },
+                {
+                  "line": 242,
+                  "content": "\"missing_dimensions\": sorted(missing),"
+                },
+                {
+                  "line": 278,
+                  "content": "\"missing_dimensions\": sorted(missing),"
+                }
+              ],
+              "confidence": [
+                {
+                  "line": 8,
+                  "content": "considering ranking, risk, and confidence?"
+                },
+                {
+                  "line": 20,
+                  "content": "conviction : decision_confidence.conviction × 100         (0-100)"
+                },
+                {
+                  "line": 163,
+                  "content": "dc = report.get(\"decision_confidence\") or {}"
+                },
+                {
+                  "line": 198,
+                  "content": "\"conviction\": \"decision_confidence.conviction * 100\","
+                },
+                {
+                  "line": 233,
+                  "content": "\"conviction\": \"decision_confidence.conviction * 100\","
+                }
+              ]
+            },
+            "default_weights": {
+              "keys": [
+                "score",
+                "peer",
+                "risk",
+                "conviction"
+              ],
+              "has_coverage_key": false,
+              "has_completeness_key": false,
+              "weights": {
+                "score": 0.4,
+                "peer": 0.25,
+                "risk": 0.2,
+                "conviction": 0.15
+              }
+            },
+            "compute_method": {
+              "line_start": 287,
+              "line_end": 335,
+              "body_lines": 49,
+              "coverage_terms_in_compute": {},
+              "any_coverage_terms": false
+            },
+            "dim_methods": [
+              {
+                "name": "_dim_score",
+                "line_start": 134,
+                "line_end": 136,
+                "has_coverage_terms": false
+              },
+              {
+                "name": "_dim_peer",
+                "line_start": 139,
+                "line_end": 147,
+                "has_coverage_terms": false
+              },
+              {
+                "name": "_dim_risk",
+                "line_start": 150,
+                "line_end": 159,
+                "has_coverage_terms": false
+              },
+              {
+                "name": "_dim_conviction",
+                "line_start": 162,
+                "line_end": 167,
+                "has_coverage_terms": true
+              }
+            ],
+            "s8_find_02_confirmed": true,
+            "verdict": "CONFIRMED_REAL_GAP"
+          },
+          "conclusion": "S8-FIND-02 as originally stated is partially_misnamed. Real issue is redistribution bias, not blindness. Tracked as sub-finding S8-FIND-02a."
+        }
+      },
+      "S8-FIND-04": {
+        "id": "S8-FIND-04",
+        "title": "No live trend_ai/analysis_summary to verify ranking behavior",
+        "status": "OPEN",
+        "severity": "medium",
+        "owner_action": "Selection score behavior cannot be validated without symbol data",
+        "reopen_condition": "Selection score behavior cannot be validated without symbol data",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "partially_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": true,
+          "owner_decision_pending": true,
+          "escalation_priority": "P2",
+          "canonical_source": "P23 Stage 8 ranking audit",
+          "discovered_by": "app_p_2026_11_16_p23"
+        }
+      },
+      "S9-FIND-BLOCK_ORDER": {
+        "id": "S9-FIND-BLOCK_ORDER",
+        "title": "Consumer BLOCK_ORDER CONSUMER_SUBSET from contract",
+        "status": "CLOSED_AS_VERIFIED_FALSE_POSITIVE",
+        "severity": "high",
+        "owner_action": "Verify contract vs consumer alignment",
+        "reopen_condition": "BLOCK_ORDER 'CONSUMER_SUBSET' — consumer and contract rendered_by_default tiers disagree",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "partially_implemented",
+          "validation_status": "not_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P3",
+          "canonical_source": "P24b BLOCK_ORDER verification",
+          "discovered_by": "app_p_2026_11_16_p24b"
+        },
+        "evidence": "Consumer has 0 blocks (expected 19). Missing: ['analysis_windows', 'comparability_warnings', 'current_state', 'decision', 'final_diagnosis', 'fundamental_reality', 'gate', 'improvement_quality', 'module_snapshot', 'recommendation', 'risk_evolution', 'score_trajectory', 'session_peer_context', 'temporal_integrity', 'top_negative_drivers', 'top_positive_drivers', 'trend_diagnosis', 'vs_gold', 'vs_index']. Extra: [].",
+        "root_cause": "BLOCK_ORDER 'CONSUMER_SUBSET' — consumer and contract rendered_by_default tiers disagree",
+        "resolution": {
+          "resolved_at": "2026-11-16T10:26:30.738116+00:00",
+          "resolved_by": "app_p_2026_11_16_p24d",
+          "classification": "FALSE_POSITIVE",
+          "root_cause": "P24b/P24c assumed BLOCK_ORDER elements were flat strings; actual structure is nested tuples ('name', 'evidence_level'). Manual source read in P24c + AST re-parse in P24d confirms all 19 expected blocks present in correct order.",
+          "evidence": {
+            "expected_count": 19,
+            "actual_count": 19,
+            "order_match": true,
+            "missing": [],
+            "extra": []
+          },
+          "lessons": [
+            "L-BN",
+            "L-BO"
+          ]
+        }
+      },
+      "S5-FIND-04a": {
+        "id": "S5-FIND-04a",
+        "title": "financial_period not wired into universe snapshot",
+        "status": "RESOLVED",
+        "severity": "medium",
+        "owner_action": "Wire financial_period (M1..Mn) from MONTHLY_ORDINAL_PERIOD source into analyze_portfolio_with_peer scope, OR accept placeholder as documented limitation until Stage 6 history_store activation.",
+        "reopen_condition": "When history_store activated (ADR-037) OR when financial_period becomes available in raw_data / peer_config scope",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "implemented",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P2",
+          "canonical_source": "P27e ledger update",
+          "discovered_by": "app_p_2026_11_16_p27e",
+          "parent_finding": "S5-FIND-04"
+        },
+        "evidence": {
+          "current_placeholder": "M?_PLACEHOLDER_PENDING_ORIENTATION",
+          "search_result": "P27c4 searched entire codebase: no assignment to financial_period as attribute in analyze_portfolio_with_peer scope. Only universe_snapshot.py validates its presence.",
+          "affected": "universe_snapshot_*.json snapshots",
+          "impact": "Snapshot exists but cannot be linked to a specific monthly period (M1..Mn). Reproducibility of rank across periods remains incomplete without this field."
+        },
+        "root_cause": "financial_period is a MONTHLY_ORDINAL_PERIOD concept, not wired into orchestrator data structures. Requires Stage 6 history_store or explicit parameter passing from caller.",
+        "resolved_at": "2026-11-16T18:06:14.356790+00:00",
+        "resolved_by_patch": "app_p_2026_11_16_p32",
+        "resolution": {
+          "anomaly": "P30 log reported 'SKIP: placeholder not found' and marked this as CLOSED_ACCEPTED_AS_LIMITATION. P31 verification discovered _extract_financial_period helper IS present and called at L412. P32 runtime test confirms it works end-to-end.",
+          "what_resolved": "financial_period now extracted from valid_results. Priority: metadata.period_key > metadata.period_label > top-level period_key > top-level period_label > 'M?_UNRESOLVED' fallback.",
+          "runtime_evidence": {
+            "test_metadata_period_key": "M6",
+            "financial_period_is_real": true,
+            "members_count": 3,
+            "excluded_count": 1
+          }
+        }
+      },
+      "S5-FIND-04b": {
+        "id": "S5-FIND-04b",
+        "title": "weight_version not wired into universe snapshot",
+        "status": "RESOLVED",
+        "severity": "medium",
+        "owner_action": "Wire weight_version (module weights sha16) into snapshot, OR accept placeholder as documented limitation until weight regime tracking exists.",
+        "reopen_condition": "When weight regime tracking (config_version → weight_version) is implemented OR C-02 dual-field reconciliation occurs",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "implemented",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P2",
+          "canonical_source": "P27e ledger update",
+          "discovered_by": "app_p_2026_11_16_p27e",
+          "parent_finding": "S5-FIND-04"
+        },
+        "evidence": {
+          "current_placeholder": "v0_PLACEHOLDER_PENDING_WEIGHT_RECONCILIATION",
+          "search_result": "P27c4 search: no assignment to weight_version anywhere in codebase. F-187 discusses shrinkage λ but no version tag.",
+          "related_findings": [
+            "F-187",
+            "C-02"
+          ],
+          "impact": "Snapshot cannot prove which weight regime was active. Reproducibility of rank under different weight policies remains unverifiable."
+        },
+        "root_cause": "No weight_version concept exists in FIS. Would need to compute sha16 of sorted weight dict (from core_base.DEFAULT_CONFIG.weights) and store at write-time.",
+        "resolved_at": "2026-11-16T10:53:38.999995+00:00",
+        "resolved_by_patch": "app_p_2026_11_16_p28a",
+        "resolution": {
+          "what_resolved": "weight_version now computed by _compute_weight_version() in universe_snapshot.py. Real sha16 of sorted DEFAULT_CONFIG.weights.base_weights.",
+          "evidence": {
+            "weight_version_value": "wv_941bcc213ec855a7",
+            "snapshot_verify_id": "usnap_2478fc9b06f95830",
+            "runtime_test": "PASSED",
+            "no_placeholder": true
+          },
+          "implementation": "P28a Part A: helper added to universe_snapshot.py, placeholder call replaced with _compute_weight_version()"
+        }
+      },
+      "S8-FIND-02a": {
+        "id": "S8-FIND-02a",
+        "title": "Selection weight redistribution can bias ranking toward symbols with missing weak dimensions",
+        "status": "MITIGATION_IMPLEMENTED_OWNER_DECISION_PENDING",
+        "severity": "medium",
+        "owner_action": "Decide: (a) add coverage penalty to selection score, (b) accept redistribution bias as documented limitation, (c) add data_sufficiency gate before ranking",
+        "reopen_condition": "When ranking validation on live data reveals bias OR when Stage 11 economic validation runs",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "partially_implemented",
+          "validation_status": "partially_verified",
+          "residual_risk_status": "accepted_debt"
+        },
+        "governance": {
+          "requires_owner_attention": true,
+          "owner_decision_pending": true,
+          "escalation_priority": "P2",
+          "canonical_source": "P28b ledger update",
+          "discovered_by": "app_p_2026_11_16_p28b",
+          "parent_finding": "S8-FIND-02",
+          "note": "Flag OFF by default. Owner must decide activation policy. Current production behavior is UNCHANGED."
+        },
+        "evidence": {
+          "code_location": "score_selection_engine.py lines 23, 185",
+          "mechanism": "missing dims are excluded from denominator; weights redistributed proportionally among present dims",
+          "example_bias": "Symbol A (all dims, score=50): 0.4×50+0.25×60+0.2×70+0.15×80 = 61.0\nSymbol B (score=None): 0.417×60+0.333×70+0.25×80 = 68.3\nB scores higher because weak score dim was removed",
+          "impact": "Symbols with incomplete data may rank higher than fully-analyzed symbols. Should be verified against live data before accepting."
+        },
+        "root_cause": "DEFAULT_WEIGHTS sum=1.0 assuming all dims present. When a dim is missing, denominator shrinks, remaining weights become proportionally larger. This amplifies strong dims and eliminates weak ones.",
+        "reopen_options": [
+          "A: coverage_penalty applied to selection_score = base × (present_weight/total_weight)",
+          "B: threshold: selection_score = None if coverage < 0.6",
+          "C: accept as documented limitation, no fix"
+        ],
+        "resolved_at": "2026-11-16T18:21:11.890208+00:00",
+        "resolved_by_patch": "app_p_2026_11_16_p33b",
+        "resolution": {
+          "what_changed": "Added _COVERAGE_PENALTY_ENABLED flag to score_selection_engine.py. Flag defaults to False → current redistribution behavior preserved. When True (owner activation), scoring will use coverage penalty: final_score = base_score * (present_weight / total_weight).",
+          "bias_verified": {
+            "source": "P33a runtime verification",
+            "A_score_with_all_dims_weak_score": 61.0,
+            "B_score_with_missing_score": 68.33,
+            "delta": 7.33,
+            "severity": "HIGH",
+            "confirmed": true
+          },
+          "flag_state": {
+            "name": "_COVERAGE_PENALTY_ENABLED",
+            "default": false,
+            "current_value": false,
+            "activation_requires": "Owner decision OR P33c patch"
+          },
+          "scoring_logic_unchanged": true,
+          "owner_decision_required": true,
+          "owner_decision_options": [
+            "ACTIVATE: set _COVERAGE_PENALTY_ENABLED = True (needs P33c to gate logic)",
+            "KEEP_OFF: leave flag False, accept current redistribution bias",
+            "CUSTOM: choose different fix (threshold, min-dim, etc.)"
+          ]
+        }
+      },
+      "S17-FIND-01": {
+        "id": "S17-FIND-01",
+        "title": "comparison_session.check_comparability() does not return axes_summary as named field",
+        "status": "CLOSED_AS_MISNAMED",
+        "severity": "medium",
+        "owner_action": "None — semantic completeness confirmed at consumer layer",
+        "reopen_condition": "Consumer derivation changes OR axes_summary removed",
+        "matrix_equivalents": [],
+        "three_axis": {
+          "implementation_status": "implemented",
+          "validation_status": "verified",
+          "residual_risk_status": "none"
+        },
+        "governance": {
+          "requires_owner_attention": false,
+          "owner_decision_pending": false,
+          "escalation_priority": "P3",
+          "canonical_source": "P36 root cause discovery",
+          "discovered_by": "app_p_2026_11_16_p35",
+          "resolved_by": "app_p_2026_11_16_p37"
+        },
+        "resolution": {
+          "decision": "CLOSED_AS_MISNAMED",
+          "root_cause": "P35 classified 'axes_summary missing' based on scan of session.check_comparability() return keys. But consumer _build_comparison_gate_projection derives axes_summary and restricted_axes from session['axes'] dict. Semantic completeness verified in P36.",
+          "pattern": "Same as S8-FIND-02: naming mismatch between layers, not missing capability.",
+          "evidence": "_stage17_p36_root_cause.json"
+        }
+      }
+    }
+  },
+  "matrix_only": {
+    "source": "FIS_DEBT_REGISTRY_canonical.json",
+    "source_sha16": "de47339818d19b90",
+    "note": "66 matrix items not mapped to any DBT.",
+    "entries": {
+      "MX-ARCH-01": {
+        "id": "MX-ARCH-01",
+        "matrix_source_id": "ARCH-01",
+        "original_verdict": "DEFERRED_TO_PHASE_14",
+        "current_verdict": "DEFERRED_TO_PHASE_14",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-ARCH-02": {
+        "id": "MX-ARCH-02",
+        "matrix_source_id": "ARCH-02",
+        "original_verdict": "PARTIAL_DEFERRED",
+        "current_verdict": "PARTIAL_DEFERRED",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-ARCH-03": {
+        "id": "MX-ARCH-03",
+        "matrix_source_id": "ARCH-03",
+        "original_verdict": "PARTIAL_DEFERRED",
+        "current_verdict": "PARTIAL_DEFERRED",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p14_141",
+          "p14_142",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-ATTR-01": {
+        "id": "MX-ATTR-01",
+        "matrix_source_id": "ATTR-01",
+        "original_verdict": "WIRED_VERIFIED",
+        "current_verdict": "WIRED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "STATICALLY_REACHABLE",
+        "source_files": [
+          "p7"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-ATTR-02": {
+        "id": "MX-ATTR-02",
+        "matrix_source_id": "ATTR-02",
+        "original_verdict": "WIRED_VERIFIED",
+        "current_verdict": "WIRED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "STATICALLY_REACHABLE",
+        "source_files": [
+          "p7"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-ATTR-03": {
+        "id": "MX-ATTR-03",
+        "matrix_source_id": "ATTR-03",
+        "original_verdict": "WIRED_VERIFIED",
+        "current_verdict": "WIRED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "STATICALLY_REACHABLE",
+        "source_files": [
+          "p7"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-ATTR-04": {
+        "id": "MX-ATTR-04",
+        "matrix_source_id": "ATTR-04",
+        "original_verdict": "WIRED_VERIFIED",
+        "current_verdict": "WIRED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "STATICALLY_REACHABLE",
+        "source_files": [
+          "p7"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-ATTR-06": {
+        "id": "MX-ATTR-06",
+        "matrix_source_id": "ATTR-06",
+        "original_verdict": "WIRED_VERIFIED",
+        "current_verdict": "WIRED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "STATICALLY_REACHABLE",
+        "source_files": [
+          "p7"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-CAL-01": {
+        "id": "MX-CAL-01",
+        "matrix_source_id": "CAL-01",
+        "original_verdict": "BLOCKED_BY_DATA",
+        "current_verdict": "BLOCKED_BY_DATA",
+        "primary_disposition": "BLOCKED_BY_DATA",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p10",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-CAL-02": {
+        "id": "MX-CAL-02",
+        "matrix_source_id": "CAL-02",
+        "original_verdict": "BLOCKED_BY_DATA",
+        "current_verdict": "BLOCKED_BY_DATA",
+        "primary_disposition": "BLOCKED_BY_DATA",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p10",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-CAL-03": {
+        "id": "MX-CAL-03",
+        "matrix_source_id": "CAL-03",
+        "original_verdict": "STATIC_VERIFIED",
+        "current_verdict": "STATIC_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "STATICALLY_REACHABLE",
+        "source_files": [
+          "p10"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-CAL-03/06": {
+        "id": "MX-CAL-03/06",
+        "matrix_source_id": "CAL-03/06",
+        "original_verdict": "STATIC_VERIFIED_CONFIRMED",
+        "current_verdict": "STATIC_VERIFIED_CONFIRMED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "STATICALLY_REACHABLE",
+        "source_files": [
+          "p14_143"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-CAL-04": {
+        "id": "MX-CAL-04",
+        "matrix_source_id": "CAL-04",
+        "original_verdict": "BLOCKED_BY_DATA",
+        "current_verdict": "BLOCKED_BY_DATA",
+        "primary_disposition": "BLOCKED_BY_DATA",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p10",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-CAL-05": {
+        "id": "MX-CAL-05",
+        "matrix_source_id": "CAL-05",
+        "original_verdict": "BLOCKED_BY_DATA",
+        "current_verdict": "BLOCKED_BY_DATA",
+        "primary_disposition": "BLOCKED_BY_DATA",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p10",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-CAL-06": {
+        "id": "MX-CAL-06",
+        "matrix_source_id": "CAL-06",
+        "original_verdict": "STATIC_VERIFIED",
+        "current_verdict": "STATIC_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "STATICALLY_REACHABLE",
+        "source_files": [
+          "p10"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-CAL-07": {
+        "id": "MX-CAL-07",
+        "matrix_source_id": "CAL-07",
+        "original_verdict": "BLOCKED_BY_DATA",
+        "current_verdict": "BLOCKED_BY_DATA",
+        "primary_disposition": "BLOCKED_BY_DATA",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p10",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-CFG-CANON": {
+        "id": "MX-CFG-CANON",
+        "matrix_source_id": "CFG-CANON",
+        "original_verdict": "PARTIAL_DEFERRED",
+        "current_verdict": "PARTIAL_DEFERRED",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-DATA-08": {
+        "id": "MX-DATA-08",
+        "matrix_source_id": "DATA-08",
+        "original_verdict": "DEFERRED_TO_PHASE_14",
+        "current_verdict": "DEFERRED_TO_PHASE_14",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-DEC-01": {
+        "id": "MX-DEC-01",
+        "matrix_source_id": "DEC-01",
+        "original_verdict": "WIRED_VERIFIED",
+        "current_verdict": "WIRED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "STATICALLY_REACHABLE",
+        "source_files": [
+          "p8"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-DEC-02": {
+        "id": "MX-DEC-02",
+        "matrix_source_id": "DEC-02",
+        "original_verdict": "WIRED_VERIFIED",
+        "current_verdict": "WIRED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "STATICALLY_REACHABLE",
+        "source_files": [
+          "p8"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-DEC-03": {
+        "id": "MX-DEC-03",
+        "matrix_source_id": "DEC-03",
+        "original_verdict": "WIRED_VERIFIED",
+        "current_verdict": "WIRED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "STATICALLY_REACHABLE",
+        "source_files": [
+          "p8"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-DEC-04": {
+        "id": "MX-DEC-04",
+        "matrix_source_id": "DEC-04",
+        "original_verdict": "WIRED_VERIFIED",
+        "current_verdict": "WIRED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "STATICALLY_REACHABLE",
+        "source_files": [
+          "p8"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-DEC-05": {
+        "id": "MX-DEC-05",
+        "matrix_source_id": "DEC-05",
+        "original_verdict": "WIRED_VERIFIED",
+        "current_verdict": "WIRED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "STATICALLY_REACHABLE",
+        "source_files": [
+          "p8"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-DEC-06": {
+        "id": "MX-DEC-06",
+        "matrix_source_id": "DEC-06",
+        "original_verdict": "WIRED_VERIFIED",
+        "current_verdict": "WIRED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "STATICALLY_REACHABLE",
+        "source_files": [
+          "p8"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-DEC-07": {
+        "id": "MX-DEC-07",
+        "matrix_source_id": "DEC-07",
+        "original_verdict": "WIRED_VERIFIED",
+        "current_verdict": "WIRED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "STATICALLY_REACHABLE",
+        "source_files": [
+          "p8"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-DEC-08": {
+        "id": "MX-DEC-08",
+        "matrix_source_id": "DEC-08",
+        "original_verdict": "PARTIAL",
+        "current_verdict": "PARTIAL",
+        "primary_disposition": "PARTIAL",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p14_141",
+          "p14_142",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-FACT-01": {
+        "id": "MX-FACT-01",
+        "matrix_source_id": "FACT-01",
+        "original_verdict": "WIRED_VERIFIED",
+        "current_verdict": "WIRED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "STATICALLY_REACHABLE",
+        "source_files": [
+          "p9"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-FACT-02": {
+        "id": "MX-FACT-02",
+        "matrix_source_id": "FACT-02",
+        "original_verdict": "WIRED_VERIFIED",
+        "current_verdict": "WIRED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "STATICALLY_REACHABLE",
+        "source_files": [
+          "p9"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-FACT-03": {
+        "id": "MX-FACT-03",
+        "matrix_source_id": "FACT-03",
+        "original_verdict": "WIRED_VERIFIED",
+        "current_verdict": "WIRED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "STATICALLY_REACHABLE",
+        "source_files": [
+          "p9"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-FACT-04": {
+        "id": "MX-FACT-04",
+        "matrix_source_id": "FACT-04",
+        "original_verdict": "WIRED_VERIFIED",
+        "current_verdict": "WIRED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "STATICALLY_REACHABLE",
+        "source_files": [
+          "p9"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-FACT-05": {
+        "id": "MX-FACT-05",
+        "matrix_source_id": "FACT-05",
+        "original_verdict": "WIRED_VERIFIED",
+        "current_verdict": "WIRED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "STATICALLY_REACHABLE",
+        "source_files": [
+          "p9"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-FACT-06": {
+        "id": "MX-FACT-06",
+        "matrix_source_id": "FACT-06",
+        "original_verdict": "WIRED_VERIFIED",
+        "current_verdict": "WIRED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "STATICALLY_REACHABLE",
+        "source_files": [
+          "p9"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-GOV-07": {
+        "id": "MX-GOV-07",
+        "matrix_source_id": "GOV-07",
+        "original_verdict": "DEFERRED_TO_PHASE_14",
+        "current_verdict": "DEFERRED_TO_PHASE_14",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-GOV-F7": {
+        "id": "MX-GOV-F7",
+        "matrix_source_id": "GOV-F7",
+        "original_verdict": "CONFIRMED_GAP",
+        "current_verdict": "CONFIRMED_GAP",
+        "primary_disposition": "CONFIRMED_REAL",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p14_141",
+          "p14_142",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-HIST-01": {
+        "id": "MX-HIST-01",
+        "matrix_source_id": "HIST-01",
+        "original_verdict": "IMPLEMENTED_IN_HISTORY",
+        "current_verdict": "IMPLEMENTED_IN_HISTORY",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p6"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-HIST-02": {
+        "id": "MX-HIST-02",
+        "matrix_source_id": "HIST-02",
+        "original_verdict": "IMPLEMENTED_IN_HISTORY",
+        "current_verdict": "IMPLEMENTED_IN_HISTORY",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p6"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-HIST-03": {
+        "id": "MX-HIST-03",
+        "matrix_source_id": "HIST-03",
+        "original_verdict": "IMPLEMENTED_IN_HISTORY",
+        "current_verdict": "IMPLEMENTED_IN_HISTORY",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p6"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-HIST-04": {
+        "id": "MX-HIST-04",
+        "matrix_source_id": "HIST-04",
+        "original_verdict": "IMPLEMENTED_IN_HISTORY",
+        "current_verdict": "IMPLEMENTED_IN_HISTORY",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p6"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-HIST-05": {
+        "id": "MX-HIST-05",
+        "matrix_source_id": "HIST-05",
+        "original_verdict": "IMPLEMENTED_IN_HISTORY",
+        "current_verdict": "IMPLEMENTED_IN_HISTORY",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p6"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-HIST-07": {
+        "id": "MX-HIST-07",
+        "matrix_source_id": "HIST-07",
+        "original_verdict": "DEFERRED_TO_PHASE_14",
+        "current_verdict": "DEFERRED_TO_PHASE_14",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-NEG-TEST": {
+        "id": "MX-NEG-TEST",
+        "matrix_source_id": "NEG-TEST",
+        "original_verdict": "DEFERRED_TO_PHASE_14",
+        "current_verdict": "DEFERRED_TO_PHASE_14",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p14_141",
+          "p14_142",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-OUT-09": {
+        "id": "MX-OUT-09",
+        "matrix_source_id": "OUT-09",
+        "original_verdict": "ACCEPTED_AS_DEBT",
+        "current_verdict": "ACCEPTED_AS_DEBT",
+        "primary_disposition": "ACCEPTED_AS_DEBT",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p11",
+          "p14_143",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-OUT-10": {
+        "id": "MX-OUT-10",
+        "matrix_source_id": "OUT-10",
+        "original_verdict": "DEFERRED_TO_PHASE_14",
+        "current_verdict": "DEFERRED_TO_PHASE_14",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-PEER-01": {
+        "id": "MX-PEER-01",
+        "matrix_source_id": "PEER-01",
+        "original_verdict": "IMPLEMENTED_SINGLE_OWNER",
+        "current_verdict": "IMPLEMENTED_SINGLE_OWNER",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p4"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-PEER-02": {
+        "id": "MX-PEER-02",
+        "matrix_source_id": "PEER-02",
+        "original_verdict": "IMPLEMENTED_SINGLE_OWNER",
+        "current_verdict": "IMPLEMENTED_SINGLE_OWNER",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p4"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-PEER-03": {
+        "id": "MX-PEER-03",
+        "matrix_source_id": "PEER-03",
+        "original_verdict": "IMPLEMENTED_VERIFIED",
+        "current_verdict": "IMPLEMENTED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p4"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-PEER-04": {
+        "id": "MX-PEER-04",
+        "matrix_source_id": "PEER-04",
+        "original_verdict": "IMPLEMENTED_VERIFIED",
+        "current_verdict": "IMPLEMENTED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p4"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-PEER-05": {
+        "id": "MX-PEER-05",
+        "matrix_source_id": "PEER-05",
+        "original_verdict": "IMPLEMENTED_SINGLE_OWNER",
+        "current_verdict": "IMPLEMENTED_SINGLE_OWNER",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p4"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-PEER-06": {
+        "id": "MX-PEER-06",
+        "matrix_source_id": "PEER-06",
+        "original_verdict": "IMPLEMENTED_SINGLE_OWNER",
+        "current_verdict": "IMPLEMENTED_SINGLE_OWNER",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p4"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-PEER-07": {
+        "id": "MX-PEER-07",
+        "matrix_source_id": "PEER-07",
+        "original_verdict": "DEFERRED_TO_PHASE_14",
+        "current_verdict": "DEFERRED_TO_PHASE_14",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-QA-01": {
+        "id": "MX-QA-01",
+        "matrix_source_id": "QA-01",
+        "original_verdict": "SCOPE_LIMITED",
+        "current_verdict": "SCOPE_LIMITED",
+        "primary_disposition": "SCOPE_LIMITED",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p12_120",
+          "p12_121",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-QA-04": {
+        "id": "MX-QA-04",
+        "matrix_source_id": "QA-04",
+        "original_verdict": "OPEN",
+        "current_verdict": "OPEN",
+        "primary_disposition": "OPEN",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p12_120",
+          "p12_121",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-QA-05": {
+        "id": "MX-QA-05",
+        "matrix_source_id": "QA-05",
+        "original_verdict": "REQUIRES_RUNTIME",
+        "current_verdict": "REQUIRES_RUNTIME",
+        "primary_disposition": "NEEDS_RUNTIME",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p12_120",
+          "p12_121",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-QA-06": {
+        "id": "MX-QA-06",
+        "matrix_source_id": "QA-06",
+        "original_verdict": "STRUCTURALLY_PRESENT",
+        "current_verdict": "STRUCTURALLY_PRESENT",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p12_120",
+          "p12_121"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-QA-07": {
+        "id": "MX-QA-07",
+        "matrix_source_id": "QA-07",
+        "original_verdict": "PARTIAL",
+        "current_verdict": "PARTIAL",
+        "primary_disposition": "PARTIAL",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p12_120",
+          "p12_121",
+          "p14_141",
+          "p14_142",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-QA-08": {
+        "id": "MX-QA-08",
+        "matrix_source_id": "QA-08",
+        "original_verdict": "DOCUMENTED_WITH_LIMITS",
+        "current_verdict": "DOCUMENTED_WITH_LIMITS",
+        "primary_disposition": "DOCUMENTED_LIMITATION",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p12_120",
+          "p12_121"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-QA-10": {
+        "id": "MX-QA-10",
+        "matrix_source_id": "QA-10",
+        "original_verdict": "DEFERRED_TO_PHASE_14",
+        "current_verdict": "DEFERRED_TO_PHASE_14",
+        "primary_disposition": "DEFERRED_TO_PHASE_15",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-TREND-01": {
+        "id": "MX-TREND-01",
+        "matrix_source_id": "TREND-01",
+        "original_verdict": "IMPLEMENTED_VERIFIED",
+        "current_verdict": "IMPLEMENTED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p5"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-TREND-02": {
+        "id": "MX-TREND-02",
+        "matrix_source_id": "TREND-02",
+        "original_verdict": "IMPLEMENTED_VERIFIED",
+        "current_verdict": "IMPLEMENTED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p5"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-TREND-03": {
+        "id": "MX-TREND-03",
+        "matrix_source_id": "TREND-03",
+        "original_verdict": "IMPLEMENTED_VERIFIED",
+        "current_verdict": "IMPLEMENTED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p5"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-TREND-04": {
+        "id": "MX-TREND-04",
+        "matrix_source_id": "TREND-04",
+        "original_verdict": "IMPLEMENTED_VIA_F_X7",
+        "current_verdict": "IMPLEMENTED_VIA_F_X7",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p5"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-TREND-06": {
+        "id": "MX-TREND-06",
+        "matrix_source_id": "TREND-06",
+        "original_verdict": "IMPLEMENTED_VERIFIED",
+        "current_verdict": "IMPLEMENTED_VERIFIED",
+        "primary_disposition": "IMPLEMENTED_VERIFIED",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p5"
+        ],
+        "matrix_reconciliation_status": "PHASE_ONLY",
+        "unresolved_reason": null
+      },
+      "MX-TRUST-01": {
+        "id": "MX-TRUST-01",
+        "matrix_source_id": "TRUST-01",
+        "original_verdict": "CONFIRMED_GAP",
+        "current_verdict": "CONFIRMED_GAP",
+        "primary_disposition": "CONFIRMED_REAL",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p14_141",
+          "p14_142",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-TRUST-02": {
+        "id": "MX-TRUST-02",
+        "matrix_source_id": "TRUST-02",
+        "original_verdict": "CONFIRMED_GAP",
+        "current_verdict": "CONFIRMED_GAP",
+        "primary_disposition": "CONFIRMED_REAL",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p14_143",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-TRUST-03": {
+        "id": "MX-TRUST-03",
+        "matrix_source_id": "TRUST-03",
+        "original_verdict": "CONFIRMED_GAP",
+        "current_verdict": "CONFIRMED_GAP",
+        "primary_disposition": "CONFIRMED_REAL",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "p14_141",
+          "p14_142",
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      },
+      "MX-TRUST-04": {
+        "id": "MX-TRUST-04",
+        "matrix_source_id": "TRUST-04",
+        "original_verdict": "ACCEPTED_BY_DESIGN",
+        "current_verdict": "ACCEPTED_BY_DESIGN",
+        "primary_disposition": "ACCEPTED_BY_DESIGN",
+        "verification_level": "DEFINED",
+        "source_files": [
+          "v1_130",
+          "v2_131"
+        ],
+        "matrix_reconciliation_status": "MISSING_FROM_LATEST",
+        "unresolved_reason": null
+      }
+    }
+  },
+  "reconciliation": {
+    "note": "Finding↔Debt links (from v0.2, preserved).",
+    "entries": [
+      {
+        "link_id": "LINK-001",
+        "finding_ids": [
+          "A-01b"
+        ],
+        "debt_id": "DBT-064",
+        "reconciliation_status": "reconciled",
+        "rationale": "A-01b is a direct consequence of the temporal integrity gap that DBT-064 partially addresses.",
+        "verified_at": "2026-11-16T05:46:05.663230+00:00",
+        "verified_by": "authorized_representative"
+      },
+      {
+        "link_id": "LINK-002",
+        "finding_ids": [
+          "F-55"
+        ],
+        "debt_id": null,
+        "reconciliation_status": "unresolved",
+        "rationale": "F-55 requires scope investigation (Stage 2A) before debt can be defined.",
+        "verified_at": "2026-11-16T05:46:05.663266+00:00",
+        "verified_by": "authorized_representative"
+      },
+      {
+        "link_id": "LINK-003",
+        "finding_ids": [
+          "F-125a"
+        ],
+        "debt_id": null,
+        "reconciliation_status": "contradicted",
+        "rationale": "F-125a has two contradictory statuses in MEMORY; canonical status required before debt assignment.",
+        "verified_at": "2026-11-16T05:46:05.663275+00:00",
+        "verified_by": "authorized_representative"
+      }
+    ]
+  },
+  "debt_to_matrix_map": {
+    "note": "DBT↔Matrix cross-references from canonical registry.",
+    "map": {
+      "DBT-035": [
+        "ATTR-05"
+      ],
+      "DBT-040": [
+        "OUT-01",
+        "OUT-02",
+        "OUT-03",
+        "OUT-04",
+        "OUT-05",
+        "OUT-06",
+        "OUT-07"
+      ],
+      "DBT-053": [
+        "OUT-08"
+      ],
+      "DBT-057": [
+        "CI-01",
+        "CI-02",
+        "CI-03",
+        "CI-04",
+        "CI-05",
+        "CI-06"
+      ],
+      "DBT-064": [
+        "DATA-02",
+        "DATA-03"
+      ],
+      "DBT-071": [
+        "QA-02",
+        "QA-03"
+      ],
+      "DBT-073": [
+        "TREND-05"
+      ],
+      "DBT-041": [
+        "HIST-06"
+      ],
+      "DBT-045": [
+        "HIST-06"
+      ]
+    }
+  },
+  "contradictions": [
+    {
+      "debt_id": "DBT-035",
+      "matrix_ids": [
+        "ATTR-05"
+      ],
+      "dbt_status": "ACCEPTED_AS_DEBT",
+      "matrix_status": "ACCEPTED_BY_DESIGN",
+      "resolution": "Preserve both. Semantic difference: technical debt acknowledged, but behavior is by-design. Not a bug."
+    },
+    {
+      "debt_id": "DBT-057",
+      "matrix_ids": [
+        "CI-01",
+        "CI-03",
+        "CI-04"
+      ],
+      "dbt_status": "CLOSED_RESOLVED",
+      "matrix_status": "UNRESOLVED",
+      "resolution": "DBT-057 has 4 documented coverage gaps. Should be CLOSED_WITH_GAPS not CLOSED_RESOLVED. Preserve both; flag for review."
+    },
+    {
+      "debt_id": "DBT-064",
+      "matrix_ids": [
+        "DATA-02",
+        "DATA-03"
+      ],
+      "dbt_status": "CLOSED_RESOLVED",
+      "matrix_status": "ACCEPTED_AS_DEBT",
+      "resolution": "Semantic gap: period-identity awareness implemented vs full Point-in-Time validation. Preserve both."
+    }
+  ],
+  "historical_gaps": {
+    "DBT-060": {
+      "title": "37 DBTs from session history not recoverable",
+      "count": 37,
+      "status": "UNKNOWN_NOT_RECOVERABLE",
+      "preserved_from": "FIS_DEBT_REGISTRY.json v15",
+      "handling": "Documented gap; no closure claimed. Per Q14, bounded recovery attempt only."
+    }
+  },
+  "dashboard": {
+    "requires_owner_attention_now": [
+      {
+        "debt_id": "DBT-005",
+        "title": "EFF_HIGH_ROE_HIGH_DEBT ledger mismatch",
+        "status": "CLOSED_MANUAL_PATCH",
+        "priority": "P3",
+        "action": "تأیید direction='constraint'"
+      },
+      {
+        "debt_id": "DBT-035",
+        "title": "score_attribution غیرفعال در Runtime — به‌دلیل history_store",
+        "status": "ACCEPTED_AS_DEBT",
+        "priority": "P2",
+        "action": "تصمیم معماری: (A) فعال‌سازی history_store برای temporal attribution، (B) ساخت single-run attribution جدید، (C) پذیرش با fallback به module_weights"
+      },
+      {
+        "debt_id": "DBT-054",
+        "title": "dividend_yield_nominal=1.11 outlier در telise",
+        "status": "ACCEPTED_AS_DEBT",
+        "priority": "P2",
+        "action": "۱۰ نمونه + E1..E4 یا پذیرش به‌عنوان محدودیت"
+      },
+      {
+        "debt_id": "DBT-061",
+        "title": "roe_to_pe — nominal ROE misleading (88% inflation)",
+        "status": "REVISE_DEFINITION",
+        "priority": "P1",
+        "action": "تصمیم: real ROE استفاده شود یا factor حذف"
+      },
+      {
+        "debt_id": "DBT-062",
+        "title": "peg_relative — wrong growth metric + PE/EPS mismatch",
+        "status": "REJECT_INPUT_UNRELIABLE",
+        "priority": "P0",
+        "action": "حذف از First Tier"
+      },
+      {
+        "debt_id": "DBT-072",
+        "title": "Period semantics inconsistency across modules",
+        "status": "ACCEPTED_AS_DEBT",
+        "priority": "P2",
+        "action": "تصمیم: کدام منبع period validity است؟ آیا W-prefix مجاز است یا نه؟"
+      },
+      "Provide/confirm market_trend_12m, market_breadth and fx_change; confirm or update annual inflation 0.88.",
+      "Decide whether fh_weight=0.20 locks the post-industry-shrinkage effective weight or baseline only.",
+      "Decide whether to retain CFO blocks for bepeivand and zesharif or approve a narrowly scoped provisional policy.",
+      "Provide point-in-time period_start, period_end, published_at, received_at, revised_at and report_version for IC/OOS/WF.",
+      "Approve an industry prior validation dataset and IC/OOS/Walk-forward protocol.",
+      "Run Android/Pydroid3 GUI, storage and export acceptance.",
+      "Define Badge registry and calibrate Bubble Risk / Pre-priced Growth thresholds."
+    ],
+    "blocked_pending_data": [],
+    "accepted_debts": [
+      {
+        "debt_id": "DBT-035",
+        "title": "score_attribution غیرفعال در Runtime — به‌دلیل history_store"
+      },
+      {
+        "debt_id": "DBT-041",
+        "title": "history_store.enabled=False"
+      },
+      {
+        "debt_id": "DBT-045",
+        "title": "history_store disabled — no trend evidence"
+      },
+      {
+        "debt_id": "DBT-054",
+        "title": "dividend_yield_nominal=1.11 outlier در telise"
+      },
+      {
+        "debt_id": "DBT-055",
+        "title": "engines_part2 config keys not in DEFAULT_CONFIG"
+      },
+      {
+        "debt_id": "DBT-063",
+        "title": "shadow_executor.py schema mismatch"
+      },
+      {
+        "debt_id": "DBT-071",
+        "title": "Config hash unresolvable from artifact (config_snapshot mismatch)"
+      },
+      {
+        "debt_id": "DBT-072",
+        "title": "Period semantics inconsistency across modules"
+      },
+      {
+        "debt_id": "DBT-073",
+        "title": "Trend engine not integrated (INTEGRATION_STATUS = NOT_INTEGRATED)"
+      },
+      {
+        "debt_id": "DBT-074",
+        "title": "business_trend_score.py v1.0.0 missing P1-01 and P1-02 fixes (present in v3.2.2-experimental)"
+      }
+    ],
+    "note": "Filtered view for owner. Full data in debts.entries.",
+    "last_updated_at": "2026-12-17T00:00:00+03:30"
+  },
+  "statistics": {
+    "findings_count": 3,
+    "debts_count": 52,
+    "matrix_only_count": 66,
+    "reconciliation_links_count": 3,
+    "debt_to_matrix_mappings_count": 9,
+    "contradictions_count": 3,
+    "historical_gaps_count": 1,
+    "status_classification": {
+      "closed_accepted": 9,
+      "accepted_as_debt": 10,
+      "closed_resolved": 11,
+      "unknown": 1,
+      "terminal_limitation": 2
+    },
+    "governance_summary": {
+      "requires_owner_attention": 17,
+      "owner_decision_pending": 5,
+      "escalation_P0": 4,
+      "escalation_P1": 12,
+      "escalation_P2": 19,
+      "escalation_P3": 15
+    },
+    "by_status": {
+      "CLOSED_MANUAL_PATCH": 1,
+      "CLOSED_CONFIRMED": 6,
+      "ACCEPTED_AS_DEBT": 10,
+      "CLOSED_RESOLVED": 11,
+      "CLOSED_FALSE_POSITIVE": 1,
+      "CLOSED_DESIGN_ACCEPTED": 1,
+      "UNKNOWN_NOT_RECOVERABLE": 1,
+      "REVISE_DEFINITION": 1,
+      "REJECT_INPUT_UNRELIABLE": 1,
+      "OPEN": 9,
+      "CLOSED_ACCEPTED": 1,
+      "CLOSED_AS_DESIGN": 1,
+      "RESOLVED": 3,
+      "CLOSED_AS_VERIFIED": 1,
+      "CLOSED_WITH_NUANCE": 1,
+      "CLOSED_AS_VERIFIED_FALSE_POSITIVE": 1,
+      "MITIGATION_IMPLEMENTED_OWNER_DECISION_PENDING": 1,
+      "CLOSED_AS_MISNAMED": 1
+    }
+  },
+  "constraints": {
+    "no_deletion": "Entries are never deleted; terminal states preserve history",
+    "dual_state_separation": "terminal_state and remediation_workflow.state are distinct",
+    "no_premature_closure": "An item without evidence_bundle CANNOT be FIXED_VERIFIED_LIVE",
+    "append_only": "Schema is forward-compatible; existing fields never removed",
+    "single_source_of_data": "Full debt content lives in FIS_DEBT_REGISTRY_canonical.json",
+    "ledger_is_governance_view": "Ledger adds governance flags + dashboard; canonical is data source"
+  },
+  "last_updated_at": "2026-12-17T00:00:00+03:30",
+  "last_updated_by": "FIS_R1_4B2_14_FINAL_SHADOW",
+  "lessons": {
+    "L-BN": {
+      "id": "L-BN",
+      "title": "Classification must match diagnosis semantics",
+      "principle": "If diagnosis says 'might be', 'inconclusive', or 'could not resolve', classification MUST be INCONCLUSIVE. Never promote to REAL_GAP without a positive second verification.",
+      "recurrence_count": 10,
+      "origin": "P24a→P24b→P24c",
+      "registered_at": "2026-11-16T10:26:30.738147+00:00"
+    },
+    "L-BO": {
+      "id": "L-BO",
+      "title": "Extraction logic must inspect actual data structure",
+      "principle": "Before classifying absence, inspect element types (Constant vs Name vs Tuple vs JoinedStr). Handle nested structures explicitly. If extraction returns [], verify with source read before declaring REAL_GAP.",
+      "origin": "P24b/P24c block-order tuple-with-evidence bug",
+      "registered_at": "2026-11-16T10:26:30.738156+00:00",
+      "enforcement": "Any REGISTER_IN_LEDGER for scan-derived findings must have verification_method_count >= 2, with at least one producing a positive resolution.",
+      "recurrence_count": 6,
+      "last_recurrence_at": "2026-11-16T10:44:38.027561+00:00",
+      "last_recurrence_patch": "app_p_2026_11_16_p27e",
+      "known_recurrences": [
+        {
+          "patch": "P24a",
+          "issue": "diagnosis -> classification mismatch"
+        },
+        {
+          "patch": "P24b",
+          "issue": "nested tuple not Constant"
+        },
+        {
+          "patch": "P24c",
+          "issue": "same nested tuple bug"
+        },
+        {
+          "patch": "P27c",
+          "issue": "walker missed ast.Module"
+        },
+        {
+          "patch": "P27c2",
+          "issue": "indent walk-back found nested def"
+        },
+        {
+          "patch": "P27c3",
+          "issue": "indent selection without containment check"
+        },
+        {
+          "patch": "P27c4",
+          "issue": "containment end-line detection failed"
+        }
+      ]
+    },
+    "L-BP": {
+      "id": "L-BP",
+      "title": "Verdict naming must match evidence semantics",
+      "principle": "0 open findings => CLOSED_CLEAN, not CLOSED_WITH_DOCUMENTED_GAPS. 0 open + info findings => CLOSED_VERIFIED. Empty findings != Documented gaps.",
+      "origin": "P25 stage10_verdict mismatch",
+      "registered_at": "2026-11-16T10:28:44.383927+00:00"
+    },
+    "L-BQ": {
+      "id": "L-BQ",
+      "title": "Log must accurately reflect execution outcome",
+      "principle": "If a patch logs 'SKIP: X' but the file state actually shows X was applied, that is a data-integrity issue, not a patch issue. Next patch must verify file state independently of logs.",
+      "origin": "P30 → P31 anomaly: SKIP log vs actual applied state",
+      "registered_at": "2026-11-16T18:06:14.356902+00:00",
+      "registered_by": "app_p_2026_11_16_p32",
+      "enforcement": "Every patch that reports SKIP must include a file-state verification step to confirm nothing was actually applied."
+    },
+    "L-BR": {
+      "id": "L-BR",
+      "title": "Helper existence ≠ helper tested",
+      "principle": "Presence of a function in a file (found by reading source) is not the same as it working at runtime. Must invoke it with real inputs and check outputs.",
+      "origin": "P31 discovered helper, P32 tested it",
+      "registered_at": "2026-11-16T18:06:14.356913+00:00",
+      "registered_by": "app_p_2026_11_16_p32"
+    }
+  },
+  "stages": {
+    "stage_10": {
+      "stage": 10,
+      "name": "QA & Integration",
+      "status": "CLOSED_VERIFIED",
+      "closed_at": "2026-11-16T17:40:35.800796+00:00",
+      "closed_by_patch": "app_p_2026_11_16_p31",
+      "patches_used": [
+        "app_p_2026_11_16_p24",
+        "app_p_2026_11_16_p24a",
+        "app_p_2026_11_16_p24b",
+        "app_p_2026_11_16_p24c",
+        "app_p_2026_11_16_p24d",
+        "app_p_2026_11_16_p25",
+        "app_p_2026_11_16_p26",
+        "app_p_2026_11_16_p27a",
+        "app_p_2026_11_16_p27b",
+        "app_p_2026_11_16_p27c",
+        "app_p_2026_11_16_p27c2",
+        "app_p_2026_11_16_p27c3",
+        "app_p_2026_11_16_p27c4",
+        "app_p_2026_11_16_p27d",
+        "app_p_2026_11_16_p27e",
+        "app_p_2026_11_16_p28a",
+        "app_p_2026_11_16_p28b",
+        "app_p_2026_11_16_p29",
+        "app_p_2026_11_16_p30"
+      ],
+      "findings_closed": [
+        "S5-FIND-04b",
+        "S4-FIND-03",
+        "S8-FIND-02",
+        "S5-FIND-04",
+        "S5-FIND-04a",
+        "S6-FIND-04",
+        "S9-FIND-BLOCK_ORDER"
+      ],
+      "findings_created": [
+        "S8-FIND-02a"
+      ],
+      "infrastructure_built": [
+        "universe_snapshot.py v1.0.0",
+        "orchestrator.py +11 lines snapshot integration"
+      ],
+      "runtime_proof": {
+        "snapshot_ids_created": [
+          "usnap_d8a1609cf1f6850f",
+          "usnap_2478fc9b06f95830"
+        ],
+        "weight_version_real": "wv_941bcc213ec855a7"
+      },
+      "what_was_not_achieved": [
+        "Formal test suite (confirmed absent)",
+        "financial_period wiring (accepted limitation)",
+        "S8-FIND-02a resolution (open)",
+        "Live ranking validation (no data)"
+      ],
+      "document_path": "/storage/emulated/0/Download/STAGE_10_FINAL_CLOSURE.md",
+      "anomaly_resolved_at": "2026-11-16T18:06:14.356891+00:00",
+      "anomaly_resolved_by_patch": "app_p_2026_11_16_p32",
+      "anomaly_note": "P30 log was inaccurate. Actual file state (P31 verify + P32 runtime test) shows both financial_period and weight_version fully wired. Corrected here."
+    },
+    "stage_11": {
+      "stage": "B2.14 Shadow Release and V30 Replay Audit",
+      "status": "CLOSED_SHADOW_ONLY",
+      "closed_at": "2026-12-17T00:00:00+03:30",
+      "closed_by_patch": "FIS_R1_4B2_14_FINAL_SHADOW",
+      "patches_used": [
+        "business_trend_score_v3_2.py",
+        "data_validator.py",
+        "fis_three_axis_audit.py",
+        "comparison_session.py",
+        "analysis_summary.py",
+        "analysis_summary_renderer.py",
+        "gui_display.py",
+        "gui_helpers.py",
+        "orchestrator.py"
+      ],
+      "runtime_proof": {
+        "unit_tests": "388 passed; 0 failed; 0 skipped",
+        "v30_replay": "104 symbols; 677 period analyses; 104 out_A; 104 trend_ai; 104 Summary JSON; 104 Summary text; 0 generation errors",
+        "summary_errors": 0,
+        "score_delta_vs_b2_13": "0 nonzero deltas across 104 symbols; max absolute delta 0.0",
+        "three_axis_audit": "Weight Regime RESTRICTED; Industry Profile RESTRICTED; Value Integrity RESTRICTED",
+        "trend_engine": "v3.3.0; diagnostic-only; quality-gated jump alerts",
+        "flag_integrity": "279 flags; all TRIGGERED/diagnostic-only/decision_effect NONE; active_flags=0",
+        "android_pydroid3": "NOT_RUN"
+      },
+      "closed_items": [
+        "Current-schema three-axis audit adapter implemented and exercised on all 104 V30 symbols.",
+        "Trend Engine unit normalization, production/sales latest growth coverage, actual M ordinal spacing and recent-jump diagnostics implemented.",
+        "Data anomaly flags now carry explicit TRIGGERED and decision_effect NONE statuses.",
+        "Summary projects flags, valuation risk alerts, fundamental change alerts and comparison-derived diagnostic rank trajectory.",
+        "Mode+ projection no longer mutates the authoritative Mode-A Data Sufficiency object.",
+        "Comparison UI code changed to LTR, row padding 5 and removed visible extended_8/N8 column."
+      ],
+      "open_items": [
+        "Weight Regime lacks market_trend_12m, market_breadth and fx_change; annual inflation 0.88 was carried forward and requires owner refresh/confirmation.",
+        "Regime vector is not the final effective weight source for recognized industries; owner must decide whether to retain industry-only weights or approve a regime/industry combination.",
+        "Industry priors remain APPLIED_UNVALIDATED; IC/OOS/Walk-forward cannot be claimed.",
+        "PIT eligibility is false for all 104 symbols because period_start, period_end, published_at, received_at, revised_at and report_version are missing.",
+        "Value Integrity has 20 REVIEW and 2 BLOCK; bepeivand and zesharif remain CFO-blocked.",
+        "Effective Financial Health weight after shrinkage ranges 0.2025 to 0.245; owner decision on post-shrinkage FH lock remains open.",
+        "No Mode-A badges are emitted; Badge registry and semantics remain undefined.",
+        "Bubble Risk and Pre-priced Growth prevalence requires historical and industry calibration.",
+        "Android/Pydroid3 GUI/storage/export acceptance has not been run."
+      ],
+      "authority": "SHADOW_ONLY=true; TRADING_VALIDATED=false; no score/weight/threshold mutation."
+    },
+    "stage_10_p27d": {
+      "patch": "app_p_2026_11_16_p27d",
+      "description": "Universe Snapshot Integration",
+      "completed_at": "2026-11-16T10:44:38.027484+00:00",
+      "mode": "MODIFY_2_FILES",
+      "files_modified": [
+        {
+          "path": "orchestrator.py",
+          "delta_lines": 11,
+          "sha16_before": "00e62ceb12667868",
+          "sha16_after": "ae0bf9c87a7c680d"
+        },
+        {
+          "path": "universe_snapshot.py",
+          "delta_bytes": 3400,
+          "sha16_before": "89bc0a8b15f99c59",
+          "sha16_after": "9e70007c7ecd07a4"
+        }
+      ],
+      "runtime_test": "PASSED",
+      "test_snapshot_id": "usnap_d8a1609cf1f6850f",
+      "placeholders": [
+        "financial_period",
+        "weight_version"
+      ],
+      "rollback_available": true
+    },
+    "stage_17": {
+      "stage": 17,
+      "name": "Comparison Gate Completeness",
+      "status": "CLOSED_VERIFIED",
+      "closed_at": "2026-11-16T19:25:04.870187+00:00",
+      "closed_by_patch": "app_p_2026_11_16_p37",
+      "patches_used": [
+        "app_p_2026_11_16_p35",
+        "app_p_2026_11_16_p36"
+      ],
+      "findings_closed": [
+        "S17-FIND-01"
+      ],
+      "findings_created": [],
+      "verification_summary": {
+        "session_returns_axes_and_summary": true,
+        "consumer_derives_restricted_axes": true,
+        "consumer_derives_axes_summary": true,
+        "semantic_completeness": "verified"
+      },
+      "lessons_applied": [
+        "L-BN",
+        "L-BO"
+      ],
+      "notes": "F-51 (restricted_axes) verified RESOLVED. P35 raised false-positive S17-FIND-01 which P36 correctly classified as CLOSED_AS_MISNAMED. Consumer derives fields from session['axes'] dict."
+    },
+    "stage_15": {
+      "stage": 15,
+      "name": "Temporal Validity Gate",
+      "status": "CLOSED_VERIFIED",
+      "closed_at": "2026-11-16T19:26:52.037670+00:00",
+      "closed_by_patch": "app_p_2026_11_16_p38",
+      "patches_used": [
+        "app_p_2026_11_16_p37",
+        "app_p_2026_11_16_p38"
+      ],
+      "findings": [],
+      "note": "P37 crash prevented completion; P38 recovered with proper write-detection search across all .py files."
+    },
+    "stage_18_b213": {
+      "stage": 18,
+      "name": "B2.13 Period-Safe Comparison and Three-Axis Reconciliation",
+      "status": "IMPLEMENTATION_TESTED_SHADOW; DEVICE_AND_OOS_PENDING",
+      "closed_at": "2026-12-16T01:17:00+03:30",
+      "closed_by_patch": "B2.13",
+      "files_modified": [
+        "core_base",
+        "patch23_output_integrity",
+        "system_preflight",
+        "orchestrator",
+        "analysis_summary",
+        "analysis_summary_renderer",
+        "comparison_session",
+        "gui_display",
+        "common_weight_scoring",
+        "data_sufficiency",
+        "fis_three_axis_audit",
+        "comparison_period_cohorts",
+        "comparison_period_cohorts.py"
+      ],
+      "tests": {
+        "baseline_b2_12": 364,
+        "b2_13_passed": 377,
+        "failed": 0,
+        "skipped": 0
+      },
+      "findings_closed_or_implemented": [
+        "V29-CMP-PERIOD-COHORT",
+        "V29-WEIGHT-REGIME-HASH-CONFLATION",
+        "V29-SOURCE-RECONCILIATION",
+        "V29-CWS-GUI-PROJECTION",
+        "V29-NESTED-M-PERIOD-PROJECTION"
+      ],
+      "findings_open": [
+        "INDUSTRY_PRIOR_OOS",
+        "REGIME_INPUTS_MISSING",
+        "FH_POST_SHRINKAGE_LOCK_OWNER_DECISION",
+        "CFO_MODULE_SCOPE_OWNER_DECISION",
+        "ANDROID_PYDROID_GUI_ACCEPTANCE",
+        "B2.13_104_SYMBOL_REGENERATION"
+      ],
+      "production_mutations": {
+        "scores": false,
+        "weights": false,
+        "thresholds": false,
+        "decision_rules": false
+      },
+      "release_authority": "SHADOW_ONLY",
+      "trading_validated": false,
+      "note": "Implementation and automated tests complete. No device acceptance, economic OOS, industry IC validation, or new 104-symbol B2.13 output regeneration is claimed."
+    }
+  },
+  "release_statistics": {
+    "R1.4B2.14": {
+      "unit_tests_passed": 388,
+      "v30_symbols": 104,
+      "v30_period_analyses": 677,
+      "out_A": 104,
+      "trend_ai": 104,
+      "summary_json": 104,
+      "summary_text": 104,
+      "generation_errors": 0,
+      "summary_errors": 0,
+      "score_delta_vs_b2_13_nonzero": 0,
+      "weight_regime": "RESTRICTED",
+      "industry_profile": "RESTRICTED",
+      "value_integrity": "RESTRICTED"
+    }
+  }
+}

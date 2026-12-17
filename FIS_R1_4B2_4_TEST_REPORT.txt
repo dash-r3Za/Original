@@ -1,0 +1,17 @@
+FIS R1.4B2.4 SHADOW TEST REPORT
+Date: 2026-12-10
+pytest: 306 passed, 0 failed
+compileall: PASS
+system_preflight: PASS (0 failed, 0 blocked)
+active manifest hashes: 274 present, 0 missing, 0 mismatched
+lineage audit: out_A=56; trend_ai=103; summaries=103; out_A/trend symbol overlap=56; exact current trace/calculation/input_hash matches=0/56
+out_A missing universe_snapshot_id: 56/56
+summary root snapshot_id present: 0/103
+P1-06: explicit input_data period identity extraction fixed; generic M preserved; conflicting identities rejected
+P1-07: system_preflight selects R1.4B2.4 manifest before all older release manifests
+Production scoring changed: false
+Production weights changed: false
+Production threshold values changed: false
+Production formulas changed: false
+Trend final-score influence changed: false
+Release authority: SHADOW_ONLY

@@ -1,0 +1,52 @@
+{
+  "schema": "FIS_R1_3_SHADOW_SCORING_CONTRACT/v1",
+  "release_id": "FIS-FAIR-SCORING-SHADOW-R1.3-20261207",
+  "parent_release_id": "FIS-FAIR-SCORING-SHADOW-R1.2-20261207",
+  "authority": "SHADOW_ONLY_OWNER_APPROVAL_REQUIRED_FOR_PRODUCTION",
+  "flag_policy": {
+    "all_runtime_flags_must_be_mapped_or_explicitly_unmapped": true,
+    "flag_is_not_an_effect_owner": true,
+    "reuse_existing_economic_path_before_creating_new_effect": true,
+    "one_economic_cause_one_governed_application": true,
+    "data_quality_flags_are_not_company_performance_penalties": true,
+    "unknown_flags_block_release_gate": true,
+    "direct_flag_score_delta_in_r1_3": 0.0
+  },
+  "dividend_reward_policy": {
+    "positive_reward_path": "SHADOW_CANDIDATE_SCORE_OVERLAY",
+    "formula": "max_points * within_industry_yield_percentile * payout_quality * min(1, EPS/DPS)",
+    "max_points": 3.0,
+    "max_points_status": "PROVISIONAL_SHADOW_CEILING_NOT_PRODUCTION_WEIGHT",
+    "yield_basis": "nominal_DPS_over_price",
+    "real_yield_allowed": false,
+    "real_yield_block_reason": "inflation source and period provenance not yet aligned in runtime records",
+    "cash_coverage_required_for_full_calibration": true,
+    "cash_coverage_status_in_current_out_A": "NOT_AVAILABLE",
+    "history_stability_scored": false,
+    "history_block_reason": "current out_A period identity cannot be safely joined to historical M rows for every symbol",
+    "industry_peer_minimum": 5,
+    "small_industry_policy": "global universe fallback, explicitly labelled unvalidated",
+    "critical_dividend_risk": "suppresses positive dividend bonus; does not erase the existing risk score",
+    "payout_above_100_percent": "reduces reward through EPS/DPS coverage; is not automatic rejection"
+  },
+  "production_freeze": {
+    "production_final_score_changed": false,
+    "production_weights_changed": false,
+    "production_thresholds_changed": false,
+    "production_recommendations_changed": false,
+    "historical_artifacts_overwritten": false
+  },
+  "release_gates": [
+    "all_runtime_flags_mapped",
+    "flag_route_evidence_present",
+    "deduplication_verified",
+    "dividend_bonus_monotonicity_verified",
+    "critical_dividend_risk_not_hidden",
+    "industry_peer_calibration_validated",
+    "cash_dividend_coverage_added",
+    "period_and_source_provenance_complete",
+    "walk_forward_validation",
+    "android_pydroid3_acceptance",
+    "owner_production_approval"
+  ]
+}

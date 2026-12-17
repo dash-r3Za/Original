@@ -1,0 +1,53 @@
+FIS R1.4 B2.5 SHADOW — TEST REPORT
+Build: FIS-54.0.0-BUILD-20261211-R1.4B2.5-SHADOW
+Parent: FIS_R1_4B2_4_SHADOW_20261210
+
+L1/L2 automated suite
+---------------------
+Command: python -m pytest -q --disable-warnings
+Result: 317 passed, 0 failed, 0 skipped, 0 blocked
+New regression tests: 11
+
+Compile validation
+------------------
+Command: python -m compileall -q .
+Result: PASS
+
+Targeted regression coverage added
+----------------------------------
+- ICR negative/zero input eligibility and scoring branch
+- ICR negative propagation to Risk Engine
+- Missing ICR remains distinct from non-positive ICR
+- Shared Universe Run ID generated for one portfolio batch
+- Snapshot fails closed without shared Run ID
+- Snapshot rejects mixed Run IDs
+- Snapshot stores member input_hash/calculation_id/output_hash/config_hash/trace_id/system_build_id
+- Snapshot ID changes when member hashes change
+- Missing growth horizon status survives final output compaction
+- Small normalized ratios preserve precision in data_pipeline
+- B2.5 active Manifest takes precedence over earlier manifests
+
+L3 / real-world evidence
+------------------------
+- V21: 183 JSON files parsed; no JSON parse errors.
+- Current ComparisonSession refresh: 61 Trend AI sources, 58 summaries refreshed, 0 unmatched, 0 errors.
+- Gate result remains RESTRICTED; no score/rank/recommendation/weight/threshold changes during refresh.
+- Full end-to-end rerun from original raw source set was not possible from the uploaded output-only V21 package.
+
+System Preflight
+----------------
+Command: run_preflight()
+Result: PASS — 22 checks, 0 failed, 0 blocked, 0 not-assessed.
+- 53/53 runtime module versions match the active B2.5 Manifest.
+- 281 immutable release-file hashes match; runtime-generated exclusions follow the preflight policy.
+- Manifest completeness: PASS.
+- 38 docstring-version drifts are reported as non-blocking notes.
+
+Device acceptance
+-----------------
+Android/Pydroid3 real-device execution: NOT RUN.
+
+Trading / economic validation
+-----------------------------
+TRADING_VALIDATED=false; SHADOW_ONLY.
+Independent OOS / walk-forward validation: NOT RUN.

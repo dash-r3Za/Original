@@ -1,0 +1,21 @@
+FIS R1.4 B2.8 SHADOW TEST REPORT
+
+Base: FIS_R1_4B2_6_SHADOW_20261211
+pytest: 330 passed, 0 failed
+compileall: PASS
+system_preflight: PASS (22 checks; 0 failed, 0 blocked, 0 not-assessed)
+manifest_content_consistency: PASS (53/53 runtime module versions)
+canonical_input_hashes: PASS (294/294 immutable release files)
+manifest_completeness: PASS (53/53 expected modules)
+Android/Pydroid3: NOT_RUN
+Windows/Linux independent device validation: NOT_RUN
+Economic walk-forward: NOT_RUN
+Out-of-sample validation: NOT_RUN
+Trading validation: NOT_RUN
+
+Authority: SHADOW_ONLY
+TRADING_VALIDATED=false
+config_version=54
+fh_weight=0.20
+lambda=0.25
+Trend AI authority=DIAGNOSTIC_ONLY

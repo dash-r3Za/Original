@@ -1,0 +1,12 @@
+FIS NEXT RELEASE CANDIDATE INTEGRITY
+
+Parent package: FIS_R1_4B2_6_SHADOW_20261211.zip
+Parent active manifest entries: 286; SHA-256 verified 286/286.
+Parent ZIP CRC: PASS.
+V23 ZIP CRC: PASS.
+V21 ZIP CRC: PASS.
+Canonical registry: 9 entries; 3 absent references and 3 digest mismatches; not modified.
+Candidate code delta: none.
+Candidate historical files: preserved by copy of full B2.6 package.
+Release status: BLOCKED_NOT_APPROVED_FOR_ACTIVE_USE.
+TRADING_VALIDATED=false; SHADOW_ONLY.

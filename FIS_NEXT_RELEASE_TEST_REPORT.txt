@@ -1,0 +1,13 @@
+FIS R1.4 B2.7 CANDIDATE TEST REPORT
+
+Base B2.6 full suite: 324 passed, 0 failed (pytest -q).
+Targeted suite (negative growth, run identity, comparison session, M identity): 26 passed, 0 failed.
+Compileall on extracted B2.6 package directory: PASS.
+ZIP source integrity: PASS for B2.6, V23 and V21.
+B2.6 active manifest SHA-256: 286/286 match.
+Android/Pydroid3 independent execution in this run: NOT_RUN.
+Economic walk-forward: OPEN / NOT_RUN.
+Out-of-sample economic validation: NOT_RUN.
+Counterfactual reruns on current B2.6 data: NOT_RUN; prior controlled replay evidence retained as historical.
+No scoring/weight/threshold/formula changes in this candidate.
+Release decision: BLOCKED; not approved for active replacement.

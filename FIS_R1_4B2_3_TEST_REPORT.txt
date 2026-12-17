@@ -1,0 +1,18 @@
+FIS R1.4B2.3 SHADOW TEST REPORT
+Date: 2026-12-10
+pytest: 303 passed, 0 failed
+compileall: PASS
+system_preflight: PASS
+runtime modules verified: 52
+immutable source-file hashes verified: 271
+manifest completeness: PASS
+V21 gate refresh: 61 Trend AI source artifacts; 58 Summary files refreshed; 0 unmatched; 0 errors
+V21 comparison gate: RESTRICTED
+V21 comparison axes: weight_regime=MISMATCH; industry_profile=MISMATCH; period_compatibility=RESTRICTED; data_evidence=UNKNOWN; value_integrity=UNKNOWN
+V21 summary refresh policy: gate-only; scores/ranks/recommendations/weights/thresholds unchanged
+Production scoring changed: false
+Production weights changed: false
+Production threshold values changed: false
+Production formulas changed: false
+Trend final-score influence changed: false
+Period contract behavior: generic M accepted standalone; M1..M999 ordinal; mixed axes rejected

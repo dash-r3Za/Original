@@ -1,0 +1,35 @@
+{
+  "schema_version": "gold_data/v1",
+  "unit": "IRR",
+  "price_basis": "unspecified_gold_reference; owner-provided values; the same instrument and quotation basis must be used for all M periods",
+  "source": "user_provided_manual_series",
+  "convention": "end-of-period level",
+  "per_period": {
+    "M1": 191502000,
+    "M2": 161000000,
+    "M3": 184500000,
+    "M4": 210000000,
+    "M5": 237000000,
+    "M6": 272000000,
+    "M7": 250000000
+  },
+  "next_period": "M8",
+  "history": [],
+  "generated_at_utc": "2026-12-02T21:38:40.640551+00:00",
+  "data_entry_audit": {
+    "entry_mode": "owner_directed_bulk_reset_and_reload",
+    "periods": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7"
+    ],
+    "count": 7,
+    "axis": "shared_M_ordinal",
+    "reset_scope": "gold_series_only",
+    "currency_unit": "IRR"
+  }
+}

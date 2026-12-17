@@ -1,0 +1,5731 @@
+{
+  "schema_version": "v2.0.0",
+  "generated_at_utc": "2026-11-10T07:23:15.077024+00:00",
+  "generator": "app15_regen_split_audit.py v1.0.0",
+  "_generated_by": {
+    "app": "app15",
+    "protocol": "v3.6",
+    "source": "FIS_PANEL_MONTHLY.json",
+    "thresholds": {
+      "smooth_max": 0.5,
+      "extreme_min": 1.0,
+      "source": "app14 (fit accuracy=1.0, 409/409)"
+    },
+    "label_scheme": "M1..M999 only (ADR-002)",
+    "note": "Regenerated 2026-11-10 to close SAINA M6 split audit gap."
+  },
+  "namespace": "FIS",
+  "cycle": "REGEN_2026_11_10_M6",
+  "input_dir": ".",
+  "thresholds": {
+    "smooth_max": 0.5,
+    "extreme_min": 1.0
+  },
+  "summary": {
+    "total_symbols": 117,
+    "by_status": {
+      "SUSPECTED": 30,
+      "VERIFIED": 87
+    },
+    "by_flag": {
+      "SMOOTH": 438,
+      "SUSPECT": 32,
+      "EXTREME": 6
+    }
+  },
+  "limitations": [
+    "Derived from current FIS_PANEL_MONTHLY.json",
+    "Thresholds from app14 empirical fit",
+    "Anomalies reflect current panel data only"
+  ],
+  "per_symbol": [
+    {
+      "symbol": "ALOMINA",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 3,
+      "n_suspect": 1,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 151020.0,
+          "to_price": 141100.0,
+          "return": -0.065687,
+          "abs_return": 0.065687,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 141100.0,
+          "to_price": 134200.0,
+          "return": -0.048901,
+          "abs_return": 0.048901,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 134200.0,
+          "to_price": 217300.0,
+          "return": 0.619225,
+          "abs_return": 0.619225,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 217300.0,
+          "to_price": 280700.0,
+          "return": 0.291763,
+          "abs_return": 0.291763,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "ARDINE",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 2,
+      "n_suspect": 1,
+      "n_extreme": 1,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 26750.0,
+          "to_price": 2644.0,
+          "return": -0.901159,
+          "abs_return": 0.901159,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 2644.0,
+          "to_price": 28900.0,
+          "return": 9.930408,
+          "abs_return": 9.930408,
+          "flag": "EXTREME"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 28900.0,
+          "to_price": 32880.0,
+          "return": 0.137716,
+          "abs_return": 0.137716,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 32880.0,
+          "to_price": 38440.0,
+          "return": 0.1691,
+          "abs_return": 0.1691,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "ARDSTAN",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 32990.0,
+          "to_price": 29310.0,
+          "return": -0.111549,
+          "abs_return": 0.111549,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 29310.0,
+          "to_price": 25220.0,
+          "return": -0.139543,
+          "abs_return": 0.139543,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 25220.0,
+          "to_price": 29650.0,
+          "return": 0.175654,
+          "abs_return": 0.175654,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 29650.0,
+          "to_price": 32180.0,
+          "return": 0.085329,
+          "abs_return": 0.085329,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 32180.0,
+          "to_price": 33140.0,
+          "return": 0.029832,
+          "abs_return": 0.029832,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "BEHPAK",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 13140.0,
+          "to_price": 13450.0,
+          "return": 0.023592,
+          "abs_return": 0.023592,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 13450.0,
+          "to_price": 14740.0,
+          "return": 0.095911,
+          "abs_return": 0.095911,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 14740.0,
+          "to_price": 15760.0,
+          "return": 0.069199,
+          "abs_return": 0.069199,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 15760.0,
+          "to_price": 15410.0,
+          "return": -0.022208,
+          "abs_return": 0.022208,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "BEMOTO",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 2385.0,
+          "to_price": 2385.0,
+          "return": 0.0,
+          "abs_return": 0.0,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 2385.0,
+          "to_price": 2360.0,
+          "return": -0.010482,
+          "abs_return": 0.010482,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 2360.0,
+          "to_price": 3180.0,
+          "return": 0.347458,
+          "abs_return": 0.347458,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 3180.0,
+          "to_price": 3530.0,
+          "return": 0.110063,
+          "abs_return": 0.110063,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 3530.0,
+          "to_price": 4670.0,
+          "return": 0.322946,
+          "abs_return": 0.322946,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "BEPEIVAND",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 15960.0,
+          "to_price": 16000.0,
+          "return": 0.002506,
+          "abs_return": 0.002506,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 16000.0,
+          "to_price": 16000.0,
+          "return": 0.0,
+          "abs_return": 0.0,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 16000.0,
+          "to_price": 18830.0,
+          "return": 0.176875,
+          "abs_return": 0.176875,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 18830.0,
+          "to_price": 19230.0,
+          "return": 0.021243,
+          "abs_return": 0.021243,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 19230.0,
+          "to_price": 19600.0,
+          "return": 0.019241,
+          "abs_return": 0.019241,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "BESOIGH",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 3894.0,
+          "to_price": 3710.0,
+          "return": -0.047252,
+          "abs_return": 0.047252,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 3710.0,
+          "to_price": 3320.0,
+          "return": -0.105121,
+          "abs_return": 0.105121,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 3320.0,
+          "to_price": 4630.0,
+          "return": 0.394578,
+          "abs_return": 0.394578,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 4630.0,
+          "to_price": 5020.0,
+          "return": 0.084233,
+          "abs_return": 0.084233,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 5020.0,
+          "to_price": 5620.0,
+          "return": 0.119522,
+          "abs_return": 0.119522,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "BETERANS",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 3078.0,
+          "to_price": 3132.0,
+          "return": 0.017544,
+          "abs_return": 0.017544,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 3132.0,
+          "to_price": 2787.0,
+          "return": -0.110153,
+          "abs_return": 0.110153,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 2787.0,
+          "to_price": 3730.0,
+          "return": 0.338357,
+          "abs_return": 0.338357,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 3730.0,
+          "to_price": 4510.0,
+          "return": 0.209115,
+          "abs_return": 0.209115,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "CHODAN",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 4,
+      "n_suspect": 1,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 2376.0,
+          "to_price": 2396.0,
+          "return": 0.008418,
+          "abs_return": 0.008418,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 2396.0,
+          "to_price": 2450.0,
+          "return": 0.022538,
+          "abs_return": 0.022538,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 2450.0,
+          "to_price": 4400.0,
+          "return": 0.795918,
+          "abs_return": 0.795918,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 4400.0,
+          "to_price": 5090.0,
+          "return": 0.156818,
+          "abs_return": 0.156818,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 5090.0,
+          "to_price": 4790.0,
+          "return": -0.058939,
+          "abs_return": 0.058939,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "DALBAR",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 6740.0,
+          "to_price": 7370.0,
+          "return": 0.093472,
+          "abs_return": 0.093472,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 7370.0,
+          "to_price": 10350.0,
+          "return": 0.404342,
+          "abs_return": 0.404342,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 10350.0,
+          "to_price": 14870.0,
+          "return": 0.436715,
+          "abs_return": 0.436715,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 14870.0,
+          "to_price": 16200.0,
+          "return": 0.089442,
+          "abs_return": 0.089442,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "DAMAVAND",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 9760.0,
+          "to_price": 10770.0,
+          "return": 0.103484,
+          "abs_return": 0.103484,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 10770.0,
+          "to_price": 10340.0,
+          "return": -0.039926,
+          "abs_return": 0.039926,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 10340.0,
+          "to_price": 13300.0,
+          "return": 0.286267,
+          "abs_return": 0.286267,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 13300.0,
+          "to_price": 13390.0,
+          "return": 0.006767,
+          "abs_return": 0.006767,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 13390.0,
+          "to_price": 13810.0,
+          "return": 0.031367,
+          "abs_return": 0.031367,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "DARO",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 3,
+      "n_suspect": 0,
+      "n_extreme": 1,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 4179.0,
+          "to_price": 4550.0,
+          "return": 0.088777,
+          "abs_return": 0.088777,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 4550.0,
+          "to_price": 2513.0,
+          "return": -0.447692,
+          "abs_return": 0.447692,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 2513.0,
+          "to_price": 8500.0,
+          "return": 2.382411,
+          "abs_return": 2.382411,
+          "flag": "EXTREME"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 8500.0,
+          "to_price": 10230.0,
+          "return": 0.203529,
+          "abs_return": 0.203529,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "DASOVE",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 39050.0,
+          "to_price": 43580.0,
+          "return": 0.116005,
+          "abs_return": 0.116005,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 43580.0,
+          "to_price": 59960.0,
+          "return": 0.37586,
+          "abs_return": 0.37586,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 59960.0,
+          "to_price": 87600.0,
+          "return": 0.460974,
+          "abs_return": 0.460974,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 87600.0,
+          "to_price": 86990.0,
+          "return": -0.006963,
+          "abs_return": 0.006963,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "DDANA",
+      "file": null,
+      "n_prices": 4,
+      "n_transitions": 3,
+      "n_smooth": 1,
+      "n_suspect": 2,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 7940.0,
+          "to_price": 13770.0,
+          "return": 0.734257,
+          "abs_return": 0.734257,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 13770.0,
+          "to_price": 21350.0,
+          "return": 0.550472,
+          "abs_return": 0.550472,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 21350.0,
+          "to_price": 24680.0,
+          "return": 0.155972,
+          "abs_return": 0.155972,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "DEFARA",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 11370.0,
+          "to_price": 13180.0,
+          "return": 0.159191,
+          "abs_return": 0.159191,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 13180.0,
+          "to_price": 11970.0,
+          "return": -0.091806,
+          "abs_return": 0.091806,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 11970.0,
+          "to_price": 17000.0,
+          "return": 0.420217,
+          "abs_return": 0.420217,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 17000.0,
+          "to_price": 19130.0,
+          "return": 0.125294,
+          "abs_return": 0.125294,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "DEFRA",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 35380.0,
+          "to_price": 39150.0,
+          "return": 0.106557,
+          "abs_return": 0.106557,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 39150.0,
+          "to_price": 53940.0,
+          "return": 0.377778,
+          "abs_return": 0.377778,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 53940.0,
+          "to_price": 55330.0,
+          "return": 0.025769,
+          "abs_return": 0.025769,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 55330.0,
+          "to_price": 48840.0,
+          "return": -0.117296,
+          "abs_return": 0.117296,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "DEGHAZI",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 3,
+      "n_suspect": 0,
+      "n_extreme": 1,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 13670.0,
+          "to_price": 16260.0,
+          "return": 0.189466,
+          "abs_return": 0.189466,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 16260.0,
+          "to_price": 20810.0,
+          "return": 0.279828,
+          "abs_return": 0.279828,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 20810.0,
+          "to_price": 21760.0,
+          "return": 0.045651,
+          "abs_return": 0.045651,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 21760.0,
+          "to_price": 177300.0,
+          "return": 7.147978,
+          "abs_return": 7.147978,
+          "flag": "EXTREME"
+        }
+      ]
+    },
+    {
+      "symbol": "DEJABER",
+      "file": null,
+      "n_prices": 2,
+      "n_transitions": 1,
+      "n_smooth": 1,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 43760.0,
+          "to_price": 62600.0,
+          "return": 0.43053,
+          "abs_return": 0.43053,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "DEKAPSOL",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 186350.0,
+          "to_price": 165900.0,
+          "return": -0.10974,
+          "abs_return": 0.10974,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 165900.0,
+          "to_price": 154600.0,
+          "return": -0.068113,
+          "abs_return": 0.068113,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 154600.0,
+          "to_price": 176300.0,
+          "return": 0.140362,
+          "abs_return": 0.140362,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 176300.0,
+          "to_price": 181400.0,
+          "return": 0.028928,
+          "abs_return": 0.028928,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "DELER",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 14780.0,
+          "to_price": 15780.0,
+          "return": 0.067659,
+          "abs_return": 0.067659,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 15780.0,
+          "to_price": 22370.0,
+          "return": 0.417617,
+          "abs_return": 0.417617,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 22370.0,
+          "to_price": 25530.0,
+          "return": 0.141261,
+          "abs_return": 0.141261,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 25530.0,
+          "to_price": 30590.0,
+          "return": 0.198198,
+          "abs_return": 0.198198,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "DELOGMA",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 3,
+      "n_suspect": 1,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 3593.0,
+          "to_price": 4360.0,
+          "return": 0.213471,
+          "abs_return": 0.213471,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 4360.0,
+          "to_price": 5560.0,
+          "return": 0.275229,
+          "abs_return": 0.275229,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 5560.0,
+          "to_price": 10120.0,
+          "return": 0.820144,
+          "abs_return": 0.820144,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 10120.0,
+          "to_price": 9680.0,
+          "return": -0.043478,
+          "abs_return": 0.043478,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "DERAHAVAR",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 13670.0,
+          "to_price": 12810.0,
+          "return": -0.062911,
+          "abs_return": 0.062911,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 12810.0,
+          "to_price": 11960.0,
+          "return": -0.066354,
+          "abs_return": 0.066354,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 11960.0,
+          "to_price": 15570.0,
+          "return": 0.301839,
+          "abs_return": 0.301839,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 15570.0,
+          "to_price": 14770.0,
+          "return": -0.051381,
+          "abs_return": 0.051381,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "DERAZAK",
+      "file": null,
+      "n_prices": 4,
+      "n_transitions": 3,
+      "n_smooth": 1,
+      "n_suspect": 2,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 1686.0,
+          "to_price": 2588.0,
+          "return": 0.534994,
+          "abs_return": 0.534994,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 2588.0,
+          "to_price": 4560.0,
+          "return": 0.761978,
+          "abs_return": 0.761978,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 4560.0,
+          "to_price": 5340.0,
+          "return": 0.171053,
+          "abs_return": 0.171053,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "DESINA",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 73250.0,
+          "to_price": 65700.0,
+          "return": -0.103072,
+          "abs_return": 0.103072,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 65700.0,
+          "to_price": 67830.0,
+          "return": 0.03242,
+          "abs_return": 0.03242,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 67830.0,
+          "to_price": 88700.0,
+          "return": 0.307681,
+          "abs_return": 0.307681,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 88700.0,
+          "to_price": 100270.0,
+          "return": 0.13044,
+          "abs_return": 0.13044,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "DESOBHAN",
+      "file": null,
+      "n_prices": 4,
+      "n_transitions": 3,
+      "n_smooth": 0,
+      "n_suspect": 3,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 4901.0,
+          "to_price": 7760.0,
+          "return": 0.58335,
+          "abs_return": 0.58335,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 7760.0,
+          "to_price": 13610.0,
+          "return": 0.753866,
+          "abs_return": 0.753866,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 13610.0,
+          "to_price": 21640.0,
+          "return": 0.590007,
+          "abs_return": 0.590007,
+          "flag": "SUSPECT"
+        }
+      ]
+    },
+    {
+      "symbol": "DETEMAD",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 36500.0,
+          "to_price": 36360.0,
+          "return": -0.003836,
+          "abs_return": 0.003836,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 36360.0,
+          "to_price": 42360.0,
+          "return": 0.165017,
+          "abs_return": 0.165017,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 42360.0,
+          "to_price": 55740.0,
+          "return": 0.315864,
+          "abs_return": 0.315864,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 55740.0,
+          "to_price": 56130.0,
+          "return": 0.006997,
+          "abs_return": 0.006997,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "DEZAGROS",
+      "file": null,
+      "n_prices": 4,
+      "n_transitions": 3,
+      "n_smooth": 3,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 16510.0,
+          "to_price": 19000.0,
+          "return": 0.150818,
+          "abs_return": 0.150818,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 19000.0,
+          "to_price": 25310.0,
+          "return": 0.332105,
+          "abs_return": 0.332105,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 25310.0,
+          "to_price": 32290.0,
+          "return": 0.27578,
+          "abs_return": 0.27578,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "FAIRA",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 8340.0,
+          "to_price": 11150.0,
+          "return": 0.33693,
+          "abs_return": 0.33693,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 11150.0,
+          "to_price": 11620.0,
+          "return": 0.042152,
+          "abs_return": 0.042152,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 11620.0,
+          "to_price": 14230.0,
+          "return": 0.224613,
+          "abs_return": 0.224613,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 14230.0,
+          "to_price": 16350.0,
+          "return": 0.148981,
+          "abs_return": 0.148981,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "FAMA",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 4,
+      "n_suspect": 1,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 4170.0,
+          "to_price": 3880.0,
+          "return": -0.069544,
+          "abs_return": 0.069544,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 3880.0,
+          "to_price": 4630.0,
+          "return": 0.193299,
+          "abs_return": 0.193299,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 4630.0,
+          "to_price": 7340.0,
+          "return": 0.585313,
+          "abs_return": 0.585313,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 7340.0,
+          "to_price": 7190.0,
+          "return": -0.020436,
+          "abs_return": 0.020436,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 7190.0,
+          "to_price": 6310.0,
+          "return": -0.122392,
+          "abs_return": 0.122392,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "FAMALI",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 3,
+      "n_suspect": 1,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 20030.0,
+          "to_price": 20600.0,
+          "return": 0.028457,
+          "abs_return": 0.028457,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 20600.0,
+          "to_price": 15300.0,
+          "return": -0.257282,
+          "abs_return": 0.257282,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 15300.0,
+          "to_price": 20540.0,
+          "return": 0.342484,
+          "abs_return": 0.342484,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 20540.0,
+          "to_price": 30970.0,
+          "return": 0.50779,
+          "abs_return": 0.50779,
+          "flag": "SUSPECT"
+        }
+      ]
+    },
+    {
+      "symbol": "FANAVARD",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 3,
+      "n_suspect": 1,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 6870.0,
+          "to_price": 7170.0,
+          "return": 0.043668,
+          "abs_return": 0.043668,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 7170.0,
+          "to_price": 6920.0,
+          "return": -0.034868,
+          "abs_return": 0.034868,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 6920.0,
+          "to_price": 12770.0,
+          "return": 0.845376,
+          "abs_return": 0.845376,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 12770.0,
+          "to_price": 12860.0,
+          "return": 0.007048,
+          "abs_return": 0.007048,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "FANOVAL",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 7840.0,
+          "to_price": 9460.0,
+          "return": 0.206633,
+          "abs_return": 0.206633,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 9460.0,
+          "to_price": 9720.0,
+          "return": 0.027484,
+          "abs_return": 0.027484,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 9720.0,
+          "to_price": 13090.0,
+          "return": 0.346708,
+          "abs_return": 0.346708,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 13090.0,
+          "to_price": 15880.0,
+          "return": 0.21314,
+          "abs_return": 0.21314,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "FARZIN",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 4007.0,
+          "to_price": 5240.0,
+          "return": 0.307712,
+          "abs_return": 0.307712,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 5240.0,
+          "to_price": 5800.0,
+          "return": 0.10687,
+          "abs_return": 0.10687,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 5800.0,
+          "to_price": 7820.0,
+          "return": 0.348276,
+          "abs_return": 0.348276,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 7820.0,
+          "to_price": 9740.0,
+          "return": 0.245524,
+          "abs_return": 0.245524,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "FESABZEVAR",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 53150.0,
+          "to_price": 55180.0,
+          "return": 0.038194,
+          "abs_return": 0.038194,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 55180.0,
+          "to_price": 64000.0,
+          "return": 0.159841,
+          "abs_return": 0.159841,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 64000.0,
+          "to_price": 68630.0,
+          "return": 0.072344,
+          "abs_return": 0.072344,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 68630.0,
+          "to_price": 93600.0,
+          "return": 0.363835,
+          "abs_return": 0.363835,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "GAPINO",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 1496.0,
+          "to_price": 1632.0,
+          "return": 0.090909,
+          "abs_return": 0.090909,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 1632.0,
+          "to_price": 1764.0,
+          "return": 0.080882,
+          "abs_return": 0.080882,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 1764.0,
+          "to_price": 1976.0,
+          "return": 0.120181,
+          "abs_return": 0.120181,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 1976.0,
+          "to_price": 2085.0,
+          "return": 0.055162,
+          "abs_return": 0.055162,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "GARN",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 14000.0,
+          "to_price": 16590.0,
+          "return": 0.185,
+          "abs_return": 0.185,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 16590.0,
+          "to_price": 19530.0,
+          "return": 0.177215,
+          "abs_return": 0.177215,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 19530.0,
+          "to_price": 22300.0,
+          "return": 0.141833,
+          "abs_return": 0.141833,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 22300.0,
+          "to_price": 26250.0,
+          "return": 0.17713,
+          "abs_return": 0.17713,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 26250.0,
+          "to_price": 24280.0,
+          "return": -0.075048,
+          "abs_return": 0.075048,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "GAZVIN",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 9890.0,
+          "to_price": 9890.0,
+          "return": 0.0,
+          "abs_return": 0.0,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 9890.0,
+          "to_price": 10310.0,
+          "return": 0.042467,
+          "abs_return": 0.042467,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 10310.0,
+          "to_price": 13530.0,
+          "return": 0.312318,
+          "abs_return": 0.312318,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 13530.0,
+          "to_price": 12600.0,
+          "return": -0.068736,
+          "abs_return": 0.068736,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "GESFAHA",
+      "file": null,
+      "n_prices": 3,
+      "n_transitions": 2,
+      "n_smooth": 2,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 2262.0,
+          "to_price": 2389.0,
+          "return": 0.056145,
+          "abs_return": 0.056145,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 2389.0,
+          "to_price": 2254.0,
+          "return": -0.056509,
+          "abs_return": 0.056509,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "GHAMINO",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 5860.0,
+          "to_price": 6320.0,
+          "return": 0.078498,
+          "abs_return": 0.078498,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 6320.0,
+          "to_price": 7760.0,
+          "return": 0.227848,
+          "abs_return": 0.227848,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 7760.0,
+          "to_price": 8270.0,
+          "return": 0.065722,
+          "abs_return": 0.065722,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 8270.0,
+          "to_price": 9700.0,
+          "return": 0.172914,
+          "abs_return": 0.172914,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "GHASINO",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 4920.0,
+          "to_price": 5080.0,
+          "return": 0.03252,
+          "abs_return": 0.03252,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 5080.0,
+          "to_price": 5310.0,
+          "return": 0.045276,
+          "abs_return": 0.045276,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 5310.0,
+          "to_price": 5850.0,
+          "return": 0.101695,
+          "abs_return": 0.101695,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 5850.0,
+          "to_price": 6400.0,
+          "return": 0.094017,
+          "abs_return": 0.094017,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "GHEDANE",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 10320.0,
+          "to_price": 11910.0,
+          "return": 0.15407,
+          "abs_return": 0.15407,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 11910.0,
+          "to_price": 16690.0,
+          "return": 0.401343,
+          "abs_return": 0.401343,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 16690.0,
+          "to_price": 18140.0,
+          "return": 0.086878,
+          "abs_return": 0.086878,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 18140.0,
+          "to_price": 20560.0,
+          "return": 0.133407,
+          "abs_return": 0.133407,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "GHEGOL",
+      "file": null,
+      "n_prices": 4,
+      "n_transitions": 3,
+      "n_smooth": 3,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 7100.0,
+          "to_price": 5970.0,
+          "return": -0.159155,
+          "abs_return": 0.159155,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 5970.0,
+          "to_price": 7030.0,
+          "return": 0.177554,
+          "abs_return": 0.177554,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 7030.0,
+          "to_price": 7710.0,
+          "return": 0.096728,
+          "abs_return": 0.096728,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "GHEKOROSH",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 15880.0,
+          "to_price": 16220.0,
+          "return": 0.021411,
+          "abs_return": 0.021411,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 16220.0,
+          "to_price": 18990.0,
+          "return": 0.170777,
+          "abs_return": 0.170777,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 18990.0,
+          "to_price": 22760.0,
+          "return": 0.198526,
+          "abs_return": 0.198526,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 22760.0,
+          "to_price": 29150.0,
+          "return": 0.280756,
+          "abs_return": 0.280756,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "GHESHADAB",
+      "file": null,
+      "n_prices": 4,
+      "n_transitions": 3,
+      "n_smooth": 3,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 1591.0,
+          "to_price": 1766.0,
+          "return": 0.109994,
+          "abs_return": 0.109994,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 1766.0,
+          "to_price": 2315.0,
+          "return": 0.310872,
+          "abs_return": 0.310872,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 2315.0,
+          "to_price": 2607.0,
+          "return": 0.126134,
+          "abs_return": 0.126134,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "GHEZAR",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 3,
+      "n_suspect": 1,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 3778.0,
+          "to_price": 3430.0,
+          "return": -0.092112,
+          "abs_return": 0.092112,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 3430.0,
+          "to_price": 2735.0,
+          "return": -0.202624,
+          "abs_return": 0.202624,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 2735.0,
+          "to_price": 4290.0,
+          "return": 0.568556,
+          "abs_return": 0.568556,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 4290.0,
+          "to_price": 5590.0,
+          "return": 0.30303,
+          "abs_return": 0.30303,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "GOLREST",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 19880.0,
+          "to_price": 21130.0,
+          "return": 0.062877,
+          "abs_return": 0.062877,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 21130.0,
+          "to_price": 31450.0,
+          "return": 0.488405,
+          "abs_return": 0.488405,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 31450.0,
+          "to_price": 28500.0,
+          "return": -0.0938,
+          "abs_return": 0.0938,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 28500.0,
+          "to_price": 29110.0,
+          "return": 0.021404,
+          "abs_return": 0.021404,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "KALVAND",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 5300.0,
+          "to_price": 5300.0,
+          "return": 0.0,
+          "abs_return": 0.0,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 5300.0,
+          "to_price": 5150.0,
+          "return": -0.028302,
+          "abs_return": 0.028302,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 5150.0,
+          "to_price": 6970.0,
+          "return": 0.353398,
+          "abs_return": 0.353398,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 6970.0,
+          "to_price": 8760.0,
+          "return": 0.256815,
+          "abs_return": 0.256815,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "KAPSHIR",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 3,
+      "n_suspect": 1,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 13750.0,
+          "to_price": 12470.0,
+          "return": -0.093091,
+          "abs_return": 0.093091,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 12470.0,
+          "to_price": 14970.0,
+          "return": 0.200481,
+          "abs_return": 0.200481,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 14970.0,
+          "to_price": 27740.0,
+          "return": 0.853039,
+          "abs_return": 0.853039,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 27740.0,
+          "to_price": 35540.0,
+          "return": 0.281182,
+          "abs_return": 0.281182,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "KASPIAN",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 23900.0,
+          "to_price": 27430.0,
+          "return": 0.147699,
+          "abs_return": 0.147699,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 27430.0,
+          "to_price": 29590.0,
+          "return": 0.078746,
+          "abs_return": 0.078746,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 29590.0,
+          "to_price": 33900.0,
+          "return": 0.145657,
+          "abs_return": 0.145657,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 33900.0,
+          "to_price": 40410.0,
+          "return": 0.192035,
+          "abs_return": 0.192035,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "KECHAD",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 2433.0,
+          "to_price": 2221.0,
+          "return": -0.087135,
+          "abs_return": 0.087135,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 2221.0,
+          "to_price": 3010.0,
+          "return": 0.355245,
+          "abs_return": 0.355245,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 3010.0,
+          "to_price": 3220.0,
+          "return": 0.069767,
+          "abs_return": 0.069767,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 3220.0,
+          "to_price": 2940.0,
+          "return": -0.086957,
+          "abs_return": 0.086957,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "KEGOHAR",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 3,
+      "n_suspect": 1,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 5160.0,
+          "to_price": 5060.0,
+          "return": -0.01938,
+          "abs_return": 0.01938,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 5060.0,
+          "to_price": 7910.0,
+          "return": 0.563241,
+          "abs_return": 0.563241,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 7910.0,
+          "to_price": 8180.0,
+          "return": 0.034134,
+          "abs_return": 0.034134,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 8180.0,
+          "to_price": 9410.0,
+          "return": 0.150367,
+          "abs_return": 0.150367,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "KEGOL",
+      "file": null,
+      "n_prices": 3,
+      "n_transitions": 2,
+      "n_smooth": 1,
+      "n_suspect": 1,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 2195.0,
+          "to_price": 1964.0,
+          "return": -0.105239,
+          "abs_return": 0.105239,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M5",
+          "from_price": 1964.0,
+          "to_price": 3330.0,
+          "return": 0.695519,
+          "abs_return": 0.695519,
+          "flag": "SUSPECT"
+        }
+      ]
+    },
+    {
+      "symbol": "KEHAFEZ",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 1860.0,
+          "to_price": 1909.0,
+          "return": 0.026344,
+          "abs_return": 0.026344,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 1909.0,
+          "to_price": 2674.0,
+          "return": 0.400733,
+          "abs_return": 0.400733,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 2674.0,
+          "to_price": 2803.0,
+          "return": 0.048242,
+          "abs_return": 0.048242,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 2803.0,
+          "to_price": 3040.0,
+          "return": 0.084552,
+          "abs_return": 0.084552,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "KEHAMEDA",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 3560.0,
+          "to_price": 4610.0,
+          "return": 0.294944,
+          "abs_return": 0.294944,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 4610.0,
+          "to_price": 5750.0,
+          "return": 0.247289,
+          "abs_return": 0.247289,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 5750.0,
+          "to_price": 6970.0,
+          "return": 0.212174,
+          "abs_return": 0.212174,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 6970.0,
+          "to_price": 8027.0,
+          "return": 0.15165,
+          "abs_return": 0.15165,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "KEKHAK",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 35740.0,
+          "to_price": 36850.0,
+          "return": 0.031058,
+          "abs_return": 0.031058,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 36850.0,
+          "to_price": 39150.0,
+          "return": 0.062415,
+          "abs_return": 0.062415,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 39150.0,
+          "to_price": 55330.0,
+          "return": 0.413282,
+          "abs_return": 0.413282,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 55330.0,
+          "to_price": 80810.0,
+          "return": 0.46051,
+          "abs_return": 0.46051,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "KEMANGANEZ",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 11450.0,
+          "to_price": 6370.0,
+          "return": -0.443668,
+          "abs_return": 0.443668,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 6370.0,
+          "to_price": 9090.0,
+          "return": 0.427002,
+          "abs_return": 0.427002,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 9090.0,
+          "to_price": 11450.0,
+          "return": 0.259626,
+          "abs_return": 0.259626,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 11450.0,
+          "to_price": 11450.0,
+          "return": 0.0,
+          "abs_return": 0.0,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 11450.0,
+          "to_price": 11600.0,
+          "return": 0.0131,
+          "abs_return": 0.0131,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "KENOR",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 3,
+      "n_suspect": 1,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 4096.0,
+          "to_price": 3520.0,
+          "return": -0.140625,
+          "abs_return": 0.140625,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 3520.0,
+          "to_price": 6260.0,
+          "return": 0.778409,
+          "abs_return": 0.778409,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 6260.0,
+          "to_price": 6960.0,
+          "return": 0.111821,
+          "abs_return": 0.111821,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 6960.0,
+          "to_price": 5690.0,
+          "return": -0.182471,
+          "abs_return": 0.182471,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "KEPARS",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 4,
+      "n_suspect": 1,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 8950.0,
+          "to_price": 9820.0,
+          "return": 0.097207,
+          "abs_return": 0.097207,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 9820.0,
+          "to_price": 10350.0,
+          "return": 0.053971,
+          "abs_return": 0.053971,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 10350.0,
+          "to_price": 19410.0,
+          "return": 0.875362,
+          "abs_return": 0.875362,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 19410.0,
+          "to_price": 20830.0,
+          "return": 0.073158,
+          "abs_return": 0.073158,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 20830.0,
+          "to_price": 22770.0,
+          "return": 0.093135,
+          "abs_return": 0.093135,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "KERAZI",
+      "file": null,
+      "n_prices": 4,
+      "n_transitions": 3,
+      "n_smooth": 3,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M4",
+          "from_price": 2089.0,
+          "to_price": 1768.0,
+          "return": -0.153662,
+          "abs_return": 0.153662,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 1768.0,
+          "to_price": 2089.0,
+          "return": 0.181561,
+          "abs_return": 0.181561,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 2089.0,
+          "to_price": 2628.0,
+          "return": 0.258018,
+          "abs_return": 0.258018,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "KERMASHA",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 3,
+      "n_suspect": 1,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 51300.0,
+          "to_price": 25340.0,
+          "return": -0.506043,
+          "abs_return": 0.506043,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 25340.0,
+          "to_price": 30640.0,
+          "return": 0.209155,
+          "abs_return": 0.209155,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 30640.0,
+          "to_price": 28660.0,
+          "return": -0.064621,
+          "abs_return": 0.064621,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 28660.0,
+          "to_price": 29230.0,
+          "return": 0.019888,
+          "abs_return": 0.019888,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "KESAVE",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 21310.0,
+          "to_price": 23390.0,
+          "return": 0.097607,
+          "abs_return": 0.097607,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 23390.0,
+          "to_price": 25700.0,
+          "return": 0.09876,
+          "abs_return": 0.09876,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 25700.0,
+          "to_price": 31310.0,
+          "return": 0.218288,
+          "abs_return": 0.218288,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 31310.0,
+          "to_price": 36820.0,
+          "return": 0.175982,
+          "abs_return": 0.175982,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 36820.0,
+          "to_price": 41650.0,
+          "return": 0.131179,
+          "abs_return": 0.131179,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "KIMIYA",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 9140.0,
+          "to_price": 12770.0,
+          "return": 0.397155,
+          "abs_return": 0.397155,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 12770.0,
+          "to_price": 15540.0,
+          "return": 0.216915,
+          "abs_return": 0.216915,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 15540.0,
+          "to_price": 17970.0,
+          "return": 0.156371,
+          "abs_return": 0.156371,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 17970.0,
+          "to_price": 21870.0,
+          "return": 0.217028,
+          "abs_return": 0.217028,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 21870.0,
+          "to_price": 25570.0,
+          "return": 0.169182,
+          "abs_return": 0.169182,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "KOCHIN",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 11160.0,
+          "to_price": 12310.0,
+          "return": 0.103047,
+          "abs_return": 0.103047,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 12310.0,
+          "to_price": 12960.0,
+          "return": 0.052803,
+          "abs_return": 0.052803,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 12960.0,
+          "to_price": 16610.0,
+          "return": 0.281636,
+          "abs_return": 0.281636,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 16610.0,
+          "to_price": 19200.0,
+          "return": 0.15593,
+          "abs_return": 0.15593,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "KOLOR",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 10350.0,
+          "to_price": 10920.0,
+          "return": 0.055072,
+          "abs_return": 0.055072,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 10920.0,
+          "to_price": 9230.0,
+          "return": -0.154762,
+          "abs_return": 0.154762,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 9230.0,
+          "to_price": 11350.0,
+          "return": 0.229686,
+          "abs_return": 0.229686,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 11350.0,
+          "to_price": 12740.0,
+          "return": 0.122467,
+          "abs_return": 0.122467,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 12740.0,
+          "to_price": 13970.0,
+          "return": 0.096546,
+          "abs_return": 0.096546,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "NANN",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 6410.0,
+          "to_price": 6280.0,
+          "return": -0.020281,
+          "abs_return": 0.020281,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 6280.0,
+          "to_price": 5740.0,
+          "return": -0.085987,
+          "abs_return": 0.085987,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 5740.0,
+          "to_price": 6630.0,
+          "return": 0.155052,
+          "abs_return": 0.155052,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 6630.0,
+          "to_price": 6470.0,
+          "return": -0.024133,
+          "abs_return": 0.024133,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "NORI",
+      "file": null,
+      "n_prices": 4,
+      "n_transitions": 3,
+      "n_smooth": 3,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 64890.0,
+          "to_price": 47790.0,
+          "return": -0.263523,
+          "abs_return": 0.263523,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 47790.0,
+          "to_price": 49860.0,
+          "return": 0.043315,
+          "abs_return": 0.043315,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 49860.0,
+          "to_price": 41850.0,
+          "return": -0.16065,
+          "abs_return": 0.16065,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "PEKAVIR",
+      "file": null,
+      "n_prices": 4,
+      "n_transitions": 3,
+      "n_smooth": 3,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 5850.0,
+          "to_price": 6230.0,
+          "return": 0.064957,
+          "abs_return": 0.064957,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 6230.0,
+          "to_price": 3700.0,
+          "return": -0.4061,
+          "abs_return": 0.4061,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 3700.0,
+          "to_price": 3300.0,
+          "return": -0.108108,
+          "abs_return": 0.108108,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "PETAYER",
+      "file": null,
+      "n_prices": 4,
+      "n_transitions": 3,
+      "n_smooth": 3,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 1837.0,
+          "to_price": 1973.0,
+          "return": 0.074034,
+          "abs_return": 0.074034,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 1973.0,
+          "to_price": 2808.0,
+          "return": 0.423213,
+          "abs_return": 0.423213,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 2808.0,
+          "to_price": 2938.0,
+          "return": 0.046296,
+          "abs_return": 0.046296,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SABIC",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 68800.0,
+          "to_price": 61110.0,
+          "return": -0.111773,
+          "abs_return": 0.111773,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 61110.0,
+          "to_price": 65550.0,
+          "return": 0.072656,
+          "abs_return": 0.072656,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 65550.0,
+          "to_price": 73600.0,
+          "return": 0.122807,
+          "abs_return": 0.122807,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 73600.0,
+          "to_price": 85260.0,
+          "return": 0.158424,
+          "abs_return": 0.158424,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 85260.0,
+          "to_price": 99110.0,
+          "return": 0.162444,
+          "abs_return": 0.162444,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SAINA",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 4,
+      "n_suspect": 1,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 5850.0,
+          "to_price": 6670.0,
+          "return": 0.140171,
+          "abs_return": 0.140171,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 6670.0,
+          "to_price": 8800.0,
+          "return": 0.31934,
+          "abs_return": 0.31934,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 8800.0,
+          "to_price": 10870.0,
+          "return": 0.235227,
+          "abs_return": 0.235227,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 10870.0,
+          "to_price": 13900.0,
+          "return": 0.278749,
+          "abs_return": 0.278749,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 13900.0,
+          "to_price": 5790.0,
+          "return": -0.583453,
+          "abs_return": 0.583453,
+          "flag": "SUSPECT"
+        }
+      ]
+    },
+    {
+      "symbol": "SARBIL",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 97500.0,
+          "to_price": 83720.0,
+          "return": -0.141333,
+          "abs_return": 0.141333,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 83720.0,
+          "to_price": 78850.0,
+          "return": -0.05817,
+          "abs_return": 0.05817,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 78850.0,
+          "to_price": 83600.0,
+          "return": 0.060241,
+          "abs_return": 0.060241,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 83600.0,
+          "to_price": 90880.0,
+          "return": 0.087081,
+          "abs_return": 0.087081,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 90880.0,
+          "to_price": 91630.0,
+          "return": 0.008253,
+          "abs_return": 0.008253,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SAROM",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 163770.0,
+          "to_price": 181000.0,
+          "return": 0.105209,
+          "abs_return": 0.105209,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 181000.0,
+          "to_price": 193600.0,
+          "return": 0.069613,
+          "abs_return": 0.069613,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 193600.0,
+          "to_price": 222900.0,
+          "return": 0.151343,
+          "abs_return": 0.151343,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 222900.0,
+          "to_price": 248300.0,
+          "return": 0.113952,
+          "abs_return": 0.113952,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 248300.0,
+          "to_price": 301900.0,
+          "return": 0.215868,
+          "abs_return": 0.215868,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SEBAGHER",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 209250.0,
+          "to_price": 212900.0,
+          "return": 0.017443,
+          "abs_return": 0.017443,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 212900.0,
+          "to_price": 225700.0,
+          "return": 0.060122,
+          "abs_return": 0.060122,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 225700.0,
+          "to_price": 335800.0,
+          "return": 0.487816,
+          "abs_return": 0.487816,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 335800.0,
+          "to_price": 419800.0,
+          "return": 0.250149,
+          "abs_return": 0.250149,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 419800.0,
+          "to_price": 469500.0,
+          "return": 0.11839,
+          "abs_return": 0.11839,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SEBOJNO",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 48180.0,
+          "to_price": 45090.0,
+          "return": -0.064134,
+          "abs_return": 0.064134,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 45090.0,
+          "to_price": 45780.0,
+          "return": 0.015303,
+          "abs_return": 0.015303,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 45780.0,
+          "to_price": 50000.0,
+          "return": 0.09218,
+          "abs_return": 0.09218,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 50000.0,
+          "to_price": 64050.0,
+          "return": 0.281,
+          "abs_return": 0.281,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 64050.0,
+          "to_price": 73170.0,
+          "return": 0.142389,
+          "abs_return": 0.142389,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SEGHAEN",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 4,
+      "n_suspect": 1,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 18940.0,
+          "to_price": 15870.0,
+          "return": -0.162091,
+          "abs_return": 0.162091,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 15870.0,
+          "to_price": 21610.0,
+          "return": 0.361689,
+          "abs_return": 0.361689,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 21610.0,
+          "to_price": 33260.0,
+          "return": 0.539102,
+          "abs_return": 0.539102,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 33260.0,
+          "to_price": 36500.0,
+          "return": 0.097414,
+          "abs_return": 0.097414,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 36500.0,
+          "to_price": 34840.0,
+          "return": -0.045479,
+          "abs_return": 0.045479,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SEGHARB",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 3,
+      "n_suspect": 1,
+      "n_extreme": 1,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 7620.0,
+          "to_price": 15870.0,
+          "return": 1.082677,
+          "abs_return": 1.082677,
+          "flag": "EXTREME"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 15870.0,
+          "to_price": 7270.0,
+          "return": -0.541903,
+          "abs_return": 0.541903,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 7270.0,
+          "to_price": 8050.0,
+          "return": 0.10729,
+          "abs_return": 0.10729,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 8050.0,
+          "to_price": 9010.0,
+          "return": 0.119255,
+          "abs_return": 0.119255,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 9010.0,
+          "to_price": 8900.0,
+          "return": -0.012209,
+          "abs_return": 0.012209,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SEHEGHMAT",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 188500.0,
+          "to_price": 151500.0,
+          "return": -0.196286,
+          "abs_return": 0.196286,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 151500.0,
+          "to_price": 127400.0,
+          "return": -0.159076,
+          "abs_return": 0.159076,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 127400.0,
+          "to_price": 139900.0,
+          "return": 0.098116,
+          "abs_return": 0.098116,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 139900.0,
+          "to_price": 162700.0,
+          "return": 0.162974,
+          "abs_return": 0.162974,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 162700.0,
+          "to_price": 176600.0,
+          "return": 0.085433,
+          "abs_return": 0.085433,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SEHORMOZ",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 3,
+      "n_suspect": 1,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 26000.0,
+          "to_price": 21180.0,
+          "return": -0.185385,
+          "abs_return": 0.185385,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 21180.0,
+          "to_price": 13450.0,
+          "return": -0.364967,
+          "abs_return": 0.364967,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 13450.0,
+          "to_price": 20460.0,
+          "return": 0.52119,
+          "abs_return": 0.52119,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 20460.0,
+          "to_price": 19610.0,
+          "return": -0.041544,
+          "abs_return": 0.041544,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SEJAM",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 7590.0,
+          "to_price": 7230.0,
+          "return": -0.047431,
+          "abs_return": 0.047431,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 7230.0,
+          "to_price": 8000.0,
+          "return": 0.106501,
+          "abs_return": 0.106501,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 8000.0,
+          "to_price": 9700.0,
+          "return": 0.2125,
+          "abs_return": 0.2125,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 9700.0,
+          "to_price": 11030.0,
+          "return": 0.137113,
+          "abs_return": 0.137113,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 11030.0,
+          "to_price": 13670.0,
+          "return": 0.239347,
+          "abs_return": 0.239347,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SEKERMA",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 4,
+      "n_suspect": 1,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 78020.0,
+          "to_price": 65210.0,
+          "return": -0.164189,
+          "abs_return": 0.164189,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 65210.0,
+          "to_price": 62260.0,
+          "return": -0.045238,
+          "abs_return": 0.045238,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 62260.0,
+          "to_price": 70700.0,
+          "return": 0.135561,
+          "abs_return": 0.135561,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 70700.0,
+          "to_price": 75930.0,
+          "return": 0.073975,
+          "abs_return": 0.073975,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 75930.0,
+          "to_price": 11300.0,
+          "return": -0.851179,
+          "abs_return": 0.851179,
+          "flag": "SUSPECT"
+        }
+      ]
+    },
+    {
+      "symbol": "SEKHASH",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 13470.0,
+          "to_price": 11160.0,
+          "return": -0.171492,
+          "abs_return": 0.171492,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 11160.0,
+          "to_price": 11760.0,
+          "return": 0.053763,
+          "abs_return": 0.053763,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 11760.0,
+          "to_price": 13030.0,
+          "return": 0.107993,
+          "abs_return": 0.107993,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 13030.0,
+          "to_price": 13200.0,
+          "return": 0.013047,
+          "abs_return": 0.013047,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 13200.0,
+          "to_price": 14460.0,
+          "return": 0.095455,
+          "abs_return": 0.095455,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SEKHZAR",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 5670.0,
+          "to_price": 4710.0,
+          "return": -0.169312,
+          "abs_return": 0.169312,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 4710.0,
+          "to_price": 4850.0,
+          "return": 0.029724,
+          "abs_return": 0.029724,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 4850.0,
+          "to_price": 6490.0,
+          "return": 0.338144,
+          "abs_return": 0.338144,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 6490.0,
+          "to_price": 7530.0,
+          "return": 0.160247,
+          "abs_return": 0.160247,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 7530.0,
+          "to_price": 8690.0,
+          "return": 0.15405,
+          "abs_return": 0.15405,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SENIR",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 7050.0,
+          "to_price": 5800.0,
+          "return": -0.177305,
+          "abs_return": 0.177305,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 5800.0,
+          "to_price": 6290.0,
+          "return": 0.084483,
+          "abs_return": 0.084483,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 6290.0,
+          "to_price": 6900.0,
+          "return": 0.096979,
+          "abs_return": 0.096979,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 6900.0,
+          "to_price": 7100.0,
+          "return": 0.028986,
+          "abs_return": 0.028986,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 7100.0,
+          "to_price": 8430.0,
+          "return": 0.187324,
+          "abs_return": 0.187324,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SEPAHA",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 16510.0,
+          "to_price": 15580.0,
+          "return": -0.056329,
+          "abs_return": 0.056329,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 15580.0,
+          "to_price": 17340.0,
+          "return": 0.112965,
+          "abs_return": 0.112965,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 17340.0,
+          "to_price": 19980.0,
+          "return": 0.152249,
+          "abs_return": 0.152249,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 19980.0,
+          "to_price": 22870.0,
+          "return": 0.144645,
+          "abs_return": 0.144645,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 22870.0,
+          "to_price": 20970.0,
+          "return": -0.083078,
+          "abs_return": 0.083078,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SEROD",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 13280.0,
+          "to_price": 14420.0,
+          "return": 0.085843,
+          "abs_return": 0.085843,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 14420.0,
+          "to_price": 15060.0,
+          "return": 0.044383,
+          "abs_return": 0.044383,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 15060.0,
+          "to_price": 18940.0,
+          "return": 0.257636,
+          "abs_return": 0.257636,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 18940.0,
+          "to_price": 19130.0,
+          "return": 0.010032,
+          "abs_return": 0.010032,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 19130.0,
+          "to_price": 23610.0,
+          "return": 0.234187,
+          "abs_return": 0.234187,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SESHARGH",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 3,
+      "n_suspect": 1,
+      "n_extreme": 1,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 19040.0,
+          "to_price": 18980.0,
+          "return": -0.003151,
+          "abs_return": 0.003151,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 18980.0,
+          "to_price": 19210.0,
+          "return": 0.012118,
+          "abs_return": 0.012118,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 19210.0,
+          "to_price": 8050.0,
+          "return": -0.580947,
+          "abs_return": 0.580947,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 8050.0,
+          "to_price": 28560.0,
+          "return": 2.547826,
+          "abs_return": 2.547826,
+          "flag": "EXTREME"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 28560.0,
+          "to_price": 29640.0,
+          "return": 0.037815,
+          "abs_return": 0.037815,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SESHOMAL",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 17160.0,
+          "to_price": 14180.0,
+          "return": -0.17366,
+          "abs_return": 0.17366,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 14180.0,
+          "to_price": 13450.0,
+          "return": -0.051481,
+          "abs_return": 0.051481,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 13450.0,
+          "to_price": 18000.0,
+          "return": 0.33829,
+          "abs_return": 0.33829,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 18000.0,
+          "to_price": 20970.0,
+          "return": 0.165,
+          "abs_return": 0.165,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 20970.0,
+          "to_price": 22960.0,
+          "return": 0.094897,
+          "abs_return": 0.094897,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SESOPHI",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 179690.0,
+          "to_price": 173400.0,
+          "return": -0.035005,
+          "abs_return": 0.035005,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 173400.0,
+          "to_price": 164200.0,
+          "return": -0.053057,
+          "abs_return": 0.053057,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 164200.0,
+          "to_price": 167200.0,
+          "return": 0.01827,
+          "abs_return": 0.01827,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 167200.0,
+          "to_price": 176800.0,
+          "return": 0.057416,
+          "abs_return": 0.057416,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 176800.0,
+          "to_price": 203300.0,
+          "return": 0.149887,
+          "abs_return": 0.149887,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SETRAN",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 12651.0,
+          "to_price": 12900.0,
+          "return": 0.019682,
+          "abs_return": 0.019682,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 12900.0,
+          "to_price": 14110.0,
+          "return": 0.093798,
+          "abs_return": 0.093798,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 14110.0,
+          "to_price": 16660.0,
+          "return": 0.180723,
+          "abs_return": 0.180723,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 16660.0,
+          "to_price": 18210.0,
+          "return": 0.093037,
+          "abs_return": 0.093037,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SHAMLA",
+      "file": null,
+      "n_prices": 3,
+      "n_transitions": 2,
+      "n_smooth": 1,
+      "n_suspect": 1,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 37010.0,
+          "to_price": 44260.0,
+          "return": 0.195893,
+          "abs_return": 0.195893,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 44260.0,
+          "to_price": 5950.0,
+          "return": -0.865567,
+          "abs_return": 0.865567,
+          "flag": "SUSPECT"
+        }
+      ]
+    },
+    {
+      "symbol": "SHAMS",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 8190.0,
+          "to_price": 8430.0,
+          "return": 0.029304,
+          "abs_return": 0.029304,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 8430.0,
+          "to_price": 9940.0,
+          "return": 0.179122,
+          "abs_return": 0.179122,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 9940.0,
+          "to_price": 12250.0,
+          "return": 0.232394,
+          "abs_return": 0.232394,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 12250.0,
+          "to_price": 12440.0,
+          "return": 0.01551,
+          "abs_return": 0.01551,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 12440.0,
+          "to_price": 10650.0,
+          "return": -0.143891,
+          "abs_return": 0.143891,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SHAPDIS",
+      "file": null,
+      "n_prices": 4,
+      "n_transitions": 3,
+      "n_smooth": 3,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 12510.0,
+          "to_price": 13510.0,
+          "return": 0.079936,
+          "abs_return": 0.079936,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 13510.0,
+          "to_price": 12170.0,
+          "return": -0.099186,
+          "abs_return": 0.099186,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 12170.0,
+          "to_price": 12430.0,
+          "return": 0.021364,
+          "abs_return": 0.021364,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SHAPNA",
+      "file": null,
+      "n_prices": 4,
+      "n_transitions": 3,
+      "n_smooth": 3,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 7480.0,
+          "to_price": 10490.0,
+          "return": 0.402406,
+          "abs_return": 0.402406,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 10490.0,
+          "to_price": 12560.0,
+          "return": 0.197331,
+          "abs_return": 0.197331,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 12560.0,
+          "to_price": 13300.0,
+          "return": 0.058917,
+          "abs_return": 0.058917,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SHEBAHRAN",
+      "file": null,
+      "n_prices": 2,
+      "n_transitions": 1,
+      "n_smooth": 0,
+      "n_suspect": 1,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 38510.0,
+          "to_price": 14950.0,
+          "return": -0.611789,
+          "abs_return": 0.611789,
+          "flag": "SUSPECT"
+        }
+      ]
+    },
+    {
+      "symbol": "SHEBANDAR",
+      "file": null,
+      "n_prices": 4,
+      "n_transitions": 3,
+      "n_smooth": 3,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 9760.0,
+          "to_price": 12080.0,
+          "return": 0.237705,
+          "abs_return": 0.237705,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 12080.0,
+          "to_price": 13330.0,
+          "return": 0.103477,
+          "abs_return": 0.103477,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 13330.0,
+          "to_price": 14800.0,
+          "return": 0.110278,
+          "abs_return": 0.110278,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SHEFARS",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 1648.0,
+          "to_price": 1820.0,
+          "return": 0.104369,
+          "abs_return": 0.104369,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 1820.0,
+          "to_price": 1510.0,
+          "return": -0.17033,
+          "abs_return": 0.17033,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 1510.0,
+          "to_price": 2157.0,
+          "return": 0.428477,
+          "abs_return": 0.428477,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 2157.0,
+          "to_price": 2314.0,
+          "return": 0.072786,
+          "abs_return": 0.072786,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SHEKAM",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 3,
+      "n_suspect": 1,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 4872.0,
+          "to_price": 5950.0,
+          "return": 0.221264,
+          "abs_return": 0.221264,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 5950.0,
+          "to_price": 5400.0,
+          "return": -0.092437,
+          "abs_return": 0.092437,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 5400.0,
+          "to_price": 9010.0,
+          "return": 0.668519,
+          "abs_return": 0.668519,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 9010.0,
+          "to_price": 11870.0,
+          "return": 0.317425,
+          "abs_return": 0.317425,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SHEKARBON",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 6930.0,
+          "to_price": 7900.0,
+          "return": 0.139971,
+          "abs_return": 0.139971,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 7900.0,
+          "to_price": 6340.0,
+          "return": -0.197468,
+          "abs_return": 0.197468,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 6340.0,
+          "to_price": 8670.0,
+          "return": 0.367508,
+          "abs_return": 0.367508,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 8670.0,
+          "to_price": 11140.0,
+          "return": 0.28489,
+          "abs_return": 0.28489,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SHEKOLOR",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 17640.0,
+          "to_price": 21490.0,
+          "return": 0.218254,
+          "abs_return": 0.218254,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 21490.0,
+          "to_price": 18380.0,
+          "return": -0.144718,
+          "abs_return": 0.144718,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 18380.0,
+          "to_price": 27040.0,
+          "return": 0.471164,
+          "abs_return": 0.471164,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 27040.0,
+          "to_price": 34280.0,
+          "return": 0.267751,
+          "abs_return": 0.267751,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SHENAFT",
+      "file": null,
+      "n_prices": 3,
+      "n_transitions": 2,
+      "n_smooth": 2,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 14180.0,
+          "to_price": 14000.0,
+          "return": -0.012694,
+          "abs_return": 0.012694,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 14000.0,
+          "to_price": 19550.0,
+          "return": 0.396429,
+          "abs_return": 0.396429,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SHERANOL",
+      "file": null,
+      "n_prices": 3,
+      "n_transitions": 2,
+      "n_smooth": 2,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 76300.0,
+          "to_price": 86220.0,
+          "return": 0.130013,
+          "abs_return": 0.130013,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 86220.0,
+          "to_price": 119400.0,
+          "return": 0.38483,
+          "abs_return": 0.38483,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SHERAZ",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 3,
+      "n_suspect": 1,
+      "n_extreme": 0,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 50690.0,
+          "to_price": 61720.0,
+          "return": 0.217597,
+          "abs_return": 0.217597,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 61720.0,
+          "to_price": 50690.0,
+          "return": -0.17871,
+          "abs_return": 0.17871,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 50690.0,
+          "to_price": 61720.0,
+          "return": 0.217597,
+          "abs_return": 0.217597,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 61720.0,
+          "to_price": 92750.0,
+          "return": 0.502754,
+          "abs_return": 0.502754,
+          "flag": "SUSPECT"
+        }
+      ]
+    },
+    {
+      "symbol": "SHESINA",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 3410.0,
+          "to_price": 3280.0,
+          "return": -0.038123,
+          "abs_return": 0.038123,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 3280.0,
+          "to_price": 3000.0,
+          "return": -0.085366,
+          "abs_return": 0.085366,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 3000.0,
+          "to_price": 3900.0,
+          "return": 0.3,
+          "abs_return": 0.3,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 3900.0,
+          "to_price": 4240.0,
+          "return": 0.087179,
+          "abs_return": 0.087179,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SHETRAN",
+      "file": null,
+      "n_prices": 3,
+      "n_transitions": 2,
+      "n_smooth": 2,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 4510.0,
+          "to_price": 5290.0,
+          "return": 0.172949,
+          "abs_return": 0.172949,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 5290.0,
+          "to_price": 6500.0,
+          "return": 0.228733,
+          "abs_return": 0.228733,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "SHIFTE",
+      "file": null,
+      "n_prices": 3,
+      "n_transitions": 2,
+      "n_smooth": 2,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 14230.0,
+          "to_price": 16340.0,
+          "return": 0.148278,
+          "abs_return": 0.148278,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 16340.0,
+          "to_price": 15550.0,
+          "return": -0.048348,
+          "abs_return": 0.048348,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "TELISE",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 3,
+      "n_suspect": 1,
+      "n_extreme": 1,
+      "status": "SUSPECTED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 7940.0,
+          "to_price": 9100.0,
+          "return": 0.146096,
+          "abs_return": 0.146096,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 9100.0,
+          "to_price": 7170.0,
+          "return": -0.212088,
+          "abs_return": 0.212088,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 7170.0,
+          "to_price": 9800.0,
+          "return": 0.366806,
+          "abs_return": 0.366806,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 9800.0,
+          "to_price": 1000.0,
+          "return": -0.897959,
+          "abs_return": 0.897959,
+          "flag": "SUSPECT"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 1000.0,
+          "to_price": 11420.0,
+          "return": 10.42,
+          "abs_return": 10.42,
+          "flag": "EXTREME"
+        }
+      ]
+    },
+    {
+      "symbol": "ZEBINA",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 11370.0,
+          "to_price": 12910.0,
+          "return": 0.135444,
+          "abs_return": 0.135444,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 12910.0,
+          "to_price": 11130.0,
+          "return": -0.137878,
+          "abs_return": 0.137878,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 11130.0,
+          "to_price": 13840.0,
+          "return": 0.243486,
+          "abs_return": 0.243486,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 13840.0,
+          "to_price": 15810.0,
+          "return": 0.142341,
+          "abs_return": 0.142341,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 15810.0,
+          "to_price": 18430.0,
+          "return": 0.165718,
+          "abs_return": 0.165718,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "ZEDASHT",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 8930.0,
+          "to_price": 8420.0,
+          "return": -0.057111,
+          "abs_return": 0.057111,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 8420.0,
+          "to_price": 7180.0,
+          "return": -0.147268,
+          "abs_return": 0.147268,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 7180.0,
+          "to_price": 9760.0,
+          "return": 0.359331,
+          "abs_return": 0.359331,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 9760.0,
+          "to_price": 9640.0,
+          "return": -0.012295,
+          "abs_return": 0.012295,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 9640.0,
+          "to_price": 11710.0,
+          "return": 0.21473,
+          "abs_return": 0.21473,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "ZEFOKA",
+      "file": null,
+      "n_prices": 5,
+      "n_transitions": 4,
+      "n_smooth": 4,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 8130.0,
+          "to_price": 6830.0,
+          "return": -0.159902,
+          "abs_return": 0.159902,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 6830.0,
+          "to_price": 8040.0,
+          "return": 0.17716,
+          "abs_return": 0.17716,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 8040.0,
+          "to_price": 8150.0,
+          "return": 0.013682,
+          "abs_return": 0.013682,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 8150.0,
+          "to_price": 8210.0,
+          "return": 0.007362,
+          "abs_return": 0.007362,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "ZEGIAM",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 9500.0,
+          "to_price": 9970.0,
+          "return": 0.049474,
+          "abs_return": 0.049474,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 9970.0,
+          "to_price": 8390.0,
+          "return": -0.158475,
+          "abs_return": 0.158475,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 8390.0,
+          "to_price": 11420.0,
+          "return": 0.361144,
+          "abs_return": 0.361144,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 11420.0,
+          "to_price": 11000.0,
+          "return": -0.036778,
+          "abs_return": 0.036778,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 11000.0,
+          "to_price": 11210.0,
+          "return": 0.019091,
+          "abs_return": 0.019091,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "ZEGOLDASHT",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 8890.0,
+          "to_price": 8810.0,
+          "return": -0.008999,
+          "abs_return": 0.008999,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 8810.0,
+          "to_price": 8840.0,
+          "return": 0.003405,
+          "abs_return": 0.003405,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 8840.0,
+          "to_price": 11040.0,
+          "return": 0.248869,
+          "abs_return": 0.248869,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 11040.0,
+          "to_price": 11810.0,
+          "return": 0.069746,
+          "abs_return": 0.069746,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 11810.0,
+          "to_price": 14220.0,
+          "return": 0.204064,
+          "abs_return": 0.204064,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "ZEKESHT",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 19900.0,
+          "to_price": 19980.0,
+          "return": 0.00402,
+          "abs_return": 0.00402,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 19980.0,
+          "to_price": 18100.0,
+          "return": -0.094094,
+          "abs_return": 0.094094,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 18100.0,
+          "to_price": 23840.0,
+          "return": 0.317127,
+          "abs_return": 0.317127,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 23840.0,
+          "to_price": 15000.0,
+          "return": -0.370805,
+          "abs_return": 0.370805,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 15000.0,
+          "to_price": 15180.0,
+          "return": 0.012,
+          "abs_return": 0.012,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "ZEMAGSA",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 89780.0,
+          "to_price": 83020.0,
+          "return": -0.075295,
+          "abs_return": 0.075295,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 83020.0,
+          "to_price": 83020.0,
+          "return": 0.0,
+          "abs_return": 0.0,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 83020.0,
+          "to_price": 95620.0,
+          "return": 0.151771,
+          "abs_return": 0.151771,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 95620.0,
+          "to_price": 114000.0,
+          "return": 0.192219,
+          "abs_return": 0.192219,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 114000.0,
+          "to_price": 116500.0,
+          "return": 0.02193,
+          "abs_return": 0.02193,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "ZEMELARD",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 1153.0,
+          "to_price": 1129.0,
+          "return": -0.020815,
+          "abs_return": 0.020815,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 1129.0,
+          "to_price": 1062.0,
+          "return": -0.059345,
+          "abs_return": 0.059345,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 1062.0,
+          "to_price": 1532.0,
+          "return": 0.442561,
+          "abs_return": 0.442561,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 1532.0,
+          "to_price": 1534.0,
+          "return": 0.001305,
+          "abs_return": 0.001305,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 1534.0,
+          "to_price": 1554.0,
+          "return": 0.013038,
+          "abs_return": 0.013038,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "ZESHARIF",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 15670.0,
+          "to_price": 15310.0,
+          "return": -0.022974,
+          "abs_return": 0.022974,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 15310.0,
+          "to_price": 14410.0,
+          "return": -0.058785,
+          "abs_return": 0.058785,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 14410.0,
+          "to_price": 18920.0,
+          "return": 0.312977,
+          "abs_return": 0.312977,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 18920.0,
+          "to_price": 19000.0,
+          "return": 0.004228,
+          "abs_return": 0.004228,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 19000.0,
+          "to_price": 17710.0,
+          "return": -0.067895,
+          "abs_return": 0.067895,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "ZESHEGZA",
+      "file": null,
+      "n_prices": 6,
+      "n_transitions": 5,
+      "n_smooth": 5,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M1",
+          "to_period": "M2",
+          "from_price": 35530.0,
+          "to_price": 26100.0,
+          "return": -0.26541,
+          "abs_return": 0.26541,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M2",
+          "to_period": "M3",
+          "from_price": 26100.0,
+          "to_price": 31660.0,
+          "return": 0.213027,
+          "abs_return": 0.213027,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M3",
+          "to_period": "M4",
+          "from_price": 31660.0,
+          "to_price": 35440.0,
+          "return": 0.119394,
+          "abs_return": 0.119394,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 35440.0,
+          "to_price": 34900.0,
+          "return": -0.015237,
+          "abs_return": 0.015237,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 34900.0,
+          "to_price": 37390.0,
+          "return": 0.071347,
+          "abs_return": 0.071347,
+          "flag": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "symbol": "ZORAT",
+      "file": null,
+      "n_prices": 3,
+      "n_transitions": 2,
+      "n_smooth": 2,
+      "n_suspect": 0,
+      "n_extreme": 0,
+      "status": "VERIFIED",
+      "transitions": [
+        {
+          "from_period": "M4",
+          "to_period": "M5",
+          "from_price": 9080.0,
+          "to_price": 9180.0,
+          "return": 0.011013,
+          "abs_return": 0.011013,
+          "flag": "SMOOTH"
+        },
+        {
+          "from_period": "M5",
+          "to_period": "M6",
+          "from_price": 9180.0,
+          "to_price": 8580.0,
+          "return": -0.065359,
+          "abs_return": 0.065359,
+          "flag": "SMOOTH"
+        }
+      ]
+    }
+  ]
+}

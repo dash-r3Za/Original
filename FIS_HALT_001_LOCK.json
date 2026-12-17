@@ -1,0 +1,29 @@
+{
+  "schema_version": "fis_halt_001_lock/v1",
+  "generated_at_utc": "2026-10-11T12:29:53.762120+00:00",
+  "generator": "p211_000.py",
+  "generator_version": "p211_000/v1.0.0",
+  "namespace": "p211_*",
+  "cycle": "FIS_ROADMAP_v1.stage_8_entry",
+  "decision_id": "FIS-HALT-001",
+  "status": "APPROVED",
+  "prerequisites": {
+    "P1_dps": "MISSING",
+    "P2_benchmark": "MISSING",
+    "P3_cost_model": "MISSING",
+    "P4_portfolio_rule": "MISSING"
+  },
+  "blocked_stages": [
+    "stage_8",
+    "stage_9"
+  ],
+  "next_namespace_allowed": "p212_*",
+  "next_namespace_allowed_role": "verify_only_prerequisites",
+  "production_changes": "NOT_AUTHORIZED",
+  "locked_files": {
+    "FIS_HALT_001_DECISION.md": {
+      "sha256": "786e0460d987f36a570aff57c0d2a23da3db0009aa4b4f070b42762ad70c3523",
+      "size": 4963
+    }
+  }
+}

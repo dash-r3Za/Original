@@ -1,0 +1,304 @@
+{
+  "schema_version": "fis_comparison_refresh_report/v2",
+  "refresh_id": "PATCH6_INDEX_GOLD_FINAL_2026-11-26",
+  "index_result_count": 117,
+  "index_coverage": {
+    "1m": {
+      "usable": 117,
+      "total": 117
+    },
+    "3m": {
+      "usable": 108,
+      "total": 117
+    },
+    "5m": {
+      "usable": 96,
+      "total": 117
+    }
+  },
+  "index_trust_distribution": {
+    "VERIFIED": 80,
+    "REVIEW_REQUIRED": 20,
+    "SUSPECTED": 17,
+    "INVALID": 0
+  },
+  "output_v3_alignment_summary": {
+    "ALIGNED": 10,
+    "MISMATCH": 2,
+    "PARTIAL": 0,
+    "AMBIGUOUS": 0,
+    "NO_OVERLAP": 1
+  },
+  "updated_trend_ai_count": 13,
+  "updated_summary_count": 13,
+  "symbols": [
+    {
+      "symbol": "CHODAN",
+      "index_available": true,
+      "index_trust": "suspected",
+      "index_reason": "suspected_source",
+      "gold_status": "unverified_with_split_evidence",
+      "gold_trust": "suspected",
+      "gold_1m": -0.163904,
+      "gold_1m_status": "computed_with_caveat",
+      "gold_1m_rankable": false,
+      "gold_3m_status": "suspected",
+      "gold_5m_status": "suspected",
+      "gold_price_alignment": "ALIGNED",
+      "gold_windows": [
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ]
+    },
+    {
+      "symbol": "FAMA",
+      "index_available": true,
+      "index_trust": "suspected",
+      "index_reason": "suspected_source",
+      "gold_status": "unverified_with_split_evidence",
+      "gold_trust": "suspected",
+      "gold_1m": -0.220279,
+      "gold_1m_status": "computed_with_caveat",
+      "gold_1m_rankable": false,
+      "gold_3m_status": "suspected",
+      "gold_5m_status": "suspected",
+      "gold_price_alignment": "ALIGNED",
+      "gold_windows": [
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ]
+    },
+    {
+      "symbol": "GAZVIN",
+      "index_available": true,
+      "index_trust": "unverified",
+      "index_reason": "unverified_source",
+      "gold_status": "pending_validation",
+      "gold_trust": "unverified",
+      "gold_1m": -0.00889,
+      "gold_1m_status": "pending_validation",
+      "gold_1m_rankable": false,
+      "gold_3m_status": "pending_validation",
+      "gold_5m_status": "pending_validation",
+      "gold_price_alignment": "MISMATCH",
+      "gold_windows": [
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ]
+    },
+    {
+      "symbol": "GESFAHA",
+      "index_available": true,
+      "index_trust": "verified",
+      "index_reason": "computed",
+      "gold_status": "partial",
+      "gold_trust": "verified",
+      "gold_1m": -0.161745,
+      "gold_1m_status": "computed",
+      "gold_1m_rankable": true,
+      "gold_3m_status": "unavailable",
+      "gold_5m_status": "unavailable",
+      "gold_price_alignment": "NO_OVERLAP",
+      "gold_windows": [
+        "M4",
+        "M5",
+        "M6"
+      ]
+    },
+    {
+      "symbol": "GOLREST",
+      "index_available": true,
+      "index_trust": "verified",
+      "index_reason": "computed",
+      "gold_status": "computed",
+      "gold_trust": "verified",
+      "gold_1m": -0.092522,
+      "gold_1m_status": "computed",
+      "gold_1m_rankable": true,
+      "gold_3m_status": "computed",
+      "gold_5m_status": "computed",
+      "gold_price_alignment": "ALIGNED",
+      "gold_windows": [
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ]
+    },
+    {
+      "symbol": "KALVAND",
+      "index_available": true,
+      "index_trust": "unverified",
+      "index_reason": "unverified_source",
+      "gold_status": "pending_validation",
+      "gold_trust": "unverified",
+      "gold_1m": 0.116632,
+      "gold_1m_status": "pending_validation",
+      "gold_1m_rankable": false,
+      "gold_3m_status": "pending_validation",
+      "gold_5m_status": "unavailable",
+      "gold_price_alignment": "MISMATCH",
+      "gold_windows": [
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ]
+    },
+    {
+      "symbol": "KAPSHIR",
+      "index_available": true,
+      "index_trust": "suspected",
+      "index_reason": "suspected_source",
+      "gold_status": "unverified_with_split_evidence",
+      "gold_trust": "suspected",
+      "gold_1m": 0.047686,
+      "gold_1m_status": "computed_with_caveat",
+      "gold_1m_rankable": false,
+      "gold_3m_status": "suspected",
+      "gold_5m_status": "suspected",
+      "gold_price_alignment": "ALIGNED",
+      "gold_windows": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ]
+    },
+    {
+      "symbol": "KEHAFEZ",
+      "index_available": true,
+      "index_trust": "verified",
+      "index_reason": "computed",
+      "gold_status": "computed",
+      "gold_trust": "verified",
+      "gold_1m": -0.036417,
+      "gold_1m_status": "computed",
+      "gold_1m_rankable": true,
+      "gold_3m_status": "computed",
+      "gold_5m_status": "computed",
+      "gold_price_alignment": "ALIGNED",
+      "gold_windows": [
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ]
+    },
+    {
+      "symbol": "KEHAMEDA",
+      "index_available": true,
+      "index_trust": "verified",
+      "index_reason": "computed",
+      "gold_status": "computed",
+      "gold_trust": "verified",
+      "gold_1m": 0.023197,
+      "gold_1m_status": "computed",
+      "gold_1m_rankable": true,
+      "gold_3m_status": "computed",
+      "gold_5m_status": "computed",
+      "gold_price_alignment": "ALIGNED",
+      "gold_windows": [
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ]
+    },
+    {
+      "symbol": "KEKHAK",
+      "index_available": true,
+      "index_trust": "verified",
+      "index_reason": "computed",
+      "gold_status": "computed",
+      "gold_trust": "verified",
+      "gold_1m": -0.126601,
+      "gold_1m_status": "computed",
+      "gold_1m_rankable": true,
+      "gold_3m_status": "computed",
+      "gold_5m_status": "computed",
+      "gold_price_alignment": "ALIGNED",
+      "gold_windows": [
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ]
+    },
+    {
+      "symbol": "KEPARS",
+      "index_available": true,
+      "index_trust": "suspected",
+      "index_reason": "suspected_source",
+      "gold_status": "unverified_with_split_evidence",
+      "gold_trust": "suspected",
+      "gold_1m": -0.028792,
+      "gold_1m_status": "computed_with_caveat",
+      "gold_1m_rankable": false,
+      "gold_3m_status": "suspected",
+      "gold_5m_status": "suspected",
+      "gold_price_alignment": "ALIGNED",
+      "gold_windows": [
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ]
+    },
+    {
+      "symbol": "KERAZI",
+      "index_available": true,
+      "index_trust": "verified",
+      "index_reason": "computed",
+      "gold_status": "partial",
+      "gold_trust": "verified",
+      "gold_1m": 0.117701,
+      "gold_1m_status": "computed",
+      "gold_1m_rankable": true,
+      "gold_3m_status": "unavailable",
+      "gold_5m_status": "unavailable",
+      "gold_price_alignment": "ALIGNED",
+      "gold_windows": [
+        "M4",
+        "M5",
+        "M6"
+      ]
+    },
+    {
+      "symbol": "KESAVE",
+      "index_available": true,
+      "index_trust": "verified",
+      "index_reason": "computed",
+      "gold_status": "computed",
+      "gold_trust": "verified",
+      "gold_1m": 0.005009,
+      "gold_1m_status": "computed",
+      "gold_1m_rankable": true,
+      "gold_3m_status": "computed",
+      "gold_5m_status": "computed",
+      "gold_price_alignment": "ALIGNED",
+      "gold_windows": [
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ]
+    }
+  ]
+}

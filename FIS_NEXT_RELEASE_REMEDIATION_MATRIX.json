@@ -1,0 +1,380 @@
+{
+  "schema": "FIS_NEXT_RELEASE_REMEDIATION_MATRIX/v1",
+  "release_id": "FIS-R1.4-B2.7-SHADOW-CANDIDATE-BLOCKED-20261212",
+  "items": [
+    {
+      "id": "P0-1",
+      "priority": "P0",
+      "title": "Negative growth penalty with incomplete horizons",
+      "historical_origin": [
+        "R1.4-A forensic audit",
+        "B2.5 controlled replay",
+        "B2.6 open-P0 manifest"
+      ],
+      "current_code": {
+        "file": "analyzers.py",
+        "function": "GrowthAnalyzer.analyze",
+        "evidence": "avg_growth is assigned only when rg3 and rg9 are both non-null; trigger requires avg_growth != None."
+      },
+      "status": "BLOCKED",
+      "root_cause": "Joint availability gate suppresses penalty when either horizon is missing.",
+      "economic_impact": "B2.5 controlled replay recorded 47.24 when both negative, 55.04 when 9m missing, 56.53 when 3m missing; these include coverage/composition changes and are not pure penalty deltas.",
+      "next_action": "Freeze growth-field semantics and horizon aggregation contract; then implement available-horizon behavior without double penalty and rerun counterfactuals.",
+      "code_changed": false
+    },
+    {
+      "id": "P0-2",
+      "priority": "P0",
+      "title": "Growth field semantics and inflation treatment",
+      "historical_origin": [
+        "R1.3/R1.4 fair-scoring audits",
+        "B2.5/B2.6 open roadmap"
+      ],
+      "current_code": {
+        "files": [
+          "field_rules.py",
+          "real_growth_engine.py",
+          "analyzers.py"
+        ],
+        "evidence": "Field Rules labels 1m/3m/5m/9m and monthly production/sales/revenue growth as percent inputs; revenue_growth_yoy has a separate definition and is described as currently unused. Runtime applies real-growth blend to 3m/9m when inflation inputs are present."
+      },
+      "status": "BLOCKED",
+      "root_cause": "Input labels do not fully specify base period, comparison interval, YoY vs period-over-period, or whether the supplied rate is already inflation-adjusted.",
+      "next_action": "Define per-field raw meaning, comparison base, reference period, inflation inclusion and provenance; keep UNKNOWN where evidence is insufficient.",
+      "code_changed": false
+    },
+    {
+      "id": "P1-1",
+      "priority": "P1",
+      "title": "Complete unit guard and GUI enforcement",
+      "historical_origin": [
+        "V23 audit",
+        "B2.6 remediation"
+      ],
+      "current_code": {
+        "files": [
+          "field_rules.py",
+          "orchestrator.py",
+          "output_contract.py"
+        ],
+        "functions": [
+          "get_input_unit_contract",
+          "_build_serialized_unit_contract"
+        ],
+        "evidence": "B2.6 serializes unit_contract and unit_contract_details from Field Rules; invalid overrides are surfaced."
+      },
+      "status": "PARTIALLY_IMPLEMENTED",
+      "root_cause": "Serialization is implemented, but end-to-end GUI pre-entry unit display, monetary scale validation and full edge-case matrix were not independently verified in this run.",
+      "next_action": "Trace every GUI/import field to Field Rules; add UI unit labels and run requested percent/ratio/money/override/unknown/null/nonnumeric tests.",
+      "code_changed": false
+    },
+    {
+      "id": "P1-2",
+      "priority": "P1",
+      "title": "Shared run identity across independent workflows",
+      "historical_origin": [
+        "B2.5 shared run ID",
+        "B2.6 open P1"
+      ],
+      "current_code": {
+        "files": [
+          "orchestrator.py",
+          "comparison_session.py",
+          "universe_snapshot.py"
+        ],
+        "evidence": "Batch orchestrator creates a common universe_run_id; comparison_session projects only source IDs and marks CONFLICT/MISSING. V23 legacy out_A metadata lacks universe_run_id."
+      },
+      "status": "PARTIALLY_IMPLEMENTED",
+      "root_cause": "Batch path and projection exist, but independent Mode A/Trend/Summary workflow identity continuity is not proven for all workflow entry points.",
+      "next_action": "Runtime-test each workflow independently and jointly; preserve MISSING for unrelated/legacy runs; never backfill synthetic IDs.",
+      "code_changed": false
+    },
+    {
+      "id": "P1-3",
+      "priority": "P1",
+      "title": "Canonical calculation_hash",
+      "historical_origin": [
+        "B2.5/B2.6 roadmap"
+      ],
+      "current_code": {
+        "files": [
+          "proof_chain.py",
+          "orchestrator.py",
+          "universe_snapshot.py"
+        ],
+        "evidence": "calculation_id and output_hash are present; no canonical calculation_hash contract or field found in runtime path."
+      },
+      "status": "NOT_IMPLEMENTED",
+      "root_cause": "No declared canonical payload and deterministic normalization contract for inputs, effective settings, build, contracts and formula identities.",
+      "next_action": "Specify hash schema and exclusions; implement canonical serialization; test stable identical runs, computation-affecting changes and display-only changes.",
+      "code_changed": false
+    },
+    {
+      "id": "P1-4",
+      "priority": "P1",
+      "title": "Comparison Gate V23",
+      "historical_origin": [
+        "V21 comparison audit",
+        "V23 audit",
+        "B2.6 roadmap"
+      ],
+      "current_code": {
+        "file": "comparison_session.py",
+        "function": "check_comparability",
+        "evidence": "V23 has 59 summaries, all RESTRICTED; sample gate axes show weight_regime, industry_profile and value_integrity UNKNOWN; remaining listed axes PASS."
+      },
+      "status": "BLOCKED",
+      "root_cause": "Unknown comparison axes remain unresolved at source; V23 predates B2.6 and cannot be retroactively assigned B2.6 unit/run identity.",
+      "next_action": "Run fresh outputs with B2.6; trace each unknown to its producer and data source; maintain fail-closed gate.",
+      "code_changed": false
+    },
+    {
+      "id": "P1-5",
+      "priority": "P1",
+      "title": "Canonical file registry governance",
+      "historical_origin": [
+        "B2.6 registry inspection"
+      ],
+      "current_code": {
+        "file": "FIS_CANONICAL_FILE_REGISTRY.json",
+        "evidence": "9 entries; 3 referenced files absent from package and 3 sha16 values differ from current file bytes."
+      },
+      "status": "BLOCKED",
+      "root_cause": "Registry references include absent historical artifacts and stale/current digest discrepancies; ownership authority for modifying canonical records is not supplied by the package alone.",
+      "next_action": "Reconcile against owner decision records and ledger; append a governance event with reason/version/owner; do not silently rewrite registry.",
+      "code_changed": false
+    },
+    {
+      "id": "AUD-01",
+      "priority": "P1",
+      "title": "Economic factor score lineage and duplicate effects",
+      "historical_origin": [
+        "R1.4-A forensic audit",
+        "B2.2/R1.3 fair scoring audit",
+        "B2.6 effect runtime reconciliation"
+      ],
+      "current_code": {
+        "files": [
+          "effect_ledger.py",
+          "deduplication_engine.py",
+          "score_engine.py",
+          "risk_engine.py"
+        ],
+        "evidence": "Historical 56-symbol audit reconstructed scores; current FIS_EFFECT_RUNTIME_RECONCILIATION records payout_ratio thresholds loaded but not consumed, payout_quality computed but not directly consumed, dividend risk path active without explicit ledger effect ID."
+      },
+      "status": "PARTIALLY_IMPLEMENTED",
+      "root_cause": "Factor exposure and ledger effect identity are not fully reconciled; candidate effect IDs do not always correspond to runtime formula and applied modifier.",
+      "next_action": "Build factor→owner→derived→effect→score→decision graph; perform per-factor ablation and duplicate-path tests; do not remove paths without evidence.",
+      "code_changed": false
+    },
+    {
+      "id": "AUD-02",
+      "priority": "P1",
+      "title": "Flags and economic factors behind diagnostics",
+      "historical_origin": [
+        "R1.3 flag-score routing audit",
+        "R1.4-A forensic audit"
+      ],
+      "current_code": {
+        "files": [
+          "flag_engine.py",
+          "recommendation_engine.py",
+          "effect_ledger.py"
+        ],
+        "evidence": "Historical audit observed 148/148 flags diagnostic with zero direct score impact; V23 outputs show flag_high_roe_high_debt used as a star-cap decision constraint in some symbols."
+      },
+      "status": "PARTIALLY_IMPLEMENTED",
+      "root_cause": "Diagnostic flag may still be consumed by recommendation constraint; underlying debt/ROE factors require causal separation from the flag label.",
+      "next_action": "Trace every flag to source factor and all downstream score/decision consumers; assert flag itself does not score unless independent economic evidence is modeled.",
+      "code_changed": false
+    },
+    {
+      "id": "AUD-03",
+      "priority": "P1",
+      "title": "Dividend and payout scoring",
+      "historical_origin": [
+        "R1.3 dividend shadow audit",
+        "R1.4-A audit",
+        "B2.6 dividend/effect reconciliation"
+      ],
+      "current_code": {
+        "files": [
+          "risk_engine.py",
+          "growth_quality_engine.py",
+          "FIS_DIVIDEND_REWARD_AUDIT.json",
+          "FIS_EFFECT_RUNTIME_RECONCILIATION.json"
+        ],
+        "evidence": "Payout thresholds are loaded but not consumed in risk score; payout_quality is computed but no direct score consumer found; payout recommendation constraint is active; DPS/EPS risk path active with missing explicit effect ID."
+      },
+      "status": "PARTIALLY_IMPLEMENTED",
+      "root_cause": "Dividend-related metrics span risk, quality and recommendation paths without a fully reconciled causal ledger; cash coverage/real yield reward not demonstrated.",
+      "next_action": "Audit payout thresholds 90/100, CFO coverage, earnings sustainability, source period and dedup groups; do not activate positive reward without evidence.",
+      "code_changed": false
+    },
+    {
+      "id": "AUD-04",
+      "priority": "P1",
+      "title": "Score attribution and counterfactual",
+      "historical_origin": [
+        "R1.3 fair scoring",
+        "R1.4-A forensic audit",
+        "B2.6 roadmap"
+      ],
+      "current_code": {
+        "files": [
+          "score_attribution.py",
+          "mode_a_score_attribution.py",
+          "decision_attribution.py"
+        ],
+        "evidence": "Attribution modules are present in manifest; presence alone does not prove actual Mode A runtime wiring. Current audit did not establish full per-factor before/after and ablation output."
+      },
+      "status": "PARTIALLY_IMPLEMENTED",
+      "root_cause": "Need to distinguish shadow/snapshot attribution from live Mode A score path and verify counterfactual reconstruction.",
+      "next_action": "Instrument actual Mode A call path; reconcile contribution totals to final score; run factor ablations with deterministic replay.",
+      "code_changed": false
+    },
+    {
+      "id": "AUD-05",
+      "priority": "P1",
+      "title": "Industry and regime calibration",
+      "historical_origin": [
+        "R1.3 calibration audit",
+        "B2.2 threshold audit"
+      ],
+      "current_code": {
+        "files": [
+          "threshold_registry.py",
+          "industry_profile.py",
+          "economic_regime_engine.py"
+        ],
+        "evidence": "Historical audit: 170 thresholds; 147 without industry calibration and 148 without regime calibration; no evidence of out-of-sample calibration in this package inspection."
+      },
+      "status": "BLOCKED",
+      "root_cause": "Registry coverage is not calibration evidence; historical/OOS validation not established.",
+      "next_action": "Retain frozen weights/thresholds; design walk-forward and OOS calibration with industry/regime cohorts and sensitivity reporting.",
+      "code_changed": false
+    },
+    {
+      "id": "AUD-06",
+      "priority": "P1",
+      "title": "ROE/PB/EPS consistency",
+      "historical_origin": [
+        "R4 ROE input consistency audit",
+        "R1.4-A forensic audit"
+      ],
+      "current_code": {
+        "file": "FIS_R4_ROE_INPUT_CONSISTENCY_AUDIT.json",
+        "evidence": "Prior audit exists; fresh independent replay of ROE/PB/EPS consistency was not completed in this pass."
+      },
+      "status": "BLOCKED",
+      "root_cause": "Need same-period equity, price, EPS and ROE provenance; cannot infer consistency from individual field validation alone.",
+      "next_action": "Reconcile numerator/denominator periods, adjusted/unadjusted EPS, equity basis and price date; test impossible/contradictory tuples.",
+      "code_changed": false
+    },
+    {
+      "id": "AUD-07",
+      "priority": "P1",
+      "title": "CFO validity and period alignment",
+      "historical_origin": [
+        "R1.3 CFO audit",
+        "CFO contract additions in B2.6 manifest"
+      ],
+      "current_code": {
+        "files": [
+          "CFO_REVENUE_PERIOD_ALIGNMENT_CONTRACT.json",
+          "CFO_REVENUE_SOURCE_AUTHENTICITY_GATE_CONTRACT.json",
+          "risk_engine.py"
+        ],
+        "evidence": "Contracts are present in active manifest; this run did not establish runtime enforcement and full CFO-negative score path by replay."
+      },
+      "status": "PARTIALLY_IMPLEMENTED",
+      "root_cause": "Contract presence does not prove source authenticity, period alignment and negative CFO influence all survive to score.",
+      "next_action": "Test CFO negative/zero/positive, mismatched period, source missing and revenue period alignment through final score and effects.",
+      "code_changed": false
+    },
+    {
+      "id": "AUD-08",
+      "priority": "P1",
+      "title": "Adjusted prices vs index alignment",
+      "historical_origin": [
+        "R1.4 price alignment audits",
+        "B2.6 retained audit artifacts"
+      ],
+      "current_code": {
+        "files": [
+          "comparison_price_alignment.py",
+          "FIS_COMPARISON_PRICE_ALIGNMENT_AUDIT.json"
+        ],
+        "evidence": "Historical audit records both ALIGNED and MISMATCH cases, including cross-period price matches; fresh V23 price/index recomputation not completed."
+      },
+      "status": "PARTIALLY_IMPLEMENTED",
+      "root_cause": "Prior evidence shows some mismatches/cross-period coincidences; current universal alignment is unproven.",
+      "next_action": "Replay same symbol and exact M key with adjustment factor, corporate action basis and index series; reject cross-period matches as proof.",
+      "code_changed": false
+    },
+    {
+      "id": "AUD-09",
+      "priority": "P1",
+      "title": "Manual input provenance",
+      "historical_origin": [
+        "B2.6 inflation provenance audit",
+        "V23 output audit"
+      ],
+      "current_code": {
+        "files": [
+          "field_rules.py",
+          "orchestrator.py",
+          "FIS_DIVIDEND_REWARD_AUDIT.json"
+        ],
+        "evidence": "V23 sample metadata contains annual_inflation and provenance_missing; historical dividend audit shows provenance_missing false for 56/56 observations (field indicates provenance missing), so provenance appears missing in that sample."
+      },
+      "status": "PARTIALLY_IMPLEMENTED",
+      "root_cause": "Manual inflation value is present but source, reference period and traceable provenance are not demonstrated in V23 sample.",
+      "next_action": "Require source identifier, value, reference period, input timestamp and raw/normalized provenance; never treat manual input as source-less by default.",
+      "code_changed": false
+    },
+    {
+      "id": "AUD-10",
+      "priority": "P1",
+      "title": "M ordinal period contract",
+      "historical_origin": [
+        "Owner contract",
+        "R1.3/R1.4 period audits",
+        "B2.6 manifest"
+      ],
+      "current_code": {
+        "files": [
+          "MONTHLY_ORDINAL_PERIOD_CONTRACT.json",
+          "period_key.py",
+          "universe_snapshot.py"
+        ],
+        "evidence": "B2.6 active manifest declares period_contract_unchanged=true; targeted tests include final M identity and period contract; registry hash for MONTHLY_ORDINAL_PERIOD_CONTRACT differs from current bytes."
+      },
+      "status": "PARTIALLY_IMPLEMENTED",
+      "root_cause": "Runtime contract appears retained, but canonical registry digest discrepancy requires governance reconciliation.",
+      "next_action": "Run duplicate/missing/out-of-order/shared-M and M-only/no-calendar tests across every workflow; resolve registry digest with append-only governance.",
+      "code_changed": false
+    },
+    {
+      "id": "AUD-11",
+      "priority": "P1",
+      "title": "Historical, walk-forward and out-of-sample validation",
+      "historical_origin": [
+        "R1.3/R1.4 fair scoring roadmap",
+        "B2.6 open roadmap"
+      ],
+      "current_code": {
+        "files": [
+          "FIS_FAIR_SCORING_TEST_REPORT.json",
+          "historical audit artifacts"
+        ],
+        "evidence": "B2.6 reports code/regression tests; economic walk-forward remains OPEN; no independent OOS validation evidenced."
+      },
+      "status": "NOT_IMPLEMENTED",
+      "root_cause": "Software regression tests do not establish economic predictive validity or ranking stability.",
+      "next_action": "Build point-in-time dataset, leakage-safe walk-forward folds, holdout OOS and cross-industry/regime stability analysis.",
+      "code_changed": false
+    }
+  ],
+  "overall_status": "BLOCKED"
+}

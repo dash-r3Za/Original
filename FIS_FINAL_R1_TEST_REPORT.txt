@@ -1,0 +1,37 @@
+FIS FINAL SHADOW R1-P1 — TEST REPORT
+Date: 2026-12-06
+
+pytest: 261 passed
+compileall: PASS
+system_preflight: 22/22 PASS
+verify_final_device (build environment): PASS
+M period identity: PASS
+R1-P1 temporal-scope regression tests: PASS
+R1-P1 dominant-driver backfill tests: PASS
+R1-P1 short-history policy tests: PASS
+R1-P1 gold-projection consistency tests: PASS
+R1-P1 build/date variance policy tests: PASS
+R1-P1 improvement-confirmation tests: PASS
+
+R1-P1 remediation scope:
+- Dominant-driver attribution consumes the backfilled active last-five window.
+- A single eligible attribution period is marked single_period_only, not a multi-period trend.
+- Business/fundamental trend validity is independent from index alpha trust.
+- Two-period history is PRELIMINARY, three-period LIMITED, four-plus STANDARD; one-period remains insufficient.
+- Actual M-axis gaps are preserved; no period is deleted, compressed or renumbered.
+- Summary projects the canonical Trend AI vs_gold trust decision.
+- Build ID, module-version and file-date variance are informational; actual period/score/hash/session/semantic mismatches remain integrity findings.
+- Improvement confirmation requires magnitude, breadth, persistence and fundamental confirmation; incomplete evidence cannot be HEALTHY_IMPROVEMENT.
+- No new multi-stock comparison-table columns; flag remediation deferred.
+
+Unchanged:
+CONFIG_VERSION=54
+Lambda=0.25
+fh_weight=+0.20
+Production scoring formulas/weights/thresholds
+Trend Adjustment disabled in final_score
+Experimental Trend 3.2 remains Diagnostic Only
+Release authority: SHADOW ONLY
+
+Android/Pydroid3 acceptance of this exact R1-P1 build: pending user execution.
+PIT/economic validation: pending authoritative historical evidence.

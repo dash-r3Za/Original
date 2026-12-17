@@ -1,0 +1,516 @@
+{
+  "schema": "FIS_R1_3_DIVIDEND_RANK_SENSITIVITY/v1",
+  "authority": "SHADOW_ONLY",
+  "sample_size": 56,
+  "symbols_with_rank_change": 42,
+  "max_upward_movement": 7,
+  "max_downward_movement": -8,
+  "mean_absolute_rank_movement": 2.107142857142857,
+  "records": [
+    {
+      "symbol": "ardstan",
+      "base_score": 54.5,
+      "dividend_bonus": 2.571603,
+      "shadow_candidate_score": 57.07,
+      "base_rank": 11,
+      "shadow_rank": 9,
+      "rank_change_positive_is_improvement": 2
+    },
+    {
+      "symbol": "chodan",
+      "base_score": 44.17,
+      "dividend_bonus": 0.6,
+      "shadow_candidate_score": 44.77,
+      "base_rank": 49,
+      "shadow_rank": 50,
+      "rank_change_positive_is_improvement": -1
+    },
+    {
+      "symbol": "fama",
+      "base_score": 56.77,
+      "dividend_bonus": 0.818182,
+      "shadow_candidate_score": 57.59,
+      "base_rank": 6,
+      "shadow_rank": 7,
+      "rank_change_positive_is_improvement": -1
+    },
+    {
+      "symbol": "garn",
+      "base_score": 43.98,
+      "dividend_bonus": 0.831236,
+      "shadow_candidate_score": 44.81,
+      "base_rank": 50,
+      "shadow_rank": 49,
+      "rank_change_positive_is_improvement": 1
+    },
+    {
+      "symbol": "gazvin",
+      "base_score": 49.07,
+      "dividend_bonus": 0.0,
+      "shadow_candidate_score": 49.07,
+      "base_rank": 27,
+      "shadow_rank": 27,
+      "rank_change_positive_is_improvement": 0
+    },
+    {
+      "symbol": "gesfaha",
+      "base_score": 46.93,
+      "dividend_bonus": 1.2,
+      "shadow_candidate_score": 48.13,
+      "base_rank": 32,
+      "shadow_rank": 30,
+      "rank_change_positive_is_improvement": 2
+    },
+    {
+      "symbol": "golrest",
+      "base_score": 59.6,
+      "dividend_bonus": 1.145455,
+      "shadow_candidate_score": 60.75,
+      "base_rank": 3,
+      "shadow_rank": 4,
+      "rank_change_positive_is_improvement": -1
+    },
+    {
+      "symbol": "kalvand",
+      "base_score": 43.64,
+      "dividend_bonus": 0.763636,
+      "shadow_candidate_score": 44.4,
+      "base_rank": 51,
+      "shadow_rank": 52,
+      "rank_change_positive_is_improvement": -1
+    },
+    {
+      "symbol": "kapshir",
+      "base_score": 41.72,
+      "dividend_bonus": 0.490909,
+      "shadow_candidate_score": 42.21,
+      "base_rank": 55,
+      "shadow_rank": 55,
+      "rank_change_positive_is_improvement": 0
+    },
+    {
+      "symbol": "kehafez",
+      "base_score": 45.92,
+      "dividend_bonus": 1.036364,
+      "shadow_candidate_score": 46.96,
+      "base_rank": 41,
+      "shadow_rank": 36,
+      "rank_change_positive_is_improvement": 5
+    },
+    {
+      "symbol": "kehameda",
+      "base_score": 51.75,
+      "dividend_bonus": 0.709091,
+      "shadow_candidate_score": 52.46,
+      "base_rank": 23,
+      "shadow_rank": 21,
+      "rank_change_positive_is_improvement": 2
+    },
+    {
+      "symbol": "kekhak",
+      "base_score": 45.14,
+      "dividend_bonus": 0.436364,
+      "shadow_candidate_score": 45.58,
+      "base_rank": 46,
+      "shadow_rank": 47,
+      "rank_change_positive_is_improvement": -1
+    },
+    {
+      "symbol": "kepars",
+      "base_score": 54.22,
+      "dividend_bonus": 0.327273,
+      "shadow_candidate_score": 54.55,
+      "base_rank": 13,
+      "shadow_rank": 14,
+      "rank_change_positive_is_improvement": -1
+    },
+    {
+      "symbol": "kerazi",
+      "base_score": 42.59,
+      "dividend_bonus": 0.0,
+      "shadow_candidate_score": 42.59,
+      "base_rank": 54,
+      "shadow_rank": 54,
+      "rank_change_positive_is_improvement": 0
+    },
+    {
+      "symbol": "kesave",
+      "base_score": 52.23,
+      "dividend_bonus": 0.36756,
+      "shadow_candidate_score": 52.6,
+      "base_rank": 18,
+      "shadow_rank": 20,
+      "rank_change_positive_is_improvement": -2
+    },
+    {
+      "symbol": "kimiya",
+      "base_score": 51.93,
+      "dividend_bonus": 1.333333,
+      "shadow_candidate_score": 53.26,
+      "base_rank": 19,
+      "shadow_rank": 18,
+      "rank_change_positive_is_improvement": 1
+    },
+    {
+      "symbol": "kolor",
+      "base_score": 52.59,
+      "dividend_bonus": 2.666667,
+      "shadow_candidate_score": 55.26,
+      "base_rank": 16,
+      "shadow_rank": 13,
+      "rank_change_positive_is_improvement": 3
+    },
+    {
+      "symbol": "sabic",
+      "base_score": 52.41,
+      "dividend_bonus": 1.721637,
+      "shadow_candidate_score": 54.13,
+      "base_rank": 17,
+      "shadow_rank": 16,
+      "rank_change_positive_is_improvement": 1
+    },
+    {
+      "symbol": "saina",
+      "base_score": 48.84,
+      "dividend_bonus": 0.0,
+      "shadow_candidate_score": 48.84,
+      "base_rank": 28,
+      "shadow_rank": 28,
+      "rank_change_positive_is_improvement": 0
+    },
+    {
+      "symbol": "sarbil",
+      "base_score": 53.1,
+      "dividend_bonus": 1.105263,
+      "shadow_candidate_score": 54.21,
+      "base_rank": 15,
+      "shadow_rank": 15,
+      "rank_change_positive_is_improvement": 0
+    },
+    {
+      "symbol": "sarom",
+      "base_score": 54.68,
+      "dividend_bonus": 1.421053,
+      "shadow_candidate_score": 56.1,
+      "base_rank": 9,
+      "shadow_rank": 12,
+      "rank_change_positive_is_improvement": -3
+    },
+    {
+      "symbol": "sebagher",
+      "base_score": 58.16,
+      "dividend_bonus": 0.315789,
+      "shadow_candidate_score": 58.48,
+      "base_rank": 5,
+      "shadow_rank": 5,
+      "rank_change_positive_is_improvement": 0
+    },
+    {
+      "symbol": "sebojno",
+      "base_score": 55.73,
+      "dividend_bonus": 2.052632,
+      "shadow_candidate_score": 57.78,
+      "base_rank": 8,
+      "shadow_rank": 6,
+      "rank_change_positive_is_improvement": 2
+    },
+    {
+      "symbol": "seghaen",
+      "base_score": 56.51,
+      "dividend_bonus": 0.789474,
+      "shadow_candidate_score": 57.3,
+      "base_rank": 7,
+      "shadow_rank": 8,
+      "rank_change_positive_is_improvement": -1
+    },
+    {
+      "symbol": "segharb",
+      "base_score": 47.56,
+      "dividend_bonus": 0.0,
+      "shadow_candidate_score": 47.56,
+      "base_rank": 30,
+      "shadow_rank": 33,
+      "rank_change_positive_is_improvement": -3
+    },
+    {
+      "symbol": "seheghmat",
+      "base_score": 58.56,
+      "dividend_bonus": 2.210526,
+      "shadow_candidate_score": 60.77,
+      "base_rank": 4,
+      "shadow_rank": 3,
+      "rank_change_positive_is_improvement": 1
+    },
+    {
+      "symbol": "sejam",
+      "base_score": 60.66,
+      "dividend_bonus": 0.157895,
+      "shadow_candidate_score": 60.82,
+      "base_rank": 2,
+      "shadow_rank": 2,
+      "rank_change_positive_is_improvement": 0
+    },
+    {
+      "symbol": "sekerma",
+      "base_score": 53.15,
+      "dividend_bonus": 0.0,
+      "shadow_candidate_score": 53.15,
+      "base_rank": 14,
+      "shadow_rank": 19,
+      "rank_change_positive_is_improvement": -5
+    },
+    {
+      "symbol": "sekhash",
+      "base_score": 51.78,
+      "dividend_bonus": 0.0,
+      "shadow_candidate_score": 51.78,
+      "base_rank": 21,
+      "shadow_rank": 24,
+      "rank_change_positive_is_improvement": -3
+    },
+    {
+      "symbol": "sekhzar",
+      "base_score": 49.21,
+      "dividend_bonus": 0.631579,
+      "shadow_candidate_score": 49.84,
+      "base_rank": 26,
+      "shadow_rank": 26,
+      "rank_change_positive_is_improvement": 0
+    },
+    {
+      "symbol": "senir",
+      "base_score": 46.81,
+      "dividend_bonus": 0.0,
+      "shadow_candidate_score": 46.81,
+      "base_rank": 33,
+      "shadow_rank": 38,
+      "rank_change_positive_is_improvement": -5
+    },
+    {
+      "symbol": "sepaha",
+      "base_score": 51.78,
+      "dividend_bonus": 2.335973,
+      "shadow_candidate_score": 54.12,
+      "base_rank": 22,
+      "shadow_rank": 17,
+      "rank_change_positive_is_improvement": 5
+    },
+    {
+      "symbol": "serod",
+      "base_score": 46.23,
+      "dividend_bonus": 0.025826,
+      "shadow_candidate_score": 46.26,
+      "base_rank": 38,
+      "shadow_rank": 46,
+      "rank_change_positive_is_improvement": -8
+    },
+    {
+      "symbol": "seshargh",
+      "base_score": 54.61,
+      "dividend_bonus": 1.947966,
+      "shadow_candidate_score": 56.56,
+      "base_rank": 10,
+      "shadow_rank": 11,
+      "rank_change_positive_is_improvement": -1
+    },
+    {
+      "symbol": "seshomal",
+      "base_score": 45.51,
+      "dividend_bonus": 0.0,
+      "shadow_candidate_score": 45.51,
+      "base_rank": 44,
+      "shadow_rank": 48,
+      "rank_change_positive_is_improvement": -4
+    },
+    {
+      "symbol": "sesophi",
+      "base_score": 54.43,
+      "dividend_bonus": 2.331717,
+      "shadow_candidate_score": 56.76,
+      "base_rank": 12,
+      "shadow_rank": 10,
+      "rank_change_positive_is_improvement": 2
+    },
+    {
+      "symbol": "setran",
+      "base_score": 46.28,
+      "dividend_bonus": 1.263158,
+      "shadow_candidate_score": 47.54,
+      "base_rank": 36,
+      "shadow_rank": 34,
+      "rank_change_positive_is_improvement": 2
+    },
+    {
+      "symbol": "shamla",
+      "base_score": 51.18,
+      "dividend_bonus": 0.666667,
+      "shadow_candidate_score": 51.85,
+      "base_rank": 24,
+      "shadow_rank": 23,
+      "rank_change_positive_is_improvement": 1
+    },
+    {
+      "symbol": "shefars",
+      "base_score": 42.7,
+      "dividend_bonus": 0.0,
+      "shadow_candidate_score": 42.7,
+      "base_rank": 53,
+      "shadow_rank": 53,
+      "rank_change_positive_is_improvement": 0
+    },
+    {
+      "symbol": "shekam",
+      "base_score": 44.76,
+      "dividend_bonus": 0.0,
+      "shadow_candidate_score": 44.76,
+      "base_rank": 47,
+      "shadow_rank": 51,
+      "rank_change_positive_is_improvement": -4
+    },
+    {
+      "symbol": "shekarbon",
+      "base_score": 44.73,
+      "dividend_bonus": 1.702518,
+      "shadow_candidate_score": 46.43,
+      "base_rank": 48,
+      "shadow_rank": 44,
+      "rank_change_positive_is_improvement": 4
+    },
+    {
+      "symbol": "shekolor",
+      "base_score": 51.87,
+      "dividend_bonus": 0.0,
+      "shadow_candidate_score": 51.87,
+      "base_rank": 20,
+      "shadow_rank": 22,
+      "rank_change_positive_is_improvement": -2
+    },
+    {
+      "symbol": "shesina",
+      "base_score": 66.24,
+      "dividend_bonus": 0.333333,
+      "shadow_candidate_score": 66.57,
+      "base_rank": 1,
+      "shadow_rank": 1,
+      "rank_change_positive_is_improvement": 0
+    },
+    {
+      "symbol": "shifte",
+      "base_score": 41.52,
+      "dividend_bonus": 0.013499,
+      "shadow_candidate_score": 41.53,
+      "base_rank": 56,
+      "shadow_rank": 56,
+      "rank_change_positive_is_improvement": 0
+    },
+    {
+      "symbol": "telise",
+      "base_score": 46.25,
+      "dividend_bonus": 0.23994,
+      "shadow_candidate_score": 46.49,
+      "base_rank": 37,
+      "shadow_rank": 43,
+      "rank_change_positive_is_improvement": -6
+    },
+    {
+      "symbol": "zebina",
+      "base_score": 47.54,
+      "dividend_bonus": 1.128452,
+      "shadow_candidate_score": 48.67,
+      "base_rank": 31,
+      "shadow_rank": 29,
+      "rank_change_positive_is_improvement": 2
+    },
+    {
+      "symbol": "zedasht",
+      "base_score": 45.99,
+      "dividend_bonus": 0.625,
+      "shadow_candidate_score": 46.62,
+      "base_rank": 40,
+      "shadow_rank": 40,
+      "rank_change_positive_is_improvement": 0
+    },
+    {
+      "symbol": "zefoka",
+      "base_score": 46.32,
+      "dividend_bonus": 1.75,
+      "shadow_candidate_score": 48.07,
+      "base_rank": 35,
+      "shadow_rank": 31,
+      "rank_change_positive_is_improvement": 4
+    },
+    {
+      "symbol": "zegiam",
+      "base_score": 46.57,
+      "dividend_bonus": 0.399739,
+      "shadow_candidate_score": 46.97,
+      "base_rank": 34,
+      "shadow_rank": 35,
+      "rank_change_positive_is_improvement": -1
+    },
+    {
+      "symbol": "zegoldasht",
+      "base_score": 45.87,
+      "dividend_bonus": 1.0,
+      "shadow_candidate_score": 46.87,
+      "base_rank": 43,
+      "shadow_rank": 37,
+      "rank_change_positive_is_improvement": 6
+    },
+    {
+      "symbol": "zekesht",
+      "base_score": 45.92,
+      "dividend_bonus": 0.625,
+      "shadow_candidate_score": 46.55,
+      "base_rank": 42,
+      "shadow_rank": 42,
+      "rank_change_positive_is_improvement": 0
+    },
+    {
+      "symbol": "zemagsa",
+      "base_score": 46.08,
+      "dividend_bonus": 0.497544,
+      "shadow_candidate_score": 46.58,
+      "base_rank": 39,
+      "shadow_rank": 41,
+      "rank_change_positive_is_improvement": -2
+    },
+    {
+      "symbol": "zemelard",
+      "base_score": 45.41,
+      "dividend_bonus": 1.25,
+      "shadow_candidate_score": 46.66,
+      "base_rank": 45,
+      "shadow_rank": 39,
+      "rank_change_positive_is_improvement": 6
+    },
+    {
+      "symbol": "zesharif",
+      "base_score": 43.56,
+      "dividend_bonus": 2.75,
+      "shadow_candidate_score": 46.31,
+      "base_rank": 52,
+      "shadow_rank": 45,
+      "rank_change_positive_is_improvement": 7
+    },
+    {
+      "symbol": "zeshegza",
+      "base_score": 47.75,
+      "dividend_bonus": 0.0,
+      "shadow_candidate_score": 47.75,
+      "base_rank": 29,
+      "shadow_rank": 32,
+      "rank_change_positive_is_improvement": -3
+    },
+    {
+      "symbol": "zorat",
+      "base_score": 49.93,
+      "dividend_bonus": 0.0,
+      "shadow_candidate_score": 49.93,
+      "base_rank": 25,
+      "shadow_rank": 25,
+      "rank_change_positive_is_improvement": 0
+    }
+  ],
+  "note": "Ranking is a sensitivity illustration only. Universe is 56 supplied out_A records, not an approved ranking universe; shadow_candidate_score is not production final_score."
+}

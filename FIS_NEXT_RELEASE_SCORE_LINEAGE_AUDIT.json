@@ -1,0 +1,21 @@
+{
+  "schema": "FIS_NEXT_RELEASE_SCORE_LINEAGE_AUDIT/v1",
+  "historical_reconstruction": {
+    "sample_n": 56,
+    "reconstructed": 56,
+    "growth_penalty_active": 54,
+    "historical_penalty_effect_points_approx": 7.65,
+    "rank_changed_after_penalty_removal": 47
+  },
+  "runtime_reconciliation_file": "FIS_EFFECT_RUNTIME_RECONCILIATION.json",
+  "findings": [
+    "Dividend DPS/EPS risk path is active but explicit effect ID emission is missing.",
+    "Payout ratio thresholds loaded but not consumed in RiskEngine risk score.",
+    "payout_quality computed but no direct score consumer identified.",
+    "Payout recommendation star cap is active.",
+    "Historical flag audit observed diagnostic flags with zero direct score impact; current V23 recommendation constraints include flag_high_roe_high_debt star cap.",
+    "Mode A attribution runtime wiring and counterfactual reconciliation not proven in this run."
+  ],
+  "status": "PARTIALLY_IMPLEMENTED",
+  "no_economic_path_changed": true
+}

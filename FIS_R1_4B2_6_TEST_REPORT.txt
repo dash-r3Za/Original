@@ -1,0 +1,30 @@
+FIS R1.4 B2.6 SHADOW — TEST REPORT
+Parent: FIS_R1_4B2_5_SHADOW_20261211
+
+Regression suite:
+- python -m pytest -q --disable-warnings
+- 324 passed, 0 failed, 0 skipped, 0 blocked
+
+New / updated tests:
+- Unit contract projection is populated from canonical Field Rules.
+- Raw and normalized values are preserved in unit contract details.
+- Effective unit override is recorded without replacing expected unit.
+- Invalid/unknown overrides are explicitly marked INVALID_OVERRIDE.
+- unit_contract_details is declared as an optional Mode A output field.
+- Shared universe_run_id is projected from L1 without regeneration.
+- Conflicting run IDs fail closed; missing IDs remain missing.
+- Existing release identity tests updated to B2.6 build identity.
+
+Compile validation:
+- python -m compileall -q . — PASS
+
+System Preflight:
+- PASS — 22 checks, 0 failed, 0 blocked, 0 not-assessed.
+- 53/53 runtime module versions match the active B2.6 Manifest.
+- 286/286 immutable release-file hashes match.
+- 9 runtime-generated files excluded by policy.
+
+Device / economic validation:
+- Android/Pydroid3: NOT RUN in this environment.
+- Independent OOS / walk-forward: NOT RUN.
+- TRADING_VALIDATED=false; SHADOW_ONLY.

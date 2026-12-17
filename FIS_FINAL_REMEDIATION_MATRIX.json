@@ -1,0 +1,81 @@
+{
+  "schema": "FIS_FINAL_REMEDIATION_MATRIX/v1",
+  "release_id": "FIS-FINAL-SHADOW-20261205",
+  "authority": "SHADOW_ONLY",
+  "scoring_effect": false,
+  "implemented_and_tested": [
+    {
+      "id": "FIN-01",
+      "issue": "generic M rejected by some GUI boundaries",
+      "fix": "accept M as a valid standalone non-ordinal period identity",
+      "status": "PASS"
+    },
+    {
+      "id": "FIN-02",
+      "issue": "portfolio bootstrap silently assigns M1 without explicit period evidence",
+      "fix": "use generic M for a lone default M1 bootstrap when no persisted explicit period exists",
+      "status": "PASS"
+    },
+    {
+      "id": "FIN-03",
+      "issue": "cross-artifact audit did not reject every stale build identity",
+      "fix": "record build identity as provenance; do not reject artifacts solely for build/version/date variation; retain period, score, input-hash, session and semantic integrity checks",
+      "status": "PASS"
+    },
+    {
+      "id": "FIN-04",
+      "issue": "matching score could be mistaken for matching artifact",
+      "fix": "require period identity, Input Hash, Score and Build consistency; score equality alone is diagnostic only",
+      "status": "PASS"
+    },
+    {
+      "id": "FIN-05",
+      "issue": "V14 out_A period/hash/score inconsistency",
+      "fix": "detected and blocked; no unsupported automatic reassignment of M1 to M7",
+      "status": "DETECTED_FAIL_CLOSED"
+    },
+    {
+      "id": "FIN-06",
+      "issue": "V14 outputs generated with PATCH24 runtime despite later PATCH25 device smoke",
+      "fix": "final Build ID and manifest coherence gate added",
+      "status": "DETECTED_FAIL_CLOSED"
+    },
+    {
+      "id": "FIN-07",
+      "issue": "Attribution enum and precision reconstruction defects in stored V14 out_A",
+      "fix": "read-only reprojection with PATCH25 attribution logic",
+      "status": "15_OF_15_REPROJECTED_PASS"
+    }
+  ],
+  "open_release_gates": [
+    "Android/Pydroid3 acceptance of this exact FINAL build",
+    "authoritative field-level PIT evidence",
+    "verified inflation source and period alignment",
+    "verified index/gold source and corporate action adjustment",
+    "unseen-data and walk-forward economic validation",
+    "industry-specific weight/Lambda validation",
+    "official rank and trading authority approval"
+  ],
+  "production_freeze": {
+    "config_version": 54,
+    "lambda": 0.25,
+    "fh_weight": 0.2,
+    "scoring_formulas_changed": false,
+    "weights_changed": false,
+    "thresholds_changed": false,
+    "trend_adjustment_in_final_score": false,
+    "destructive_history_migration": false
+  },
+  "artifact_compatibility_policy": {
+    "build_id_variance": "INFORMATIONAL_ONLY",
+    "module_version_variance": "INFORMATIONAL_ONLY",
+    "file_creation_or_analysis_date": "NOT_AN_EXCLUSION_GATE",
+    "still_required": [
+      "period_identity",
+      "score_consistency",
+      "input_hash_consistency_when_available",
+      "session_consistency",
+      "semantic_validity"
+    ]
+  }
+}

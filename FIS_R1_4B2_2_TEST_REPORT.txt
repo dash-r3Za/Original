@@ -1,0 +1,26 @@
+FIS R1.4-B2.2 — TEST REPORT
+Release: FIS-R1.4-B2.2-TREND-TRACE-SHADOW-20261208
+Authority: SHADOW_ONLY
+
+Full pytest: 296 passed, 0 failed
+New B2.2 regression tests: 5 passed
+Python compileall: PASS (return code 0)
+Read-only Trend AI replay: PASS
+Trend AI source files: 103
+out_A source files: 56
+Overlap: 56
+Trend-only symbols: 47
+Numeric score matches: 55/56
+Period identity comparable pairs: 0/56 (out_A uses generic M; Trend AI ends at M7 for 55 and M6 for 1)
+Trend AI validation: 103 valid; 0 files with validation errors
+Parent R1.4-A manifest: 244/244 SHA-256 entries match; zero mismatch in B2.2 working copy
+
+Production invariants:
+production_scoring_changed=false
+production_weights_changed=false
+production_threshold_values_changed=false
+production_formulas_changed=false
+period_contract_changed=false
+
+Important limitation:
+Trend AI runtime summaries expose aggregate threshold/effect counts, not per-threshold-ID event lineage. No individual registry threshold may be declared evaluated or triggered from aggregate counters alone.

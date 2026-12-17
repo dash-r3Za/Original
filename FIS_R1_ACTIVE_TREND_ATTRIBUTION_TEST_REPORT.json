@@ -1,0 +1,67 @@
+{
+  "schema": "FIS_R1_ACTIVE_TREND_ATTRIBUTION_TEST_REPORT/v1",
+  "release_id": "FIS-FINAL-SHADOW-R1.1-20261207",
+  "build_id": "FIS-54.0.0-BUILD-20261207-R1-ACTIVE-TREND-ATTRIBUTION-SHADOW",
+  "authority": "SHADOW_ONLY",
+  "tests": {
+    "pytest": {
+      "status": "PASS",
+      "passed": 269
+    },
+    "compileall": {
+      "status": "PASS"
+    },
+    "system_preflight": {
+      "status": "PASS",
+      "checks": 22,
+      "failed": 0,
+      "blocked": 0
+    },
+    "android_pydroid3": {
+      "status": "PENDING_USER_DEVICE_RUN"
+    }
+  },
+  "uploaded_data_validation": {
+    "trend_ai_files": 103,
+    "summary_files": 103,
+    "trend_engine_computed": 103,
+    "trend_engine_errors": 0,
+    "last_5_periods_score_parity_with_stored_v3_2": 103,
+    "trend_summary_current_score_matches": 103,
+    "trend_summary_score_mismatches": 0,
+    "metric_coverage_min": 0.8333,
+    "metric_coverage_mean": 0.9579,
+    "metric_coverage_max": 1.0,
+    "group_coverage_min": 0.75,
+    "group_coverage_mean": 0.8908,
+    "group_coverage_max": 1.0,
+    "trend_engine_last5_window": "same last-five-clean-period window as GUI/Trend AI"
+  },
+  "mode_a_attribution_validation": {
+    "out_A_files": 56,
+    "module_reconstruction_pass": 56,
+    "stage_reconstruction_pass": 56,
+    "failed": 0,
+    "v20_out_A_files": 6,
+    "v20_module_and_stage_reconstruction_pass": 6
+  },
+  "scoring_invariants": {
+    "final_score_changed_by_trend": false,
+    "trend_adjustment": null,
+    "weights_changed": false,
+    "scoring_formulas_changed": false,
+    "decision_thresholds_changed": false,
+    "lambda_changed": false,
+    "fh_weight_changed": false,
+    "config_version_changed": false,
+    "historical_artifacts_overwritten": false,
+    "history_database_bundled": false,
+    "history_database_required": false
+  },
+  "open_gates": [
+    "Android/Pydroid3 execution on target device",
+    "economic out-of-sample and walk-forward validation",
+    "full factor-to-score-to-decision causal linkage",
+    "production/official ranking authority remains unapproved"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "FIS_NEXT_RELEASE_UNIT_AUDIT/v1",
+  "b26": {
+    "source": "field_rules.get_input_unit_contract",
+    "serializer": "orchestrator._build_serialized_unit_contract",
+    "details_fields": [
+      "expected_unit",
+      "effective_unit",
+      "canonical_unit",
+      "raw_value",
+      "normalized_value",
+      "override_status"
+    ],
+    "invalid_override_status": "INVALID_OVERRIDE",
+    "status": "PARTIALLY_IMPLEMENTED"
+  },
+  "unverified_requirements": [
+    "GUI pre-entry display of expected units",
+    "all GUI and file-import fields mapped to Field Rules",
+    "money scale validation independent of absolute type",
+    "double percent normalization prevention across every input path",
+    "full test matrix: 15 vs 0.15; ROE 0.85 vs 85; toman vs billion toman; valid/invalid override; unknown; null; nonnumeric"
+  ],
+  "no_unit_guessing": true
+}
